@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chapter 1 - The White Lighthouse | KOKI</title>
+
+<meta name="description" content="The fourth voyage begins. Captain KOKI discovers a mysterious white lighthouse beyond the known universe and confronts the army of forgotten gods.">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLV8VJ8P9J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLV8VJ8P9J');
+</script>
+
+<style>
+
+:root {
+    --bg: #0c0d12;
+    --panel: #171920;
+    --gold: #e8b957;
+    --text: #e5e5e5;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12,13,18,.96);
+    border-bottom: 1px solid #292929;
+    padding: 14px 24px;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #d1d1d1;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.chapter-header {
+    text-align: center;
+    padding: 65px 24px 40px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117 0%,
+        #0c0d12 70%
+    );
+}
+
+.season-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.season-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #dddddd;
+    margin-top: 18px;
+}
+
+.chapter-number {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+.premiere-badge {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    background: rgba(232,185,87,.08);
+    border-radius: 30px;
+    padding: 8px 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 22px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 20px auto;
+    max-width: 1050px;
+}
+
+.subtitle {
+    color: #c8c8c8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: auto;
+}
+
+.cover {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #574322;
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+
+.story-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 50px 55px;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.95;
+}
+
+.story-container p {
+    margin: 0 0 22px;
+}
+
+.story-container .opening {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.story-container h2 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    text-align: center;
+    line-height: 1.4;
+    margin: 55px 0 35px;
+}
+
+.separator {
+    color: var(--gold);
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 14px;
+    margin: 45px 0;
+}
+
+.highlight {
+    color: #f1d9a2;
+    font-weight: bold;
+}
+
+.end-card {
+    text-align: center;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117,
+        #111218 75%
+    );
+    padding: 40px 25px;
+    margin-top: 45px;
+}
+
+.end-card h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.end-card p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.end-card .motto {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+.chapter-navigation {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.chapter-navigation a,
+.chapter-navigation span {
+    display: inline-block;
+    padding: 14px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    color: var(--gold);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.chapter-navigation a:hover {
+    background: var(--gold);
+    color: #111111;
+}
+
+.chapter-navigation .coming-soon {
+    color: #777777;
+    border-color: #444444;
+    cursor: default;
+}
+
+.community {
+    text-align: center;
+    padding: 35px 20px 50px;
+}
+
+.community h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 25px;
+}
+
+.community p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.community a {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 13px 25px;
+    border-radius: 7px;
+    margin-top: 15px;
+}
+
+.community a:hover {
+    background: var(--gold);
+    color: #111111;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #292929;
+    color: #888888;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+}
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 12px;
+    }
+
+    .nav-inner {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .chapter-header {
+        padding: 45px 18px 30px;
+    }
+
+    .season-label {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .season-title {
+        font-size: 21px;
+    }
+
+    .subtitle {
+        font-size: 17px;
+    }
+
+    .cover {
+        padding: 0 15px;
+    }
+
+    .story-container {
+        margin: 25px 15px;
+        padding: 30px 22px;
+        font-size: 17px;
+        line-height: 1.9;
+    }
+
+    .story-container .opening {
+        font-size: 23px;
+    }
+
+    .story-container h2 {
+        font-size: 24px;
+    }
+
+    .chapter-navigation {
+        flex-direction: column;
+    }
+
+    .chapter-navigation a,
+    .chapter-navigation span {
+        width: 280px;
+        max-width: 100%;
+        text-align: center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+    <div class="nav-inner">
+
+        <a class="logo" href="index.html">
+            <img src="koki-logo.png" alt="KOKI Logo">
+            <span>KOKI</span>
+        </a>
+
+        <div class="nav-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="story.html" class="active">Story</a>
+
+            <a href="tokenomics.html">Tokenomics</a>
+
+            <a href="roadmap.html">Roadmap</a>
+
+            <a href="community.html">Community</a>
+
+            <a href="faq.html">FAQ</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<header class="chapter-header">
+
+    <div class="season-label">
+        The KOKI Chronicles · Season Four
+    </div>
+
+    <div class="season-title">
+        The Gods of the Forgotten World
+    </div>
+
+    <div class="chapter-number">
+        CHAPTER 01
+    </div>
+
+    <div class="premiere-badge">
+        SEASON PREMIERE
+    </div>
+
+    <h1>The White Lighthouse</h1>
+
+    <div class="subtitle">
+        Some doors were never meant to be opened.<br>
+        But some prisoners were never meant to be forgotten.
+    </div>
+
+</header>
+
+<div class="cover">
+
+    <img
+        src="season4-chapter1-cover.png"
+        alt="Captain KOKI and his companions confront the forgotten gods near a mysterious white lighthouse"
+    >
+
+</div>
+
+<main class="story-container">
+
+<p class="opening">
+The first star disappeared at midnight.
+</p>
+
+<p>Veyra noticed it while studying the night sky.</p>
+
+<p>Then another disappeared.</p>
+
+<p>And another.</p>
+
+<p>Within moments, the entire sky had become an endless black ocean.</p>
+
+<p>"Captain!" Veyra shouted.</p>
+
+<p>KOKI rushed onto the deck.</p>
+
+<p>Nox struggled with the wheel. Finn pulled desperately at the ropes, but the sails hung motionless.</p>
+
+<p>There was no wind.</p>
+
+<p>Yet the ship was moving.</p>
+
+<p>Something beneath the ocean was pulling them forward.</p>
+
+<p>Lyra raised her lantern.</p>
+
+<p>Its golden flame turned white.</p>
+
+<p>"We've crossed something," she whispered.</p>
+
+<p>"Something that was never supposed to open."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>I. The Light Beyond the Universe</h2>
+
+<p>A brilliant white light pierced the darkness.</p>
+
+<p>An enormous lighthouse stood upon the remains of an ancient ship.</p>
+
+<p>Its white stone walls rose higher than any tower KOKI had ever seen.</p>
+
+<p>Thousands of broken ships surrounded it.</p>
+
+<p>Some were made of wood.</p>
+
+<p>Others were made of silver, crystal, and materials that none of them recognized.</p>
+
+<p>Brann stared at the wreckage.</p>
+
+<p>"How many sailors came here before us?"</p>
+
+<p>A voice answered from the darkness.</p>
+
+<p>"Millions."</p>
+
+<p>Everyone turned.</p>
+
+<p>A mysterious figure wearing a torn white cloak stood upon the water.</p>
+
+<p>His face was hidden beneath a golden mask.</p>
+
+<p>"And none of them returned."</p>
+
+<p>KOKI drew his sword.</p>
+
+<p>"Who are you?"</p>
+
+<p>The stranger slowly raised his head.</p>
+
+<p>"I am the last keeper of the lighthouse."</p>
+
+<p>He pointed toward KOKI.</p>
+
+<p class="highlight">
+"And I have been waiting ten thousand years for you."
+</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>II. The Prison Beneath the Ocean</h2>
+
+<p>The keeper led them inside the lighthouse.</p>
+
+<p>Upon its walls were enormous paintings of ancient civilizations.</p>
+
+<p>KOKI saw seven golden rings surrounding a dark ocean.</p>
+
+<p>Beyond those rings stood countless magnificent beings.</p>
+
+<p>Some carried stars in their hands.</p>
+
+<p>Others commanded mountains and storms.</p>
+
+<p>"They called themselves gods," the keeper explained.</p>
+
+<p>"They created worlds. They gave life to oceans. They taught the first civilizations how to build."</p>
+
+<p>Milo looked up.</p>
+
+<p>"Then why were they imprisoned?"</p>
+
+<p>The keeper remained silent for a moment.</p>
+
+<p class="highlight">
+"Because they believed that creating life gave them the right to own it."
+</p>
+
+<p>Lyra looked toward the paintings.</p>
+
+<p>"The seven rings..."</p>
+
+<p>The keeper nodded.</p>
+
+<p>"The barrier that separated their world from yours."</p>
+
+<p>KOKI remembered the destruction of the Meridian Engine.</p>
+
+<p>His heart sank.</p>
+
+<p>"We broke the barrier."</p>
+
+<p>"You saved your universe," the keeper replied.</p>
+
+<p>"But in doing so, you opened the gates of another."</p>
+
+<p>Suddenly, the entire lighthouse trembled.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>III. The Army of Heaven</h2>
+
+<p>A thunderous sound erupted from the ocean.</p>
+
+<p>KOKI ran toward the balcony.</p>
+
+<p>Across the colorless waters, thousands of golden ships emerged from the darkness.</p>
+
+<p>Their sails burned with blue fire.</p>
+
+<p>Above them flew enormous creatures with wings of lightning.</p>
+
+<p>At the center of the fleet stood a ship larger than an island.</p>
+
+<p>Upon its bow was a warrior wearing a crown of broken stars.</p>
+
+<p>He raised his hand.</p>
+
+<p>The ocean split apart.</p>
+
+<p>An enormous eye appeared beneath the lighthouse.</p>
+
+<p>Finn stepped backward.</p>
+
+<p>"Captain... please tell me you have a plan."</p>
+
+<p>KOKI tightened his grip on his sword.</p>
+
+<p>"I'm working on it."</p>
+
+<p>The crowned warrior spoke.</p>
+
+<p>His voice shook the heavens.</p>
+
+<p class="highlight">
+"CAPTAIN KOKI."
+</p>
+
+<p class="highlight">
+"YOU HAVE SOMETHING THAT BELONGS TO US."
+</p>
+
+<p>KOKI looked at his companions.</p>
+
+<p>Then he shouted back.</p>
+
+<p>"If you're talking about my ship, you're going to be disappointed!"</p>
+
+<p>The warrior did not smile.</p>
+
+<p class="highlight">
+"NOT YOUR SHIP."
+</p>
+
+<p class="highlight">
+"YOUR HEART."
+</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>IV. The Golden Feather</h2>
+
+<p>The keeper suddenly collapsed.</p>
+
+<p>A small golden feather fell from beneath his cloak.</p>
+
+<p>KOKI caught it before it touched the ground.</p>
+
+<p>The moment his fingers closed around it, the lighthouse exploded with golden light.</p>
+
+<p>Images rushed through his mind.</p>
+
+<p>An ocean before the birth of stars.</p>
+
+<p>A woman carrying a golden lantern.</p>
+
+<p>A terrible war between immortal beings.</p>
+
+<p>And a small wooden boat drifting toward an unfamiliar island.</p>
+
+<p class="highlight">
+Inside the boat lay a sleeping baby elephant.
+</p>
+
+<p>KOKI dropped the feather.</p>
+
+<p>His hands were trembling.</p>
+
+<p>"What was that?"</p>
+
+<p>The keeper looked at him.</p>
+
+<p>For the first time, tears appeared beneath his golden mask.</p>
+
+<p>"I promised her that I would never tell you."</p>
+
+<p>"Promised who?"</p>
+
+<p>Before the keeper could answer, a golden spear shattered the lighthouse window.</p>
+
+<p>The army had arrived.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>V. The Captain's Choice</h2>
+
+<p>The lighthouse began to collapse.</p>
+
+<p>Nox shouted for everyone to return to the ship.</p>
+
+<p>But KOKI heard something beneath the falling stones.</p>
+
+<p>A child was crying.</p>
+
+<p>Behind a broken doorway, he discovered a little creature with white wings trapped beneath a fallen pillar.</p>
+
+<p>"Captain! We have to leave!" Brann shouted.</p>
+
+<p>KOKI threw his sword aside and lifted the pillar.</p>
+
+<p>The child stared at him.</p>
+
+<p>"Why are you helping me?"</p>
+
+<p>"Because you need help."</p>
+
+<p>"But I'm one of them."</p>
+
+<p>KOKI smiled.</p>
+
+<p class="highlight">
+"That doesn't change anything."
+</p>
+
+<p>He carried the child toward the ship.</p>
+
+<p>Behind him, the white lighthouse shattered.</p>
+
+<p>The golden fleet surrounded them.</p>
+
+<p>The crowned warrior watched KOKI holding the child.</p>
+
+<p>For a moment, his expression changed.</p>
+
+<p>Then he lowered his hand.</p>
+
+<p>"Let him pass."</p>
+
+<p>His soldiers stared at him in disbelief.</p>
+
+<p class="highlight">
+"MY LORD?"
+</p>
+
+<p>The warrior turned toward the darkness.</p>
+
+<p class="highlight">
+"The prophecy has begun."
+</p>
+
+<p>KOKI's ship sailed through the opening in the fleet.</p>
+
+<p>He looked down at the little winged child.</p>
+
+<p>"What's your name?"</p>
+
+<p>The child hesitated.</p>
+
+<p>"Aster."</p>
+
+<p>"And where is your home?"</p>
+
+<p>Aster pointed toward the empty sky.</p>
+
+<p class="highlight">
+"It fell from heaven."
+</p>
+
+<p>Far beyond the ocean, an enormous island began falling through the darkness.</p>
+
+<p>And for the first time in ten thousand years, the forgotten gods were afraid.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<div class="end-card">
+
+    <div class="season-label">
+        The Fourth Voyage
+    </div>
+
+    <h3>TO BE CONTINUED...</h3>
+
+    <div class="separator">✦ ✦ ✦</div>
+
+    <p>NEXT CHAPTER · 02</p>
+
+    <h3>The Island That Fell from Heaven</h3>
+
+    <p>Somewhere beyond the forgotten ocean, a new mystery awaits.</p>
+
+    <p class="motto">
+        NO ONE LEFT BEHIND.
+    </p>
+
+</div>
+
+</main>
+
+<div class="chapter-navigation">
+
+    <a href="season3-chapter12.html">
+        ← Season Three Finale
+    </a>
+
+    <a href="story.html">
+        All Chapters
+    </a>
+
+    <span class="coming-soon">
+        Chapter 02 · Coming Soon
+    </span>
+
+</div>
+
+<section class="community">
+
+    <h3>The Fourth Voyage Has Begun</h3>
+
+    <p>
+        Beyond the stars.<br>
+        Beyond the known universe.<br>
+        Beyond everything KOKI once believed.<br><br>
+        Follow Captain KOKI on his greatest adventure yet.
+    </p>
+
+    <a
+        href="https://x.com/KokiAdventures"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Follow KOKI on X →
+    </a>
+
+</section>
+
+<footer>
+
+    <strong>NO ONE LEFT BEHIND.</strong>
+
+    <p>
+        The Adventures of KOKI<br>
+        The KOKI Chronicles · Season Four<br>
+        The Gods of the Forgotten World
+    </p>
+
+    <p>
+        Season One · Complete<br>
+        Season Two · Complete<br>
+        Season Three · Complete<br>
+        Season Four · Now Sailing
+    </p>
+
+    <p>
+        © 2026 KOKI — The Pirate Elephant.<br>
+        All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
