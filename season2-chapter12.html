@@ -186,18 +186,39 @@ footer{
   .quote{font-size:19px}
   .cover-wrap{padding:0 12px}
 }
+
+/* Unified site navigation */
+nav.koki-site-nav {
+  position:sticky; top:0; z-index:1000;
+  display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
+  gap:25px; padding:19px; margin:0; width:100%; max-width:none;
+  box-sizing:border-box; background:#111218; border:0;
+  border-bottom:1px solid #574322; border-radius:0;
+  font-family:Arial,sans-serif; line-height:1.8;
+}
+nav.koki-site-nav > a {
+  display:inline-block; color:#e8b957; font-family:Arial,sans-serif;
+  font-size:14px; font-weight:700; line-height:1.8; text-decoration:none;
+  margin:0; padding:0; border:0; background:transparent; white-space:nowrap;
+}
+nav.koki-site-nav > a:hover, nav.koki-site-nav > a:focus-visible {color:white;}
+nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
+@media(max-width:800px) {
+  nav.koki-site-nav {gap:13px; padding:15px 10px;}
+  nav.koki-site-nav > a {font-size:12px;}
+}
 </style>
 </head>
 
 <body>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="story.html">Story</a>
-<a href="tokenomics.html">Tokenomics</a>
-<a href="roadmap.html">Roadmap</a>
-<a href="community.html">Community</a>
-<a href="faq.html">FAQ</a>
+<nav class="koki-site-nav" aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="tokenomics.html">Tokenomics</a>
+  <a href="story.html" aria-current="page">Story</a>
+  <a href="roadmap.html">Roadmap</a>
+  <a href="community.html">Community</a>
+  <a href="faq.html">FAQ</a>
 </nav>
 
 <header class="hero">
