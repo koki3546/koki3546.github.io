@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,17 +6,16 @@
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PLV8VJ8P9J"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PLV8VJ8P9J');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLV8VJ8P9J');
 </script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description"
-content="Explore KOKI tokenomics on Base, including fixed supply, proposed allocation, founder holdings, Uniswap v2 liquidity, PinkLock liquidity lock verification, and trading risks.">
+<meta name="description" content="Explore KOKI tokenomics on Base, including fixed supply, official Uniswap CCA auction, token allocation, liquidity locks, founder holdings and trading risks.">
 
 <title>KOKI | Tokenomics</title>
 
@@ -24,17 +24,85 @@ content="Explore KOKI tokenomics on Base, including fixed supply, proposed alloc
 <style>
 
 :root {
-  --gold: #e8b957;
-  --muted: #b4b5bd;
-  --panel: #171920;
+  --gold:#e8b957;
+  --muted:#b4b5bd;
+  --panel:#171920;
+  --bg:#0c0d12;
+  --border:#574322;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:#f5f3ee;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+a {
+  text-decoration:none;
+}
+
+/* NAVIGATION */
+
+nav.koki-site-nav {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:25px;
+  padding:19px;
+  margin:0;
+  width:100%;
+  max-width:none;
+  background:#111218;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+nav.koki-site-nav > a {
+  display:inline-block;
+  color:var(--gold);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.8;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  white-space:nowrap;
+}
+
+nav.koki-site-nav > a:hover,
+nav.koki-site-nav > a:focus-visible {
+  color:white;
+}
+
+nav.koki-site-nav > a.auction-link,
+nav.koki-site-nav > a.hunt-link {
+  color:#ffdc91;
+}
+
+/* HERO */
 
 .token-hero {
-  text-align: center;
-  padding: 75px 20px 65px;
-  background: radial-gradient(
+  text-align:center;
+  padding:75px 20px 65px;
+  background:radial-gradient(
     ellipse at top,
     #3d2d1b 0%,
     #17171d 48%,
@@ -43,519 +111,780 @@ content="Explore KOKI tokenomics on Base, including fixed supply, proposed alloc
 }
 
 .token-logo {
-  display: block;
-  width: 160px;
-  max-width: 55vw;
-  height: auto;
-  margin: 0 auto 20px;
+  display:block;
+  width:160px;
+  max-width:55vw;
+  height:auto;
+  margin:0 auto 20px;
 }
 
 .token-label {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
 }
 
 .token-hero h1 {
-  color: var(--gold);
-  font-size: clamp(38px, 7vw, 60px);
-  margin: 15px 0;
+  color:var(--gold);
+  font-size:clamp(38px,7vw,60px);
+  margin:15px 0;
 }
 
 .token-hero p {
-  max-width: 650px;
-  margin: 0 auto;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:650px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.8;
 }
 
+/* GENERAL SECTIONS */
+
 .token-container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 65px 24px;
+  max-width:1080px;
+  margin:0 auto;
+  padding:65px 24px;
 }
 
 .token-section-title {
-  color: var(--gold);
-  text-align: center;
-  font-size: 31px;
-  margin: 0 0 15px;
+  color:var(--gold);
+  text-align:center;
+  font-size:clamp(25px,5vw,31px);
+  margin:0 0 15px;
 }
 
 .token-section-intro {
-  max-width: 720px;
-  margin: 0 auto 35px;
-  text-align: center;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:720px;
+  margin:0 auto 35px;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.8;
 }
 
 .token-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
 }
 
 .token-card {
-  padding: 30px 22px;
-  text-align: center;
-  background: var(--panel);
-  border: 1px solid #514027;
-  border-radius: 13px;
+  padding:30px 22px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:13px;
 }
 
 .token-card h3 {
-  margin: 0 0 12px;
-  color: #e7e7ec;
-  font-size: 15px;
+  margin:0 0 12px;
+  color:#e7e7ec;
+  font-size:15px;
 }
 
 .token-value {
-  color: var(--gold);
-  font-size: 23px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
+  color:var(--gold);
+  font-size:23px;
+  font-weight:bold;
+  overflow-wrap:anywhere;
 }
 
 .token-note {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 12px;
-  line-height: 1.6;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.6;
 }
 
-.feature-list {
-  max-width: 720px;
-  margin: 0 auto;
-  display: grid;
-  gap: 13px;
-}
-
-.feature {
-  padding: 17px 22px;
-  background: var(--panel);
-  border: 1px solid #403522;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.feature-icon {
-  color: var(--gold);
-  font-weight: bold;
-  font-size: 20px;
-}
-
-.contract-box {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 35px 25px;
-  text-align: center;
-  background: var(--panel);
-  border: 1px solid #70532a;
-  border-radius: 13px;
-}
-
-.contract-box h3 {
-  color: var(--gold);
-}
-
-.contract-address {
-  margin: 20px 0;
-  color: #f5f3ee;
-  font-family: monospace;
-  font-size: 15px;
-  overflow-wrap: anywhere;
-}
+/* BUTTONS */
 
 .token-button {
-  display: inline-block;
-  padding: 13px 23px;
-  margin: 5px;
-  border-radius: 7px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: #111;
-  font-weight: bold;
-  font-size: 14px;
-  text-decoration: none;
-  cursor: pointer;
+  display:inline-block;
+  padding:13px 23px;
+  margin:5px;
+  border-radius:7px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#111;
+  font-weight:bold;
+  font-size:14px;
+  text-decoration:none;
+  cursor:pointer;
 }
 
 .token-button.secondary {
-  background: transparent;
-  color: var(--gold);
+  background:transparent;
+  color:var(--gold);
 }
 
 .token-button:hover {
-  opacity: .85;
+  opacity:.85;
+}
+
+.token-button:focus-visible {
+  outline:2px solid white;
+  outline-offset:3px;
+}
+
+/* OFFICIAL AUCTION */
+
+.auction-section {
+  padding:65px 24px;
+  scroll-margin-top:110px;
+  background:radial-gradient(
+    ellipse at top,
+    #3d2d1b 0%,
+    #17171d 48%,
+    #0c0d12 90%
+  );
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+
+.auction-box {
+  max-width:1000px;
+  margin:0 auto;
+  padding:45px 30px;
+  background:rgba(12,13,18,.85);
+  border:1px solid #9c763a;
+  border-radius:18px;
+  text-align:center;
+}
+
+.auction-badge {
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.auction-title {
+  color:var(--gold);
+  font-size:clamp(30px,6vw,45px);
+  line-height:1.2;
+  margin:22px 0 12px;
+}
+
+.auction-date {
+  color:#f5f3ee;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.auction-description {
+  max-width:720px;
+  margin:18px auto;
+  color:var(--muted);
+}
+
+.auction-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:35px 0;
+}
+
+.auction-item {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:25px 15px;
+}
+
+.auction-item strong {
+  display:block;
+  color:var(--gold);
+  font-size:24px;
+  margin-bottom:8px;
+  overflow-wrap:anywhere;
+}
+
+.auction-item span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.auction-button {
+  display:inline-block;
+  padding:17px 35px;
+  background:linear-gradient(135deg,#f8d785,#c58b35);
+  color:#14110c;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:bold;
+  margin:10px 0;
+  transition:transform .2s;
+}
+
+.auction-button:hover {
+  transform:translateY(-3px);
+}
+
+.auction-notice {
+  max-width:800px;
+  margin:30px auto 0;
+  padding:22px;
+  border-top:1px solid var(--border);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+/* FEATURES */
+
+.feature-list {
+  max-width:720px;
+  margin:0 auto;
+  display:grid;
+  gap:13px;
+}
+
+.feature {
+  padding:17px 22px;
+  background:var(--panel);
+  border:1px solid #403522;
+  border-radius:9px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.feature-icon {
+  color:var(--gold);
+  font-weight:bold;
+  font-size:20px;
+}
+
+/* CONTRACT */
+
+.contract-box {
+  max-width:850px;
+  margin:0 auto;
+  padding:35px 25px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid #70532a;
+  border-radius:13px;
+}
+
+.contract-box h3 {
+  color:var(--gold);
+}
+
+.contract-address {
+  margin:20px 0;
+  color:#f5f3ee;
+  font-family:monospace;
+  font-size:15px;
+  overflow-wrap:anywhere;
 }
 
 .copy-status {
-  color: #c4e7c7;
-  font-size: 13px;
-  min-height: 20px;
-  margin-top: 12px;
+  color:#c4e7c7;
+  font-size:13px;
+  min-height:20px;
+  margin-top:12px;
 }
 
-.info-box {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 30px;
-  background: var(--panel);
-  border: 1px solid #514027;
-  border-radius: 13px;
-}
-
-.info-box h3 {
-  color: var(--gold);
-  margin-top: 0;
-}
-
-.info-box p {
-  color: var(--muted);
-  line-height: 1.9;
-}
-
-.info-box a:not(.token-button) {
-  color: var(--gold);
-}
+/* ALLOCATION */
 
 .allocation-wrap {
-  max-width: 900px;
-  margin: 0 auto;
+  max-width:900px;
+  margin:0 auto;
 }
 
 .plan-badge {
-  display: table;
-  margin: 0 auto 24px;
-  padding: 9px 17px;
-  border: 1px solid var(--gold);
-  border-radius: 30px;
-  color: var(--gold);
-  background: rgba(232,185,87,.08);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  text-align: center;
+  display:table;
+  margin:0 auto 24px;
+  padding:9px 17px;
+  border:1px solid var(--gold);
+  border-radius:30px;
+  color:var(--gold);
+  background:rgba(232,185,87,.08);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-align:center;
 }
 
 .allocation-bar {
-  display: flex;
-  height: 23px;
-  border-radius: 8px;
-  overflow: hidden;
-  margin: 0 0 25px;
+  display:flex;
+  height:30px;
+  border-radius:8px;
+  overflow:hidden;
+  margin:0 0 25px;
 }
 
 .allocation-bar span {
-  display: block;
+  display:block;
 }
 
-.alloc-liquidity { background: #e8b957; }
-.alloc-community { background: #5e94dc; }
-.alloc-content { background: #67b99a; }
-.alloc-founder { background: #ae87d9; }
-.alloc-reserve { background: #9298a4; }
+.alloc-auction {
+  background:#e8b957;
+}
+
+.alloc-liquidity {
+  background:#67b99a;
+}
+
+.alloc-community {
+  background:#5e94dc;
+}
+
+.alloc-content {
+  background:#67b99a;
+}
+
+.alloc-founder {
+  background:#ae87d9;
+}
+
+.alloc-reserve {
+  background:#9298a4;
+}
+
+.alloc-outside {
+  background:#596477;
+}
 
 .allocation-table-wrap {
-  overflow-x: auto;
-  border: 1px solid #514027;
-  border-radius: 12px;
-  background: var(--panel);
+  overflow-x:auto;
+  border:1px solid #514027;
+  border-radius:12px;
+  background:var(--panel);
 }
 
 .allocation-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 600px;
+  width:100%;
+  border-collapse:collapse;
+  min-width:600px;
 }
 
 .allocation-table th,
 .allocation-table td {
-  padding: 18px 20px;
-  text-align: left;
-  border-bottom: 1px solid #35343b;
+  padding:18px 20px;
+  text-align:left;
+  border-bottom:1px solid #35343b;
 }
 
 .allocation-table th {
-  color: var(--gold);
-  background: #202026;
-  font-size: 13px;
+  color:var(--gold);
+  background:#202026;
+  font-size:13px;
 }
 
 .allocation-table td {
-  color: #e6e6eb;
-  font-size: 14px;
+  color:#e6e6eb;
+  font-size:14px;
 }
 
 .allocation-table td:nth-child(2),
 .allocation-table td:nth-child(3),
 .allocation-table th:nth-child(2),
 .allocation-table th:nth-child(3) {
-  text-align: right;
-  white-space: nowrap;
+  text-align:right;
+  white-space:nowrap;
 }
 
 .allocation-table tr:last-child td {
-  border-bottom: none;
+  border-bottom:none;
 }
 
 .allocation-table .total-row td {
-  color: var(--gold);
-  font-weight: bold;
-  background: #222026;
+  color:var(--gold);
+  font-weight:bold;
+  background:#222026;
 }
 
 .alloc-name {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
 
 .alloc-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 3px;
-  flex-shrink: 0;
+  width:11px;
+  height:11px;
+  border-radius:3px;
+  flex-shrink:0;
 }
 
 .allocation-description {
-  margin-top: 25px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  margin-top:25px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
 }
 
 .allocation-detail {
-  background: var(--panel);
-  border: 1px solid #403522;
-  border-radius: 10px;
-  padding: 22px;
+  background:var(--panel);
+  border:1px solid #403522;
+  border-radius:10px;
+  padding:22px;
 }
 
 .allocation-detail h3 {
-  color: var(--gold);
-  font-size: 16px;
-  margin: 0 0 10px;
+  color:var(--gold);
+  font-size:16px;
+  margin:0 0 10px;
 }
 
 .allocation-detail p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+  margin:0;
+}
+
+.allocation-detail a {
+  color:var(--gold);
 }
 
 .disclosure {
-  max-width: 900px;
-  margin: 30px auto 0;
-  padding: 25px;
-  border: 1px solid #70532a;
-  background: rgba(232,185,87,.05);
-  border-radius: 12px;
+  max-width:900px;
+  margin:30px auto 0;
+  padding:25px;
+  border:1px solid #70532a;
+  background:rgba(232,185,87,.05);
+  border-radius:12px;
 }
 
 .disclosure h3 {
-  color: var(--gold);
-  margin: 0 0 12px;
+  color:var(--gold);
+  margin:0 0 12px;
 }
 
 .disclosure p {
-  color: var(--muted);
-  line-height: 1.9;
-  margin: 0 0 12px;
-  font-size: 14px;
+  color:var(--muted);
+  line-height:1.9;
+  margin:0 0 12px;
+  font-size:14px;
 }
 
 .disclosure p:last-child {
-  margin-bottom: 0;
+  margin-bottom:0;
 }
 
-.policy-grid {
-  max-width: 900px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+/* HISTORICAL ALLOCATION */
+
+.historical-plan {
+  max-width:900px;
+  margin:30px auto 0;
+  padding:25px;
+  border:1px solid #514027;
+  background:var(--panel);
+  border-radius:12px;
 }
 
-.policy-card {
-  background: var(--panel);
-  border: 1px solid #514027;
-  border-radius: 12px;
-  padding: 25px;
+.historical-plan summary {
+  color:var(--gold);
+  font-weight:bold;
+  cursor:pointer;
 }
 
-.policy-card h3 {
-  margin: 0 0 12px;
-  color: var(--gold);
-  font-size: 17px;
-}
-
-.policy-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.policy-card strong {
-  color: #f1e6cb;
-}
-
-.policy-full {
-  grid-column: 1 / -1;
-}
-
-.policy-status {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: rgba(232,185,87,.09);
-  border: 1px solid #70532a;
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
+.historical-plan p {
+  color:var(--muted);
+  font-size:14px;
 }
 
 /* LIQUIDITY LOCK */
 
 .lock-box {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 35px 28px;
-  background: linear-gradient(
+  max-width:900px;
+  margin:0 auto;
+  padding:35px 28px;
+  background:linear-gradient(
     145deg,
     #19241f,
     #171920 65%
   );
-  border: 1px solid #527b61;
-  border-radius: 15px;
-  text-align: center;
+  border:1px solid #527b61;
+  border-radius:15px;
+  text-align:center;
 }
 
 .lock-badge {
-  display: inline-block;
-  padding: 8px 18px;
-  border: 1px solid #527b61;
-  border-radius: 25px;
-  background: rgba(103,185,154,.09);
-  color: #9bd9b1;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid #527b61;
+  border-radius:25px;
+  background:rgba(103,185,154,.09);
+  color:#9bd9b1;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
 }
 
 .lock-percentage {
-  color: #9bd9b1;
-  font-size: clamp(45px, 9vw, 72px);
-  font-weight: bold;
-  margin: 20px 0 5px;
+  color:#9bd9b1;
+  font-size:clamp(45px,9vw,72px);
+  font-weight:bold;
+  margin:20px 0 5px;
 }
 
 .lock-caption {
-  color: #e5e5e5;
-  font-size: 17px;
-  font-weight: bold;
+  color:#e5e5e5;
+  font-size:17px;
+  font-weight:bold;
 }
 
 .lock-description {
-  max-width: 720px;
-  margin: 18px auto 30px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
+  max-width:720px;
+  margin:18px auto 30px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
 }
 
 .lock-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin: 30px 0;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  margin:30px 0;
 }
 
 .lock-item {
-  padding: 20px 15px;
-  background: #14191a;
-  border: 1px solid #3c5545;
-  border-radius: 9px;
+  padding:20px 15px;
+  background:#14191a;
+  border:1px solid #3c5545;
+  border-radius:9px;
 }
 
 .lock-item h4 {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: 1px;
-  margin: 0 0 10px;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:1px;
+  margin:0 0 10px;
 }
 
 .lock-item strong {
-  display: block;
-  color: #c9ebd4;
-  font-size: 17px;
-  overflow-wrap: anywhere;
+  display:block;
+  color:#c9ebd4;
+  font-size:17px;
+  overflow-wrap:anywhere;
 }
 
 .lock-proof {
-  margin: 25px 0 15px;
+  margin:25px 0 15px;
 }
 
 .lock-small {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
 }
 
+/* AUCTION LOCK */
+
+.future-lock {
+  max-width:900px;
+  margin:25px auto 0;
+  padding:35px 28px;
+  border:1px solid #9c763a;
+  background:linear-gradient(145deg,#302619,#171920);
+  border-radius:15px;
+  text-align:center;
+}
+
+.future-lock h3 {
+  color:var(--gold);
+  margin-top:0;
+}
+
+.future-lock-value {
+  color:var(--gold);
+  font-size:clamp(35px,7vw,58px);
+  font-weight:bold;
+}
+
+.future-lock p {
+  max-width:720px;
+  margin:15px auto;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* SECURITY */
+
 .security-notice {
-  max-width: 900px;
-  margin: 25px auto 0;
-  padding: 25px;
-  background: rgba(232,185,87,.05);
-  border: 1px solid #70532a;
-  border-radius: 12px;
+  max-width:900px;
+  margin:25px auto 0;
+  padding:25px;
+  background:rgba(232,185,87,.05);
+  border:1px solid #70532a;
+  border-radius:12px;
 }
 
 .security-notice h3 {
-  color: var(--gold);
-  margin: 0 0 15px;
-  font-size: 18px;
+  color:var(--gold);
+  margin:0 0 15px;
+  font-size:18px;
 }
 
 .security-notice p,
 .security-notice li {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
 }
 
 .security-notice li {
-  margin-bottom: 8px;
+  margin-bottom:8px;
 }
 
 .security-notice strong {
-  color: #f1e6cb;
+  color:#f1e6cb;
+}
+
+/* POLICY */
+
+.policy-grid {
+  max-width:900px;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.policy-card {
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:12px;
+  padding:25px;
+}
+
+.policy-card h3 {
+  margin:0 0 12px;
+  color:var(--gold);
+  font-size:17px;
+}
+
+.policy-card p {
+  margin:0 0 12px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.policy-card p:last-child {
+  margin-bottom:0;
+}
+
+.policy-card strong {
+  color:#f1e6cb;
+}
+
+.policy-full {
+  grid-column:1 / -1;
+}
+
+.policy-status {
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border-radius:20px;
+  background:rgba(232,185,87,.09);
+  border:1px solid #70532a;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+}
+
+/* INFORMATION */
+
+.info-box {
+  max-width:850px;
+  margin:0 auto;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:13px;
+}
+
+.info-box h3 {
+  color:var(--gold);
+  margin-top:0;
+}
+
+.info-box p {
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.info-box a:not(.token-button) {
+  color:var(--gold);
 }
 
 .risk-note {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 25px;
-  border: 1px solid #514027;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
+  max-width:850px;
+  margin:0 auto;
+  padding:25px;
+  border:1px solid #514027;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
 }
 
 .risk-note p {
-  margin: 0 0 16px;
+  margin:0 0 16px;
 }
 
 .risk-note p:last-child {
-  margin-bottom: 0;
+  margin-bottom:0;
+}
+
+/* FOOTER */
+
+footer {
+  text-align:center;
+  padding:35px 20px;
+  border-top:1px solid var(--border);
+  color:#93939c;
+  font-size:13px;
+}
+
+footer a {
+  color:var(--gold);
+}
+
+.koki-email-fallback {
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  margin:.5rem;
+  overflow-wrap:anywhere;
+}
+
+.koki-copy-email {
+  font:inherit;
+  font-size:.85rem;
+  color:var(--gold);
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:6px;
+  padding:.35rem .65rem;
+  cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+  nav.koki-site-nav {
+    gap:13px;
+    padding:15px 10px;
+  }
+
+  nav.koki-site-nav > a {
+    font-size:12px;
+  }
+
 }
 
 @media(max-width:750px) {
@@ -564,71 +893,97 @@ content="Explore KOKI tokenomics on Base, including fixed supply, proposed alloc
   .allocation-description,
   .policy-grid,
   .lock-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
+  }
+
+  .auction-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .auction-item {
+    padding:20px 10px;
+  }
+
+  .auction-item strong {
+    font-size:19px;
+  }
+
+  .auction-section {
+    padding:40px 15px;
+  }
+
+  .auction-box {
+    padding:30px 18px;
+  }
+
+  .auction-button {
+    width:100%;
+    padding:16px 10px;
   }
 
   .token-container {
-    padding: 50px 20px;
+    padding:50px 20px;
   }
 
   .token-hero {
-    padding: 55px 20px;
+    padding:55px 20px;
   }
 
   .contract-address {
-    font-size: 12px;
+    font-size:12px;
   }
 
   .allocation-table th,
   .allocation-table td {
-    padding: 15px 13px;
+    padding:15px 13px;
   }
 
-  .lock-box {
-    padding: 28px 18px;
+  .lock-box,
+  .future-lock {
+    padding:28px 18px;
   }
 
   .lock-proof .token-button {
-    display: block;
-    margin: 12px 0;
+    display:block;
+    margin:12px 0;
   }
 
 }
 
+@media(prefers-reduced-motion:reduce) {
 
-/* Unified site navigation */
-nav.koki-site-nav {
-  position:sticky; top:0; z-index:1000;
-  display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
-  gap:25px; padding:19px; margin:0; width:100%; max-width:none;
-  box-sizing:border-box; background:#111218; border:0;
-  border-bottom:1px solid #574322; border-radius:0;
-  font-family:Arial,sans-serif; line-height:1.8;
+  html {
+    scroll-behavior:auto;
+  }
+
+  * {
+    transition:none !important;
+  }
+
 }
-nav.koki-site-nav > a {
-  display:inline-block; color:#e8b957; font-family:Arial,sans-serif;
-  font-size:14px; font-weight:700; line-height:1.8; text-decoration:none;
-  margin:0; padding:0; border:0; background:transparent; white-space:nowrap;
-}
-nav.koki-site-nav > a:hover, nav.koki-site-nav > a:focus-visible {color:white;}
-nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
-@media(max-width:800px) {
-  nav.koki-site-nav {gap:13px; padding:15px 10px;}
-  nav.koki-site-nav > a {font-size:12px;}
-}
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav class="koki-site-nav" aria-label="Main navigation">
+
   <a href="index.html">Home</a>
+  <a class="auction-link" href="#official-auction">Auction</a>
   <a href="tokenomics.html" aria-current="page">Tokenomics</a>
   <a href="story.html">Story</a>
   <a href="roadmap.html">Roadmap</a>
   <a href="community.html">Community</a>
   <a href="faq.html">FAQ</a>
+  <a class="hunt-link" href="index.html#treasure-hunt">🏴‍☠️ Treasure Hunt</a>
+
 </nav>
+
+<!-- HERO -->
 
 <header class="token-hero">
 
@@ -647,6 +1002,18 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     a story-driven meme token built around
     the adventures of the Pirate Elephant.
   </p>
+
+  <div style="margin-top:25px;">
+
+    <a class="token-button" href="#official-auction">
+      View Official Auction →
+    </a>
+
+    <a class="token-button secondary" href="#token-allocation">
+      Explore Token Allocation →
+    </a>
+
+  </div>
 
 </header>
 
@@ -683,11 +1050,17 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     </div>
 
     <div class="token-card">
+
       <h3>Total Supply</h3>
+
       <div class="token-value">
         1,000,000,000,000
       </div>
-      <div class="token-note">1 Trillion KOKI</div>
+
+      <div class="token-note">
+        1 Trillion KOKI
+      </div>
+
     </div>
 
     <div class="token-card">
@@ -704,6 +1077,495 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
 </section>
 
+<!-- OFFICIAL AUCTION -->
+
+<section class="auction-section" id="official-auction">
+
+  <div class="auction-box">
+
+    <span class="auction-badge">
+      OFFICIAL UNISWAP CCA AUCTION
+    </span>
+
+    <h2 class="auction-title">
+      KOKI TOKEN AUCTION
+    </h2>
+
+    <div class="auction-date">
+      December 16 – 30, 2026
+    </div>
+
+    <p class="auction-description">
+      KOKI has registered a Continuous Clearing
+      Auction on Uniswap, representing a new
+      milestone in the project's token distribution
+      and liquidity development.
+    </p>
+
+    <div class="auction-grid">
+
+      <div class="auction-item">
+        <strong>500 Billion</strong>
+        <span>Total Auction Allocation</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>250 Billion</strong>
+        <span>Available for Auction</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>250 Billion</strong>
+        <span>Reserved for New Liquidity</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>3.25 ETH</strong>
+        <span>Minimum Funding Threshold</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>13 ETH</strong>
+        <span>Initial Minimum FDV</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>365 Days</strong>
+        <span>Configured Liquidity Lock</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>ETH</strong>
+        <span>Auction Quote Currency</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>0.3%</strong>
+        <span>Configured Pool Fee Tier</span>
+      </div>
+
+      <div class="auction-item">
+        <strong>Base</strong>
+        <span>Blockchain Network</span>
+      </div>
+
+    </div>
+
+    <div class="token-label">
+      MINIMUM TOKEN PRICE
+    </div>
+
+    <div class="contract-address"
+         style="color:#e8b957;font-size:20px;">
+
+      0.000000000013 ETH
+
+    </div>
+
+    <p class="auction-description">
+      This is the configured minimum auction price,
+      not a guaranteed final auction price,
+      market price or future valuation.
+    </p>
+
+    <a class="auction-button"
+       href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackAuction()">
+
+      VIEW OFFICIAL AUCTION ↗
+
+    </a>
+
+    <div style="margin-top:25px;">
+
+      <div class="token-label">
+        OFFICIAL AUCTION ADDRESS
+      </div>
+
+      <div class="contract-address">
+        0x7969ffe0f88d4820276f780043b850bc50f04168
+      </div>
+
+      <a class="token-button secondary"
+         href="https://basescan.org/address/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        View Auction Address on BaseScan ↗
+
+      </a>
+
+    </div>
+
+    <div class="auction-notice">
+
+      <strong>Important Auction Information</strong>
+
+      <p>
+        The auction was registered on December 10,
+        2026, and is scheduled to run from
+        December 16 to December 30, 2026.
+        Check the official Uniswap auction page
+        for exact local times and current status.
+      </p>
+
+      <p>
+        The new liquidity pool launch is conditional
+        upon meeting the minimum funding threshold
+        of 3.25 ETH and other applicable auction
+        requirements.
+      </p>
+
+      <p>
+        The auction allocation consists of
+        250 billion KOKI available for sale and
+        250 billion KOKI reserved for liquidity.
+        Actual token sales, proceeds, liquidity
+        deployment and final allocation depend
+        on the auction outcome and contract terms.
+      </p>
+
+      <p>
+        The configured 365-day liquidity lock
+        applies to the new liquidity position
+        if successfully created.
+        It is separate from the existing
+        Uniswap v2 PinkLock position.
+      </p>
+
+      <p>
+        Auction registration does not constitute
+        approval, endorsement, or security
+        certification by Uniswap.
+      </p>
+
+      <p>
+        Participation is intended for adults
+        who are legally eligible to participate.
+        KOKI is a speculative digital asset.
+        Participants may lose their entire contribution.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CURRENT TOKEN ALLOCATION -->
+
+<section class="token-container" id="token-allocation"
+         style="scroll-margin-top:110px;">
+
+  <h2 class="token-section-title">
+    Token Allocation
+  </h2>
+
+  <p class="token-section-intro">
+    Allocation of the fixed one-trillion KOKI supply,
+    reflecting the registered December 2026
+    auction configuration.
+  </p>
+
+  <div class="allocation-wrap">
+
+    <div class="plan-badge">
+      AUCTION ALLOCATION · DECEMBER 10, 2026
+    </div>
+
+    <div class="allocation-bar"
+         role="img"
+         aria-label="25 percent auction supply, 25 percent liquidity reserve, and 50 percent outside the auction allocation.">
+
+      <span class="alloc-auction"
+            style="width:25%"></span>
+
+      <span class="alloc-liquidity"
+            style="width:25%"></span>
+
+      <span class="alloc-outside"
+            style="width:50%"></span>
+
+    </div>
+
+    <div class="allocation-table-wrap">
+
+      <table class="allocation-table">
+
+        <thead>
+
+          <tr>
+            <th>Category</th>
+            <th>Allocation</th>
+            <th>KOKI Amount</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr>
+
+            <td>
+
+              <div class="alloc-name">
+
+                <span class="alloc-dot alloc-auction"></span>
+
+                Uniswap Auction Supply
+
+              </div>
+
+            </td>
+
+            <td>25%</td>
+            <td>250,000,000,000</td>
+
+          </tr>
+
+          <tr>
+
+            <td>
+
+              <div class="alloc-name">
+
+                <span class="alloc-dot alloc-liquidity"></span>
+
+                New Liquidity Reserve
+
+              </div>
+
+            </td>
+
+            <td>25%</td>
+            <td>250,000,000,000</td>
+
+          </tr>
+
+          <tr>
+
+            <td>
+
+              <div class="alloc-name">
+
+                <span class="alloc-dot alloc-outside"></span>
+
+                Outside Auction Allocation
+
+              </div>
+
+            </td>
+
+            <td>50%</td>
+            <td>500,000,000,000</td>
+
+          </tr>
+
+          <tr class="total-row">
+
+            <td>Total Supply</td>
+            <td>100%</td>
+            <td>1,000,000,000,000</td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="allocation-description">
+
+      <div class="allocation-detail">
+
+        <h3>Public Auction Supply · 25%</h3>
+
+        <p>
+          250 billion KOKI are allocated for
+          the registered Uniswap Continuous
+          Clearing Auction.
+          This represents the configured sale
+          supply, not completed token sales
+          or current circulating supply.
+        </p>
+
+      </div>
+
+      <div class="allocation-detail">
+
+        <h3>New Liquidity Reserve · 25%</h3>
+
+        <p>
+          250 billion KOKI are reserved for
+          the potential new liquidity position.
+          Actual deployment is conditional
+          upon the auction outcome and
+          applicable contract requirements.
+        </p>
+
+      </div>
+
+      <div class="allocation-detail">
+
+        <h3>Outside Auction Allocation · 50%</h3>
+
+        <p>
+          The remaining 500 billion KOKI
+          are outside the registered auction
+          allocation. This includes directly
+          held tokens, existing liquidity
+          and other previously transferred
+          or distributed tokens.
+          It does not represent a single
+          founder wallet balance.
+        </p>
+
+      </div>
+
+      <div class="allocation-detail">
+
+        <h3>Community &amp; Project Development</h3>
+
+        <p>
+          Future community rewards, storytelling,
+          creative development and project
+          reserves will require an updated
+          allocation framework.
+          No new fixed percentage for these
+          categories has been finalized.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="disclosure">
+
+      <h3>Allocation Transparency</h3>
+
+      <p>
+        The December 2026 auction allocation
+        represents 50% of the total fixed
+        KOKI supply.
+      </p>
+
+      <p>
+        This does not mean that 50% of the
+        supply has been sold or distributed
+        to independent token holders.
+        Auction deposits, completed sales,
+        circulating supply and liquidity
+        positions are separate concepts.
+      </p>
+
+      <p>
+        The previous proposed token allocation
+        framework is under review following
+        the registration of the Uniswap auction.
+        No revised long-term founder, community,
+        content or reserve percentages are
+        represented as finalized.
+      </p>
+
+      <p>
+        Future token transfers, vesting decisions
+        and allocation changes should be
+        disclosed through official project channels.
+      </p>
+
+    </div>
+
+    <!-- HISTORICAL ALLOCATION -->
+
+    <details class="historical-plan">
+
+      <summary>
+        View Previous Proposed Allocation Framework
+      </summary>
+
+      <p>
+        The following framework was published
+        before the December 2026 auction.
+        It was a preliminary proposal and
+        was not implemented as separate
+        on-chain allocations.
+      </p>
+
+      <p>
+        It is retained for historical transparency
+        and must not be interpreted as an additional
+        allocation on top of the new auction
+        allocation. A revised long-term framework
+        remains to be established.
+      </p>
+
+      <div class="allocation-table-wrap">
+
+        <table class="allocation-table">
+
+          <thead>
+
+            <tr>
+              <th>Previous Proposed Category</th>
+              <th>Allocation</th>
+              <th>KOKI Amount</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Liquidity Reserve</td>
+              <td>10%</td>
+              <td>100,000,000,000</td>
+            </tr>
+
+            <tr>
+              <td>Community &amp; Ecosystem</td>
+              <td>30%</td>
+              <td>300,000,000,000</td>
+            </tr>
+
+            <tr>
+              <td>Story &amp; Content Development</td>
+              <td>20%</td>
+              <td>200,000,000,000</td>
+            </tr>
+
+            <tr>
+              <td>Founder Long-Term Holdings</td>
+              <td>20%</td>
+              <td>200,000,000,000</td>
+            </tr>
+
+            <tr>
+              <td>Long-Term Project Reserve</td>
+              <td>20%</td>
+              <td>200,000,000,000</td>
+            </tr>
+
+            <tr class="total-row">
+              <td>Historical Proposed Total</td>
+              <td>100%</td>
+              <td>1,000,000,000,000</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </details>
+
+  </div>
+
+</section>
+
 <!-- TOKEN FEATURES -->
 
 <section class="token-container">
@@ -713,30 +1575,43 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   </h2>
 
   <p class="token-section-intro">
-    Core token properties based on the
+    Core token properties reported for the
     deployed KOKI smart contract.
+    Users should verify the contract independently.
   </p>
 
   <div class="feature-list">
 
     <div class="feature">
+
       <span class="feature-icon">✓</span>
+
       Fixed Supply at Deployment
+
     </div>
 
     <div class="feature">
+
       <span class="feature-icon">✓</span>
+
       No Additional Minting Function
+
     </div>
 
     <div class="feature">
+
       <span class="feature-icon">✓</span>
+
       No Transfer Tax
+
     </div>
 
     <div class="feature">
+
       <span class="feature-icon">✓</span>
+
       No Blacklist Function
+
     </div>
 
   </div>
@@ -761,26 +1636,162 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <h3>BASE MAINNET CONTRACT ADDRESS</h3>
 
     <div class="contract-address" id="contractAddress">
+
       0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6
+
     </div>
 
     <button class="token-button"
             type="button"
             onclick="copyContract()">
+
       Copy Contract Address
+
     </button>
 
     <a class="token-button secondary"
        href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
        target="_blank"
        rel="noopener noreferrer">
+
       View on BaseScan ↗
+
     </a>
 
     <div class="copy-status"
          id="copyStatus"
          role="status"
          aria-live="polite"></div>
+
+  </div>
+
+</section>
+
+<!-- FOUNDER HOLDINGS -->
+
+<section class="token-container">
+
+  <h2 class="token-section-title">
+    Founder Holdings &amp; Transparency
+  </h2>
+
+  <p class="token-section-intro">
+    Historical holdings and the reported
+    wallet balance following the December
+    2026 auction registration.
+  </p>
+
+  <div class="token-grid">
+
+    <div class="token-card">
+
+      <h3>November 26, 2026</h3>
+
+      <div class="token-value">
+        999 Billion
+      </div>
+
+      <div class="token-note">
+        Historical founder wallet balance
+      </div>
+
+    </div>
+
+    <div class="token-card">
+
+      <h3>Auction Allocation</h3>
+
+      <div class="token-value">
+        500 Billion
+      </div>
+
+      <div class="token-note">
+        Allocated to the December auction
+      </div>
+
+    </div>
+
+    <div class="token-card">
+
+      <h3>December 10, 2026</h3>
+
+      <div class="token-value">
+        ~489 Billion
+      </div>
+
+      <div class="token-note">
+        Reported post-deposit wallet balance
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="disclosure">
+
+    <h3>Founder Wallet Disclosure</h3>
+
+    <p>
+      Following the initial liquidity deployment
+      on October 23, 2026, approximately
+      999 billion KOKI remained in the
+      founder-operated wallet, while
+      1 billion KOKI was initially deposited
+      into the WETH / KOKI pool.
+    </p>
+
+    <p>
+      As of the November 26, 2026 review,
+      approximately 99.9% of the total supply
+      remained in the deployer wallet,
+      and only three holders were identified.
+      These figures represent historical
+      observations.
+    </p>
+
+    <p>
+      Following the December 10, 2026 auction
+      deposit of 500 billion KOKI, the founder
+      reported a remaining wallet balance of
+      approximately 489 billion KOKI.
+      This is a reported snapshot, not an
+      independently reconciled live balance.
+    </p>
+
+    <p>
+      The difference between historical holdings,
+      the auction deposit and the reported
+      remaining balance requires reconciliation
+      against the complete on-chain transfer history.
+    </p>
+
+    <p>
+      Directly held founder tokens are not
+      covered by the existing PinkLock LP lock.
+      No separate founder token vesting,
+      token lockup or automated release mechanism
+      has been disclosed as implemented.
+    </p>
+
+    <p>
+      Token ownership concentration remains
+      a significant market risk.
+      Auction allocation does not by itself
+      establish decentralized token ownership.
+    </p>
+
+    <div style="text-align:center;margin-top:20px;">
+
+      <a class="token-button secondary"
+         href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6#balances"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        Verify Token Holders on BaseScan ↗
+
+      </a>
+
+    </div>
 
   </div>
 
@@ -795,16 +1806,17 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   </h2>
 
   <p class="token-section-intro">
-    Publicly verifiable on-chain information
-    about the KOKI liquidity lock on Base Mainnet.
-    The initial LP position was locked on
-    November 26, 2026.
+    KOKI's existing Uniswap v2 liquidity lock
+    and the separate configured lock for the
+    December 2026 auction.
   </p>
+
+  <!-- EXISTING PINKLOCK -->
 
   <div class="lock-box">
 
     <div class="lock-badge">
-      LP TOKENS LOCKED · PINKLOCK V2
+      EXISTING LP TOKENS LOCKED · PINKLOCK V2
     </div>
 
     <div class="lock-percentage">
@@ -818,8 +1830,8 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <p class="lock-description">
       All LP tokens held by the founder-operated
       wallet were deposited into PinkLock V2.
-      As confirmed on November 26, 2026,
-      the locked position represents effectively
+      As reported on November 26, 2026,
+      the locked position represented effectively
       100% of the LP supply at that time,
       excluding Uniswap v2's standard
       1,000 wei minimum liquidity.
@@ -828,45 +1840,69 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <div class="lock-grid">
 
       <div class="lock-item">
+
         <h4>LIQUIDITY LOCKER</h4>
+
         <strong>PinkLock V2</strong>
+
       </div>
 
       <div class="lock-item">
+
         <h4>NETWORK</h4>
+
         <strong>Base Mainnet</strong>
+
       </div>
 
       <div class="lock-item">
+
         <h4>LOCK DATE</h4>
+
         <strong>November 26, 2026</strong>
+
       </div>
 
       <div class="lock-item">
+
         <h4>UNLOCK DATE</h4>
+
         <strong>November 26, 2027</strong>
+
       </div>
 
       <div class="lock-item">
+
         <h4>LOCKED LP AMOUNT</h4>
+
         <strong>
           3,162.277660168379330998 LP
         </strong>
+
       </div>
 
       <div class="lock-item">
+
         <h4>PUBLIC LOCK ID</h4>
+
         <strong>1054509</strong>
+
       </div>
 
       <div class="lock-item">
+
         <h4>TRADING PAIR</h4>
+
         <strong>WETH / KOKI</strong>
+
       </div>
 
       <div class="lock-item">
+
         <h4>LOCK TYPE</h4>
+
         <strong>Time-Based LP Lock</strong>
+
       </div>
 
     </div>
@@ -877,23 +1913,27 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
          href="https://www.pinksale.finance/pinklock/base/record/1054509"
          target="_blank"
          rel="noopener noreferrer">
+
         Verify Liquidity Lock on PinkLock ↗
+
       </a>
 
       <a class="token-button secondary"
          href="https://basescan.org/tx/0x549cc33ca7346783a67894273a47c33f0df092a5d72e0b738f403bb3a18f23ad"
          target="_blank"
          rel="noopener noreferrer">
+
         View Lock Transaction on BaseScan ↗
+
       </a>
 
     </div>
 
     <p class="lock-small">
-      The lock owner cannot withdraw the locked
-      LP tokens before the unlock date,
-      shorten the lock period, or reduce
-      the locked amount.
+      Under the reported lock terms, the owner
+      cannot withdraw the locked LP tokens
+      before the unlock date, shorten the lock
+      period or reduce the locked amount.
       Lock ownership can be transferred,
       and the LP tokens can be withdrawn
       after the lock expires.
@@ -901,8 +1941,8 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
     <p class="lock-small">
       This lock applies only to the specified
-      LP tokens. Newly created LP tokens are
-      not automatically covered by this lock.
+      LP tokens. Newly created LP tokens
+      are not automatically covered by this lock.
       The percentage of total LP supply locked
       may change as additional liquidity is added.
     </p>
@@ -917,47 +1957,130 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
   </div>
 
+  <!-- NEW AUCTION LOCK -->
+
+  <div class="future-lock">
+
+    <span class="auction-badge">
+      NEW AUCTION LIQUIDITY · CONDITIONAL
+    </span>
+
+    <h3 style="margin-top:20px;">
+      Uniswap Auction Liquidity Lock
+    </h3>
+
+    <div class="future-lock-value">
+      365 DAYS
+    </div>
+
+    <p>
+      The December 2026 Uniswap auction
+      has a configured liquidity lock
+      duration of 365 days.
+    </p>
+
+    <div class="auction-grid">
+
+      <div class="auction-item">
+
+        <strong>250 Billion</strong>
+
+        <span>KOKI Liquidity Reserve</span>
+
+      </div>
+
+      <div class="auction-item">
+
+        <strong>3.25 ETH</strong>
+
+        <span>Minimum Funding Threshold</span>
+
+      </div>
+
+      <div class="auction-item">
+
+        <strong>365 Days</strong>
+
+        <span>Configured Lock Duration</span>
+
+      </div>
+
+    </div>
+
+    <p>
+      The new liquidity position has not been
+      represented as already created or locked.
+      Its creation depends on the auction
+      outcome and contract requirements.
+    </p>
+
+    <p>
+      The final deployed liquidity amount,
+      lock transaction, unlock date and
+      verification details should be
+      disclosed after successful deployment.
+    </p>
+
+    <a class="token-button"
+       href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackAuction()">
+
+      Verify Auction Configuration ↗
+
+    </a>
+
+  </div>
+
   <!-- SECURITY CLASSIFICATION -->
 
   <div class="security-notice">
 
-    <h3>Security Classification &amp; Transparency</h3>
+    <h3>
+      Security Classification &amp; Transparency
+    </h3>
 
     <p>
       On November 26, 2026, Blockaid confirmed
       through an independent on-chain check
       that the existing KOKI LP position
       had been successfully locked
-      through PinkLock V2.
+      through PinkLock V2, according to
+      the project's reported correspondence.
     </p>
 
     <p>
+
       <strong>
         Blockaid's existing token warning
-        remains in place.
+        remained in place at the time of review.
       </strong>
+
       Confirmation of the liquidity lock
       does not constitute security approval,
       an independent contract audit,
       or an endorsement of KOKI.
+
     </p>
 
     <p>
       Blockaid identified the following
-      outstanding concerns:
+      outstanding concerns during the
+      November 26, 2026 review:
     </p>
 
     <ul>
 
       <li>
-        The liquidity pool remains very small,
+        The liquidity pool was very small,
         with approximately 0.01 WETH
         at the time of review.
       </li>
 
       <li>
         Approximately 99.9% of the total
-        KOKI supply remains concentrated
+        KOKI supply was concentrated
         in the deployer wallet.
       </li>
 
@@ -968,7 +2091,7 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
       <li>
         Meaningful organic trading activity
-        has not yet been demonstrated.
+        had not yet been demonstrated.
       </li>
 
     </ul>
@@ -980,264 +2103,25 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       holder structure, transparent project
       wallet and vesting information,
       genuine trading activity across
-      24-hour, 7-day, and 30-day periods,
-      and proof that any newly created
-      LP tokens are also locked or burned.
+      24-hour, 7-day and 30-day periods,
+      and proof that newly created liquidity
+      positions are also locked or burned.
     </p>
 
     <p>
-      The project acknowledges these concerns.
-      No claim is made that the existing
-      warning will be removed.
-      Users should assess all risks
-      independently before interacting
-      with the token.
+      The December 2026 Uniswap auction
+      represents a new project development,
+      but auction registration alone does not
+      resolve these concerns.
     </p>
 
-  </div>
-
-</section>
-
-<!-- PROPOSED TOKEN ALLOCATION -->
-
-<section class="token-container">
-
-  <h2 class="token-section-title">
-    Proposed Token Allocation
-  </h2>
-
-  <p class="token-section-intro">
-    A preliminary allocation framework for
-    KOKI's long-term development.
-    These percentages are proposals,
-    not completed distributions.
-  </p>
-
-  <div class="allocation-wrap">
-
-    <div class="plan-badge">
-      PROPOSED PLAN · NOT YET IMPLEMENTED
-    </div>
-
-    <div class="allocation-bar"
-         role="img"
-         aria-label="Proposed allocation: 10 percent liquidity, 30 percent community, 20 percent content, 20 percent founder, and 20 percent reserve.">
-
-      <span class="alloc-liquidity" style="width:10%"></span>
-      <span class="alloc-community" style="width:30%"></span>
-      <span class="alloc-content" style="width:20%"></span>
-      <span class="alloc-founder" style="width:20%"></span>
-      <span class="alloc-reserve" style="width:20%"></span>
-
-    </div>
-
-    <div class="allocation-table-wrap">
-
-      <table class="allocation-table">
-
-        <thead>
-          <tr>
-            <th>Category</th>
-            <th>Allocation</th>
-            <th>KOKI Amount</th>
-          </tr>
-        </thead>
-
-        <tbody>
-
-          <tr>
-            <td>
-              <div class="alloc-name">
-                <span class="alloc-dot alloc-liquidity"></span>
-                Liquidity Reserve
-              </div>
-            </td>
-            <td>10%</td>
-            <td>100,000,000,000</td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="alloc-name">
-                <span class="alloc-dot alloc-community"></span>
-                Community &amp; Ecosystem
-              </div>
-            </td>
-            <td>30%</td>
-            <td>300,000,000,000</td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="alloc-name">
-                <span class="alloc-dot alloc-content"></span>
-                Story &amp; Content Development
-              </div>
-            </td>
-            <td>20%</td>
-            <td>200,000,000,000</td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="alloc-name">
-                <span class="alloc-dot alloc-founder"></span>
-                Founder Long-Term Holdings
-              </div>
-            </td>
-            <td>20%</td>
-            <td>200,000,000,000</td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="alloc-name">
-                <span class="alloc-dot alloc-reserve"></span>
-                Long-Term Project Reserve
-              </div>
-            </td>
-            <td>20%</td>
-            <td>200,000,000,000</td>
-          </tr>
-
-          <tr class="total-row">
-            <td>Total</td>
-            <td>100%</td>
-            <td>1,000,000,000,000</td>
-          </tr>
-
-        </tbody>
-
-      </table>
-
-    </div>
-
-    <div class="allocation-description">
-
-      <div class="allocation-detail">
-
-        <h3>Liquidity Reserve · 10%</h3>
-
-        <p>
-          Intended for decentralized exchange
-          liquidity and potential future trading
-          infrastructure. An initial
-          1,000,000,000 KOKI was deployed
-          to the Uniswap v2 pool.
-          The resulting founder-held LP tokens
-          were locked on November 26, 2026.
-          The broader 10% reserve remains
-          a proposed allocation, not a completed
-          segregation of tokens.
-        </p>
-
-      </div>
-
-      <div class="allocation-detail">
-
-        <h3>Community &amp; Ecosystem · 30%</h3>
-
-        <p>
-          Proposed for future community initiatives,
-          reader engagement, and ecosystem activities.
-          A pilot Treasure Hunt offers 1,000,000 KOKI each to the first 100 eligible participants, with manual weekend distribution after verification. This pilot does not implement the proposed 30% allocation. See <a href="https://zealy.io/cw/kokiadventures/questboard/46c9ee89-6e32-4f36-80ca-9ac11d1d11ee/67d0b117-ba16-44e7-ba1c-75127292124b">official quest terms</a>.
-        </p>
-
-      </div>
-
-      <div class="allocation-detail">
-
-        <h3>Story &amp; Content Development · 20%</h3>
-
-        <p>
-          Proposed to support KOKI storytelling,
-          artwork, and possible future creative
-          formats. Specific uses and release
-          conditions remain undecided.
-        </p>
-
-      </div>
-
-      <div class="allocation-detail">
-
-        <h3>Founder Holdings · 20%</h3>
-
-        <p>
-          Proposed as the founder's long-term
-          allocation. Vesting, lockup terms,
-          and any future sale policy for
-          founder-held KOKI tokens have
-          not yet been established.
-        </p>
-
-      </div>
-
-      <div class="allocation-detail">
-
-        <h3>Long-Term Reserve · 20%</h3>
-
-        <p>
-          Proposed for future project needs
-          and unforeseen development expenses.
-          Release and management policies
-          will require further disclosure.
-        </p>
-
-      </div>
-
-    </div>
-
-    <div class="disclosure">
-
-      <h3>Transparency &amp; Current Holdings</h3>
-
-      <p>
-        Following the initial liquidity deployment
-        on October 23, 2026, approximately
-        999,000,000,000 KOKI remained in the
-        founder-operated wallet, while
-        1,000,000,000 KOKI was deposited into
-        the WETH / KOKI pool.
-      </p>
-
-      <p>
-        As of the November 26, 2026 review,
-        approximately 99.9% of the total supply
-        remained in the deployer wallet,
-        and only three holders were identified.
-        The proposed allocations above have
-        not been transferred into separate
-        dedicated wallets or vesting contracts.
-      </p>
-
-      <p>
-        The existing founder-held LP tokens
-        have been locked through PinkLock V2
-        until November 26, 2027.
-        However, this LP lock does not lock
-        the KOKI tokens held directly
-        in the founder-operated wallet.
-      </p>
-
-      <p>
-        No separate KOKI token vesting,
-        founder token lockup, or automated
-        token release mechanism has been implemented.
-        The proposed founder allocation
-        is not currently locked.
-      </p>
-
-      <p>
-        Future token transfers, liquidity
-        deployments, vesting decisions,
-        and changes to this proposed plan
-        should be disclosed through
-        official project channels.
-        On-chain balances may change
-        after this page is published.
-      </p>
-
-    </div>
+    <p>
+      No claim is made that the existing
+      warning has been removed or will be removed.
+      Users should check the current security
+      classification and assess all risks
+      independently.
+    </p>
 
   </div>
 
@@ -1252,12 +2136,9 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   </h2>
 
   <p class="token-section-intro">
-    KOKI's first liquidity pool launched on
-    Base Mainnet on October 23, 2026.
-    The founder-held LP position was subsequently
-    locked on November 26, 2026.
-    The information below describes the
-    initial deployment and management policy.
+    Transparency regarding existing liquidity,
+    the December 2026 auction and future
+    liquidity management.
   </p>
 
   <div class="policy-grid">
@@ -1265,7 +2146,7 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <div class="policy-card">
 
       <span class="policy-status">
-        LIVE · DEPLOYED OCTOBER 23, 2026
+        DEPLOYED OCTOBER 23, 2026
       </span>
 
       <h3>Initial Liquidity Deployment</h3>
@@ -1276,29 +2157,37 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
         pool was created on Base with
         <strong>0.01 ETH</strong> and
         <strong>1,000,000,000 KOKI</strong>.
-        This represents 0.1% of the total KOKI supply.
-        The initial pool value was approximately
-        US$48, based on the starting exchange ratio.
-        Pool balances and value can change with trading.
+      </p>
+
+      <p>
+        This represented 0.1% of the total
+        KOKI supply. The initial pool value
+        was approximately US$48, based on
+        the starting exchange ratio.
+        Pool balances and value can change
+        with trading.
       </p>
 
     </div>
 
     <div class="policy-card">
 
-      <h3>Liquidity Ownership</h3>
+      <h3>Existing Liquidity Ownership</h3>
 
       <p>
-        The initial liquidity was provided by
-        the founder-operated wallet.
+        The initial liquidity was provided
+        by the founder-operated wallet.
         On November 26, 2026, all LP tokens
         held by this wallet were transferred
         into PinkLock V2.
+      </p>
+
+      <p>
         The founder no longer directly held
-        LP tokens at the time of verification.
-        The lock owner retains the right
-        to transfer lock ownership and
-        withdraw the locked LP tokens
+        those LP tokens at the time of
+        verification. The lock owner retains
+        the right to transfer lock ownership
+        and withdraw the locked LP tokens
         after the unlock date.
       </p>
 
@@ -1307,22 +2196,84 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <div class="policy-card">
 
       <span class="policy-status">
-        LOCKED UNTIL NOVEMBER 26, 2027
+        EXISTING LP LOCK
       </span>
 
-      <h3>Liquidity Lock Status</h3>
+      <h3>PinkLock Liquidity Status</h3>
 
       <p>
-        <strong>
-          The existing founder-held LP position
-          is locked through PinkLock V2.
-        </strong>
-        The locked LP tokens cannot be
-        withdrawn before November 26, 2027.
-        The lock duration cannot be shortened
-        and the locked amount cannot be reduced.
+        The existing founder-held LP position
+        is reported locked through PinkLock V2
+        until November 26, 2027.
+      </p>
+
+      <p>
         This lock does not automatically
-        cover future LP tokens.
+        cover future liquidity positions
+        or directly held KOKI tokens.
+      </p>
+
+    </div>
+
+    <div class="policy-card">
+
+      <span class="policy-status">
+        REGISTERED DECEMBER 10, 2026
+      </span>
+
+      <h3>Uniswap CCA Auction</h3>
+
+      <p>
+        A total of 500 billion KOKI
+        has been allocated to the auction,
+        including 250 billion KOKI
+        available for sale and 250 billion
+        KOKI reserved for new liquidity.
+      </p>
+
+      <p>
+        The auction is scheduled for
+        December 16–30, 2026.
+      </p>
+
+    </div>
+
+    <div class="policy-card">
+
+      <h3>Auction Launch Requirements</h3>
+
+      <p>
+        The configured minimum funding
+        threshold is <strong>3.25 ETH</strong>.
+        The new pool launch is conditional
+        upon meeting this threshold and
+        other applicable contract requirements.
+      </p>
+
+      <p>
+        Actual liquidity deployment and
+        proceeds allocation will depend
+        on the auction contract and outcome.
+      </p>
+
+    </div>
+
+    <div class="policy-card">
+
+      <h3>New Liquidity Lock Configuration</h3>
+
+      <p>
+        The auction has a configured
+        <strong>365-day liquidity lock</strong>
+        for the new liquidity position.
+      </p>
+
+      <p>
+        This is a separate arrangement
+        from the existing PinkLock V2 lock.
+        Final lock verification should be
+        published following successful
+        liquidity deployment.
       </p>
 
     </div>
@@ -1332,18 +2283,46 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       <h3>Founder Token Holdings</h3>
 
       <p>
-        As of November 26, 2026,
-        approximately
-        <strong>999 billion KOKI</strong>
-        remained in the founder-operated wallet.
-        These directly held KOKI tokens
-        are not covered by the LP lock.
-        The proposed allocation categories
-        have not been implemented through
-        separate dedicated wallets
-        or vesting contracts.
-        Wallet balances may change over time.
+        Approximately 489 billion KOKI
+        remained in the founder wallet,
+        according to the reported
+        December 10, 2026 post-deposit balance.
       </p>
+
+      <p>
+        These directly held tokens are
+        not covered by the existing LP lock.
+        No separate founder vesting or
+        token lockup has been disclosed
+        as implemented.
+      </p>
+
+    </div>
+
+    <div class="policy-card">
+
+      <h3>Community Development</h3>
+
+      <p>
+        The KOKI Treasure Hunt is a pilot
+        community activity offering
+        1,000,000 KOKI each to the first
+        100 eligible participants,
+        subject to verification and availability.
+      </p>
+
+      <p>
+        Participation does not require
+        purchasing KOKI. Rewards have no
+        guaranteed monetary value.
+      </p>
+
+      <a class="token-button secondary"
+         href="index.html#treasure-hunt">
+
+        View Treasure Hunt →
+
+      </a>
 
     </div>
 
@@ -1355,12 +2334,15 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
         Additional liquidity may be provided
         in the future, subject to available
         resources and project development.
-        Any newly created LP tokens will
-        require separate locking or burning
-        to receive equivalent withdrawal
-        restrictions.
+      </p>
+
+      <p>
+        Newly created liquidity positions
+        require separate locking or equivalent
+        restrictions where applicable.
         No additional liquidity amount,
-        deployment date, or future lock period
+        deployment date or future lock period
+        beyond the disclosed configurations
         is guaranteed.
       </p>
 
@@ -1373,8 +2355,12 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       <p>
         The project intends to disclose material
         liquidity additions, withdrawals,
-        ownership changes, and management decisions
-        through official channels.
+        ownership changes, auction results,
+        token allocation changes and management
+        decisions through official channels.
+      </p>
+
+      <p>
         These disclosure intentions do not impose
         on-chain restrictions on the founder wallet.
         The existing PinkLock contract restricts
@@ -1392,14 +2378,21 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
         The initial pool is extremely small.
         Even modest trades can cause substantial
         price movements and slippage.
-        Trading bots, arbitrage, and concentrated
+        Trading bots, arbitrage and concentrated
         token ownership can increase volatility.
-        Liquidity providers face impermanent loss
-        and smart contract risks.
-        Locking LP tokens does not prevent
-        token sales, market losses, or price declines.
-        There is no guarantee that holders can
-        sell KOKI at an expected price or at all.
+      </p>
+
+      <p>
+        Liquidity providers face impermanent
+        loss and smart contract risks.
+        Locking liquidity does not prevent
+        token sales, market losses or price declines.
+      </p>
+
+      <p>
+        There is no guarantee that holders
+        can sell KOKI at an expected price
+        or at all.
       </p>
 
     </div>
@@ -1418,12 +2411,15 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
   <div class="info-box">
 
-    <h3>Trading Status: LIVE on Uniswap v2</h3>
+    <h3>Existing Uniswap v2 Pool</h3>
 
     <p>
       KOKI's first WETH / KOKI liquidity pool
       was deployed on Base Mainnet on
       <strong>October 23, 2026</strong>.
+    </p>
+
+    <p>
       Initial liquidity consisted of
       0.01 ETH and 1,000,000,000 KOKI.
       The pool uses Uniswap v2's 0.3%
@@ -1443,7 +2439,9 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     </p>
 
     <div class="contract-address">
+
       0x74bb775f2bc3a4f85b7d48498725bbddd9716261
+
     </div>
 
     <p>
@@ -1452,28 +2450,45 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
          href="https://app.uniswap.org/swap?chain=base&amp;inputCurrency=ETH&amp;outputCurrency=0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
          target="_blank"
          rel="noopener noreferrer">
+
         View KOKI on Uniswap ↗
+
       </a>
 
       <a class="token-button secondary"
          href="https://basescan.org/address/0x74bb775f2bc3a4f85b7d48498725bbddd9716261"
          target="_blank"
          rel="noopener noreferrer">
+
         Verify Pool on BaseScan ↗
+
       </a>
 
       <a class="token-button secondary"
          href="https://basescan.org/tx/0xfad73821f652e83865dab2eb3df20457f5b9212fff040d37e04b3d7530cea570"
          target="_blank"
          rel="noopener noreferrer">
+
         View Launch Transaction ↗
+
       </a>
 
       <a class="token-button secondary"
          href="https://www.pinksale.finance/pinklock/base/record/1054509"
          target="_blank"
          rel="noopener noreferrer">
+
         Verify LP Lock ↗
+
+      </a>
+
+      <a class="token-button secondary"
+         href="https://dexscreener.com/base/0x74bb775f2bc3a4f85b7d48498725bbddd9716261"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        View DEX Screener ↗
+
       </a>
 
     </p>
@@ -1481,33 +2496,95 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <p>
       <strong>Important:</strong>
       Although the existing founder-held
-      LP tokens are locked, the pool
-      remains extremely small.
-      Pool reserves, LP ownership percentages,
+      LP tokens are reported locked,
+      the initial liquidity was extremely small.
+      Pool reserves, LP ownership percentages
       and market prices can change.
-      Founder-held KOKI tokens remain unlocked.
     </p>
 
     <p>
-      Blockaid's existing warning remains active.
       Users should not interpret the liquidity
       lock as a guarantee of token safety,
-      sufficient liquidity, or financial returns.
-      Always verify the KOKI token contract,
-      Base network, pool address,
-      and trade details before confirming
-      any transaction.
+      sufficient liquidity or financial returns.
+    </p>
+
+  </div>
+
+  <!-- NEW AUCTION -->
+
+  <div class="info-box" style="margin-top:25px;">
+
+    <h3>
+      December 2026 Uniswap CCA Auction
+    </h3>
+
+    <p>
+      <strong>Registration:</strong>
+      December 10, 2026
     </p>
 
     <p>
-      Official project updates are published
-      through the KOKI website and
-      <a href="https://x.com/KokiAdventures"
-         target="_blank"
-         rel="noopener noreferrer">
-        KOKI's official X account
-      </a>.
+      <strong>Scheduled Auction Period:</strong>
+      December 16–30, 2026
     </p>
+
+    <p>
+      <strong>Auction Supply:</strong>
+      250,000,000,000 KOKI
+    </p>
+
+    <p>
+      <strong>New Liquidity Reserve:</strong>
+      250,000,000,000 KOKI
+    </p>
+
+    <p>
+      <strong>Minimum Funding Threshold:</strong>
+      3.25 ETH
+    </p>
+
+    <p>
+      <strong>Configured Liquidity Lock:</strong>
+      365 days
+    </p>
+
+    <p>
+      <strong>Configured Pool Fee Tier:</strong>
+      0.3%
+    </p>
+
+    <p>
+      The auction is separate from the existing
+      Uniswap v2 trading pool.
+      Successful fundraising and creation
+      of the new liquidity position are
+      not guaranteed.
+    </p>
+
+    <p>
+      Review the official auction page
+      for the latest status, contract terms,
+      proceeds allocation and participation rules.
+    </p>
+
+    <a class="token-button"
+       href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackAuction()">
+
+      View Official Auction ↗
+
+    </a>
+
+    <a class="token-button secondary"
+       href="https://basescan.org/address/0x7969ffe0f88d4820276f780043b850bc50f04168"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      Verify Auction Address ↗
+
+    </a>
 
   </div>
 
@@ -1524,12 +2601,12 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   <div class="risk-note">
 
     <p>
-      KOKI is a story-driven meme token and
-      creative community project. Holding
-      KOKI does not provide shares in a
-      company, ownership of KOKI intellectual
-      property, dividends, or guaranteed
-      financial returns.
+      KOKI is a story-driven meme token
+      and creative community project.
+      Holding KOKI does not provide shares
+      in a company, ownership of KOKI
+      intellectual property, dividends
+      or guaranteed financial returns.
     </p>
 
     <p>
@@ -1541,19 +2618,34 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <p>
       Cryptocurrency markets are highly volatile.
       Limited liquidity can cause extreme price
-      movements, slippage, and difficulty selling
+      movements, slippage and difficulty selling
       tokens. Buyers may lose their entire investment.
     </p>
 
     <p>
-      Liquidity locking reduces the risk of
-      early withdrawal of the specified
-      locked LP tokens.
+      Liquidity locking reduces the risk
+      of early withdrawal of the specified
+      locked liquidity position.
       It does not eliminate other risks,
       including concentrated token ownership,
       token sales, price manipulation,
-      smart contract vulnerabilities,
-      or withdrawal after the lock expires.
+      smart contract vulnerabilities or
+      withdrawal after the lock expires.
+    </p>
+
+    <p>
+      Auction participation involves additional
+      risks, including uncertain final prices,
+      unsuccessful fundraising, smart contract
+      risks, transaction fees and potential
+      loss of contributed assets.
+    </p>
+
+    <p>
+      The December 2026 auction allocation
+      is not evidence of completed token
+      distribution, sufficient liquidity
+      or decentralized ownership.
     </p>
 
     <p>
@@ -1561,54 +2653,189 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       independent confirmation of an LP lock
       do not constitute an independent
       security audit or endorsement.
-      This website does not provide financial advice.
-      Always verify the contract and conduct
-      independent research.
+    </p>
+
+    <p>
+      The existing Blockaid security warning
+      was reported as remaining in place
+      at the November 26, 2026 review.
+      Check the current warning status
+      before interacting with KOKI.
+    </p>
+
+    <p>
+      Token-related financial participation
+      is intended only for legally eligible adults.
+      Reading KOKI stories and participating
+      in free community activities do not
+      require token purchases.
+    </p>
+
+    <p>
+      This website does not provide financial
+      advice or promise future returns.
+      Always verify the contract, network,
+      auction terms and transaction details,
+      and conduct independent research.
     </p>
 
   </div>
 
 </section>
 
+<!-- OFFICIAL CHANNELS -->
+
+<section class="token-container"
+         style="text-align:center;">
+
+  <div class="token-label">
+    THE KOKI CHRONICLES
+  </div>
+
+  <h2 class="token-section-title"
+      style="margin-top:15px;">
+
+    One Token. One Story. Endless Adventures.
+
+  </h2>
+
+  <p class="token-section-intro">
+
+    Follow official KOKI channels for
+    auction results, liquidity updates,
+    project disclosures and the adventures
+    of the Pirate Elephant.
+
+  </p>
+
+  <a class="token-button"
+     href="https://x.com/KokiAdventures"
+     target="_blank"
+     rel="noopener noreferrer">
+
+    Follow KOKI on X ↗
+
+  </a>
+
+  <a class="token-button secondary"
+     href="story.html">
+
+    Explore the Story →
+
+  </a>
+
+  <a class="token-button secondary"
+     href="community.html">
+
+    Join the Community →
+
+  </a>
+
+</section>
+
 </main>
+
+<!-- FOOTER -->
 
 <footer>
 
-  <p>© 2026 KOKI — The Pirate Elephant</p>
+  <p>
+    © 2026 KOKI — The Pirate Elephant
+  </p>
 
   <p>
+
     <a href="index.html">Home</a>
+
     ·
+
+    <a href="#official-auction">Auction</a>
+
+    ·
+
     <a href="community.html">Community</a>
+
     ·
+
     <a href="https://x.com/KokiAdventures"
        target="_blank"
-       rel="noopener noreferrer">X</a>
+       rel="noopener noreferrer">
+
+      X
+
+    </a>
+
     ·
-    <a href="mailto:aadhzz@hanmail.net">Contact</a>
-    <span class="koki-email-fallback"><span>aadhzz@hanmail.net</span> <button type="button" class="koki-copy-email">Copy email</button> <span class="koki-copy-status" role="status" aria-live="polite"></span></span>
+
+    <a href="mailto:aadhzz@hanmail.net">
+
+      Contact
+
+    </a>
+
+  </p>
+
+  <div class="koki-email-fallback">
+
+    <span>aadhzz@hanmail.net</span>
+
+    <button type="button"
+            class="koki-copy-email">
+
+      Copy email
+
+    </button>
+
+    <span class="koki-copy-status"
+          role="status"
+          aria-live="polite"></span>
+
+  </div>
+
+  <p style="
+    color:#e8b957;
+    letter-spacing:3px;
+    margin-top:25px;">
+
+    NO ONE LEFT BEHIND.
+
+  </p>
+
+  <p style="
+    color:#93939c;
+    font-size:12px;
+    margin-top:20px;">
+
+    Page information updated: December 10, 2026.
+    Historical and reported figures are not live on-chain data.
+
   </p>
 
 </footer>
 
 <script>
 
+/* COPY CONTRACT ADDRESS */
+
 const KOKI_CONTRACT =
   "0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6";
 
 async function copyContract() {
 
-  const status = document.getElementById("copyStatus");
+  const status =
+    document.getElementById("copyStatus");
 
   try {
 
     await navigator.clipboard.writeText(KOKI_CONTRACT);
 
-    status.textContent = "✓ Contract address copied!";
+    status.textContent =
+      "✓ Contract address copied!";
 
   } catch (error) {
 
-    const address = document.getElementById("contractAddress");
+    const address =
+      document.getElementById("contractAddress");
 
     const range = document.createRange();
 
@@ -1627,20 +2854,54 @@ async function copyContract() {
 
 }
 
+/* AUCTION ANALYTICS */
+
+function trackAuction() {
+
+  if (typeof gtag === "function") {
+
+    gtag("event", "auction_click", {
+
+      event_category:"KOKI Auction",
+
+      event_label:"Tokenomics Official Auction"
+
+    });
+
+  }
+
+}
+
+/* COPY EMAIL */
+
+document.querySelectorAll('.koki-copy-email')
+.forEach(function(button) {
+
+  button.addEventListener('click', async function() {
+
+    const status =
+      button.parentElement.querySelector('.koki-copy-status');
+
+    try {
+
+      await navigator.clipboard.writeText(
+        'aadhzz@hanmail.net'
+      );
+
+      status.textContent = 'Copied!';
+
+    } catch (error) {
+
+      status.textContent =
+        'Please copy manually: aadhzz@hanmail.net';
+
+    }
+
+  });
+
+});
+
 </script>
 
-<script>
-  document.querySelectorAll('.koki-copy-email').forEach(function(button) {
-    button.addEventListener('click', async function() {
-      const status = button.parentElement.querySelector('.koki-copy-status');
-      try {
-        await navigator.clipboard.writeText('aadhzz@hanmail.net');
-        status.textContent = 'Copied!';
-      } catch (error) {
-        status.textContent = 'Please copy manually: aadhzz@hanmail.net';
-      }
-    });
-  });
-</script>
 </body>
 </html>
