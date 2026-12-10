@@ -16,27 +16,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description"
-content="Join the KOKI community. Follow the Pirate Elephant, explore the KOKI Chronicles, verify the Base token contract, and review official Uniswap v2 liquidity information.">
+content="Join the KOKI community. Explore the Pirate Elephant universe, follow the KOKI Chronicles, discover the December 2026 Uniswap Auction, and verify official KOKI token information on Base.">
 
 <title>KOKI | Community & Contact</title>
 
 <link rel="stylesheet" href="style.css">
 
 <style>
+
 :root {
-  --gold: #e8b957;
-  --muted: #b4b5bd;
-  --panel: #171920;
+  --gold:#e8b957;
+  --muted:#b4b5bd;
+  --panel:#171920;
+  --bg:#0c0d12;
+  --border:#574322;
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:#f5f3ee;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+/* NAVIGATION */
+
+nav.koki-site-nav {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:25px;
+  padding:19px;
+  margin:0;
+  width:100%;
+  max-width:none;
+  background:#111218;
+  border:0;
+  border-bottom:1px solid #574322;
+  border-radius:0;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+nav.koki-site-nav > a {
+  display:inline-block;
+  color:#e8b957;
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.8;
+  text-decoration:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  white-space:nowrap;
+}
+
+nav.koki-site-nav > a:hover,
+nav.koki-site-nav > a:focus-visible {
+  color:white;
+}
+
+nav.koki-site-nav > a.hunt-link,
+nav.koki-site-nav > a.auction-link {
+  color:#ffdc91;
+}
+
+/* HERO */
+
 .community-hero {
-  text-align: center;
-  padding: 75px 20px 65px;
-  background: radial-gradient(
+  text-align:center;
+  padding:75px 20px 65px;
+  background:radial-gradient(
     ellipse at top,
     #3d2d1b 0%,
     #17171d 48%,
@@ -45,315 +110,752 @@ content="Join the KOKI community. Follow the Pirate Elephant, explore the KOKI C
 }
 
 .community-logo {
-  display: block;
-  width: 165px;
-  max-width: 55vw;
-  height: auto;
-  margin: 0 auto 20px;
+  display:block;
+  width:165px;
+  max-width:55vw;
+  height:auto;
+  margin:0 auto 20px;
 }
 
 .community-label {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
 }
 
 .community-hero h1 {
-  color: var(--gold);
-  font-size: clamp(38px, 7vw, 60px);
-  margin: 15px 0;
+  color:var(--gold);
+  font-size:clamp(36px,7vw,60px);
+  line-height:1.3;
+  margin:15px 0;
 }
 
 .community-hero p {
-  max-width: 650px;
-  margin: 0 auto;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:680px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.hero-status {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:25px;
 }
 
 .launch-label {
-  display: inline-block;
-  margin-top: 22px;
-  padding: 8px 17px;
-  border: 1px solid #32674b;
-  border-radius: 30px;
-  background: #173b2a;
-  color: #a5e4bd;
-  font-size: 12px;
-  font-weight: bold;
+  display:inline-block;
+  padding:8px 17px;
+  border:1px solid #32674b;
+  border-radius:30px;
+  background:#173b2a;
+  color:#a5e4bd;
+  font-size:12px;
+  font-weight:bold;
 }
 
+.auction-label {
+  display:inline-block;
+  padding:8px 17px;
+  border:1px solid #9c763a;
+  border-radius:30px;
+  background:#302619;
+  color:#ffdc91;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.hero-actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+/* GENERAL SECTIONS */
+
 .community-container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 70px 24px;
+  max-width:1080px;
+  margin:0 auto;
+  padding:65px 24px;
+  scroll-margin-top:110px;
 }
 
 .community-title {
-  color: var(--gold);
-  text-align: center;
-  font-size: 32px;
-  margin: 0 0 15px;
+  color:var(--gold);
+  text-align:center;
+  font-size:32px;
+  margin:0 0 15px;
 }
 
 .community-intro {
-  max-width: 720px;
-  margin: 0 auto 40px;
-  text-align: center;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:720px;
+  margin:0 auto 40px;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.8;
 }
 
+.section-label {
+  color:var(--gold);
+  text-align:center;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+/* AUCTION SECTION */
+
+.auction-panel {
+  position:relative;
+  max-width:1000px;
+  margin:0 auto;
+  padding:45px 30px;
+  background:radial-gradient(
+    ellipse at top,
+    #40301d,
+    #171920 75%
+  );
+  border:1px solid #9c763a;
+  border-radius:18px;
+  text-align:center;
+}
+
+.auction-badge {
+  display:inline-block;
+  padding:7px 17px;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  color:var(--gold);
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.auction-panel h2 {
+  color:var(--gold);
+  font-size:clamp(28px,6vw,43px);
+  line-height:1.3;
+  margin:20px 0 10px;
+}
+
+.auction-date {
+  color:#f5f3ee;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.auction-description {
+  max-width:750px;
+  margin:20px auto;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.auction-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:30px 0;
+}
+
+.auction-stat {
+  padding:24px 12px;
+  background:#14151b;
+  border:1px solid #70532a;
+  border-radius:10px;
+}
+
+.auction-stat strong {
+  display:block;
+  color:var(--gold);
+  font-size:25px;
+  overflow-wrap:anywhere;
+}
+
+.auction-stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.auction-actions {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.auction-primary {
+  display:inline-block;
+  padding:16px 28px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  background:linear-gradient(
+    135deg,
+    #f8d785,
+    #c58b35
+  );
+  color:#14110c;
+  font-weight:bold;
+  font-size:15px;
+  text-decoration:none;
+  transition:transform .2s;
+}
+
+.auction-primary:hover {
+  transform:translateY(-3px);
+}
+
+.auction-secondary {
+  display:inline-block;
+  padding:16px 25px;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  color:var(--gold);
+  background:transparent;
+  font-size:14px;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.auction-secondary:hover {
+  background:rgba(232,185,87,.08);
+}
+
+.auction-note {
+  max-width:750px;
+  margin:25px auto 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.auction-note strong {
+  color:var(--gold);
+}
+
+/* COMMUNITY CARDS */
+
 .community-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
 }
 
 .community-card {
-  background: var(--panel);
-  border: 1px solid #514027;
-  border-radius: 15px;
-  padding: 35px 28px;
-  text-align: center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:15px;
+  padding:35px 28px;
+  text-align:center;
+  transition:border-color .2s,transform .2s;
+}
+
+.community-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.community-card.featured {
+  border-color:#9c763a;
+  background:linear-gradient(
+    145deg,
+    #292219,
+    #171920 65%
+  );
 }
 
 .community-icon {
-  font-size: 36px;
-  margin-bottom: 15px;
+  font-size:38px;
+  margin-bottom:15px;
 }
 
 .community-card h3 {
-  color: var(--gold);
-  font-size: 22px;
-  margin: 10px 0 15px;
+  color:var(--gold);
+  font-size:22px;
+  margin:10px 0 15px;
 }
 
 .community-card p {
-  color: var(--muted);
-  line-height: 1.8;
+  color:var(--muted);
+  line-height:1.8;
+  flex:1;
 }
 
 .community-button {
-  display: inline-block;
-  padding: 13px 23px;
-  margin-top: 15px;
-  border-radius: 7px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
-  color: #111;
-  font-weight: bold;
-  text-decoration: none;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 14px;
+  display:inline-block;
+  padding:13px 23px;
+  margin-top:15px;
+  border-radius:7px;
+  border:1px solid var(--gold);
+  background:var(--gold);
+  color:#111;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+  font-family:inherit;
+  font-size:14px;
 }
 
 .community-button.secondary {
-  background: transparent;
-  color: var(--gold);
+  background:transparent;
+  color:var(--gold);
 }
 
 .community-button:hover {
-  opacity: .85;
+  opacity:.85;
 }
 
 .community-status {
-  display: inline-block;
-  padding: 7px 13px;
-  margin-top: 15px;
-  border: 1px solid #6b6252;
-  border-radius: 30px;
-  color: var(--muted);
-  font-size: 13px;
+  display:inline-block;
+  padding:7px 13px;
+  margin-top:15px;
+  border:1px solid #6b6252;
+  border-radius:30px;
+  color:var(--muted);
+  font-size:12px;
 }
 
+/* TREASURE HUNT */
+
+.treasure-panel {
+  max-width:950px;
+  margin:0 auto;
+  padding:45px 30px;
+  background:radial-gradient(
+    ellipse at top,
+    #392c1c,
+    #171920 75%
+  );
+  border:1px solid #9c763a;
+  border-radius:16px;
+  text-align:center;
+}
+
+.treasure-panel h2 {
+  color:var(--gold);
+  font-size:32px;
+  margin:10px 0 15px;
+}
+
+.treasure-panel p {
+  max-width:700px;
+  margin:15px auto;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.treasure-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:30px 0;
+}
+
+.treasure-stat {
+  padding:20px 10px;
+  border:1px solid #70532a;
+  border-radius:8px;
+  background:#14151b;
+}
+
+.treasure-stat strong {
+  display:block;
+  color:var(--gold);
+  font-size:23px;
+}
+
+.treasure-stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.treasure-panel .treasure-note {
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* TRADING PANEL */
+
 .trading-panel {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 35px;
-  background: var(--panel);
-  border: 1px solid #80602e;
-  border-radius: 15px;
+  max-width:900px;
+  margin:0 auto;
+  padding:35px;
+  background:var(--panel);
+  border:1px solid #80602e;
+  border-radius:15px;
 }
 
 .trading-panel h3 {
-  color: var(--gold);
-  margin-top: 0;
+  color:var(--gold);
+  margin-top:0;
 }
 
 .trading-panel p {
-  color: var(--muted);
-  line-height: 1.9;
+  color:var(--muted);
+  line-height:1.9;
 }
 
 .trading-panel a:not(.community-button) {
-  color: var(--gold);
+  color:var(--gold);
+}
+
+.trading-divider {
+  border:0;
+  border-top:1px solid #514027;
+  margin:35px 0;
 }
 
 .contract-address {
-  display: block;
-  padding: 14px;
-  margin: 15px 0;
-  border: 1px solid #514027;
-  border-radius: 7px;
-  background: #0c0d12;
-  color: #f5f3ee;
-  font-family: monospace;
-  font-size: 13px;
-  overflow-wrap: anywhere;
+  display:block;
+  padding:14px;
+  margin:15px 0;
+  border:1px solid #514027;
+  border-radius:7px;
+  background:#0c0d12;
+  color:#f5f3ee;
+  font-family:monospace;
+  font-size:13px;
+  overflow-wrap:anywhere;
 }
 
 .copy-status {
-  color: #a5e4bd;
-  font-size: 12px;
-  min-height: 20px;
+  color:#a5e4bd;
+  font-size:12px;
+  min-height:20px;
 }
 
 .trading-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 20px 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:20px 0;
 }
 
 .trading-actions .community-button {
-  margin-top: 0;
+  margin-top:0;
 }
 
+.liquidity-info {
+  padding:20px;
+  margin:20px 0;
+  background:#14151b;
+  border:1px solid #514027;
+  border-radius:9px;
+}
+
+.liquidity-info h4 {
+  color:var(--gold);
+  margin:0 0 12px;
+}
+
+.liquidity-info p {
+  margin:8px 0;
+  font-size:14px;
+}
+
+.security-notice {
+  padding:22px;
+  margin-top:25px;
+  background:#211d18;
+  border:1px solid #80602e;
+  border-radius:9px;
+}
+
+.security-notice strong {
+  color:var(--gold);
+}
+
+/* CONTACT */
+
 .contact-panel {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 45px 30px;
-  text-align: center;
-  background: var(--panel);
-  border: 1px solid #80602e;
-  border-radius: 16px;
+  max-width:850px;
+  margin:0 auto;
+  padding:45px 30px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid #80602e;
+  border-radius:16px;
 }
 
 .contact-panel h3 {
-  color: var(--gold);
-  font-size: 27px;
+  color:var(--gold);
+  font-size:27px;
 }
 
 .contact-panel p {
-  color: var(--muted);
-  line-height: 1.8;
+  color:var(--muted);
+  line-height:1.8;
 }
 
 .contact-actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 25px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
 }
 
 .contact-email {
-  display: block;
-  margin-top: 25px;
-  color: var(--gold);
-  font-size: 15px;
-  overflow-wrap: anywhere;
+  display:block;
+  margin-top:25px;
+  color:var(--gold);
+  font-size:15px;
+  overflow-wrap:anywhere;
 }
 
+.koki-email-fallback {
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  margin:.5rem;
+  overflow-wrap:anywhere;
+}
+
+.koki-copy-email {
+  font:inherit;
+  font-size:.85rem;
+  color:var(--gold);
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:6px;
+  padding:.35rem .65rem;
+  cursor:pointer;
+}
+
+.koki-copy-status {
+  color:#a5e4bd;
+  font-size:12px;
+}
+
+/* COMMUNITY SPIRIT */
+
 .community-note {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 25px;
-  border: 1px solid #514027;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-  text-align: center;
+  max-width:850px;
+  margin:0 auto;
+  padding:30px;
+  border:1px solid #514027;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  text-align:center;
 }
 
 .community-note a {
-  color: var(--gold);
+  color:var(--gold);
 }
 
 .community-note strong {
-  color: var(--gold);
+  color:var(--gold);
 }
 
+.spirit-message {
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 35px;
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.9;
+}
+
+.spirit-message strong {
+  color:var(--gold);
+}
+
+/* FOOTER */
+
 footer {
-  text-align: center;
-  padding: 35px 20px;
-  border-top: 1px solid #40321e;
-  color: #93939c;
-  font-size: 13px;
+  text-align:center;
+  padding:35px 20px;
+  border-top:1px solid #40321e;
+  color:#93939c;
+  font-size:13px;
 }
 
 footer a {
-  color: var(--gold);
+  color:var(--gold);
+  text-decoration:none;
+}
+
+.footer-motto {
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-top:25px;
+}
+
+.footer-update {
+  color:#93939c;
+  font-size:12px;
+  margin-top:20px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline:2px solid white;
+  outline-offset:3px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+  nav.koki-site-nav {
+    gap:13px;
+    padding:15px 10px;
+  }
+
+  nav.koki-site-nav > a {
+    font-size:12px;
+  }
+
 }
 
 @media(max-width:750px) {
+
   .community-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:1fr;
   }
 
   .community-container {
-    padding: 55px 20px;
+    padding:45px 20px;
   }
 
   .community-hero {
-    padding: 55px 20px;
+    padding:55px 20px;
+  }
+
+  .community-title {
+    font-size:27px;
+  }
+
+  .auction-panel {
+    padding:30px 18px;
+  }
+
+  .auction-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .auction-stat {
+    padding:18px 8px;
+  }
+
+  .auction-stat strong {
+    font-size:19px;
+  }
+
+  .auction-stat span {
+    font-size:11px;
+  }
+
+  .auction-primary,
+  .auction-secondary {
+    width:100%;
+    text-align:center;
+  }
+
+  .treasure-panel {
+    padding:30px 18px;
+  }
+
+  .treasure-grid {
+    grid-template-columns:1fr;
   }
 
   .contact-panel {
-    padding: 35px 20px;
+    padding:35px 20px;
   }
 
   .trading-panel {
-    padding: 25px 20px;
+    padding:25px 20px;
   }
 
   .trading-actions .community-button {
-    width: 100%;
-    text-align: center;
+    width:100%;
+    text-align:center;
+  }
+
+  .contact-actions .community-button {
+    width:100%;
   }
 
   .contract-address {
-    font-size: 11px;
+    font-size:11px;
   }
+
+  .community-card {
+    padding:30px 20px;
+  }
+
+  .community-note {
+    padding:22px 18px;
+  }
+
 }
 
-/* Unified site navigation */
-nav.koki-site-nav {
-  position:sticky; top:0; z-index:1000;
-  display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
-  gap:25px; padding:19px; margin:0; width:100%; max-width:none;
-  box-sizing:border-box; background:#111218; border:0;
-  border-bottom:1px solid #574322; border-radius:0;
-  font-family:Arial,sans-serif; line-height:1.8;
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior:auto;
+  }
+
+  * {
+    transition:none !important;
+  }
+
 }
-nav.koki-site-nav > a {
-  display:inline-block; color:#e8b957; font-family:Arial,sans-serif;
-  font-size:14px; font-weight:700; line-height:1.8; text-decoration:none;
-  margin:0; padding:0; border:0; background:transparent; white-space:nowrap;
-}
-nav.koki-site-nav > a:hover, nav.koki-site-nav > a:focus-visible {color:white;}
-nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
-@media(max-width:800px) {
-  nav.koki-site-nav {gap:13px; padding:15px 10px;}
-  nav.koki-site-nav > a {font-size:12px;}
-}
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav class="koki-site-nav" aria-label="Main navigation">
+
   <a href="index.html">Home</a>
+
+  <a class="auction-link"
+     href="#official-auction">
+    Auction
+  </a>
+
   <a href="tokenomics.html">Tokenomics</a>
+
   <a href="story.html">Story</a>
+
   <a href="roadmap.html">Roadmap</a>
-  <a href="community.html" aria-current="page">Community</a>
+
+  <a href="community.html"
+     aria-current="page">
+    Community
+  </a>
+
   <a href="faq.html">FAQ</a>
+
+  <a class="hunt-link"
+     href="#treasure-hunt">
+    🏴‍☠️ Treasure Hunt
+  </a>
+
 </nav>
+
+<!-- HERO -->
 
 <header class="community-hero">
 
@@ -373,49 +875,245 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     and become part of the Pirate Elephant universe.
   </p>
 
-  <div class="launch-label">
-    UNISWAP v2 LIQUIDITY DEPLOYED
+  <div class="hero-status">
+
+    <span class="launch-label">
+      UNISWAP V2 LIQUIDITY DEPLOYED
+    </span>
+
+    <span class="auction-label">
+      DECEMBER 2026 AUCTION REGISTERED
+    </span>
+
+  </div>
+
+  <div class="hero-actions">
+
+    <a class="community-button"
+       href="https://x.com/KokiAdventures"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackCommunity('x_follow')">
+
+      Follow KOKI on X ↗
+
+    </a>
+
+    <a class="community-button secondary"
+       href="story.html">
+
+      Explore the Chronicles →
+
+    </a>
+
   </div>
 
 </header>
 
 <main>
 
+<!-- OFFICIAL AUCTION -->
+
+<section class="community-container"
+         id="official-auction">
+
+  <div class="auction-panel">
+
+    <span class="auction-badge">
+      NEW PROJECT MILESTONE
+    </span>
+
+    <h2>KOKI Uniswap Auction</h2>
+
+    <div class="auction-date">
+      December 16 – 30, 2026
+    </div>
+
+    <p class="auction-description">
+
+      A new chapter begins for the KOKI project.
+
+      KOKI has registered a Continuous Clearing
+      Auction on Uniswap using the existing
+      KOKI token on Base Mainnet.
+
+      The auction is intended to facilitate
+      token distribution, price discovery
+      and potential new liquidity development.
+
+    </p>
+
+    <div class="auction-grid">
+
+      <div class="auction-stat">
+
+        <strong>500 Billion</strong>
+
+        <span>Total Auction Allocation</span>
+
+      </div>
+
+      <div class="auction-stat">
+
+        <strong>250 Billion</strong>
+
+        <span>Public Auction Supply</span>
+
+      </div>
+
+      <div class="auction-stat">
+
+        <strong>250 Billion</strong>
+
+        <span>New Liquidity Reserve</span>
+
+      </div>
+
+      <div class="auction-stat">
+
+        <strong>3.25 ETH</strong>
+
+        <span>Minimum Funding Threshold</span>
+
+      </div>
+
+      <div class="auction-stat">
+
+        <strong>365 Days</strong>
+
+        <span>Configured Liquidity Lock</span>
+
+      </div>
+
+      <div class="auction-stat">
+
+        <strong>13 ETH</strong>
+
+        <span>Initial Minimum FDV</span>
+
+      </div>
+
+    </div>
+
+    <div class="auction-actions">
+
+      <a class="auction-primary"
+         href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="trackCommunity('auction_click')">
+
+        VIEW OFFICIAL AUCTION ↗
+
+      </a>
+
+      <a class="auction-secondary"
+         href="faq.html#official-auction">
+
+        Auction FAQ →
+
+      </a>
+
+      <a class="auction-secondary"
+         href="tokenomics.html">
+
+        Tokenomics →
+
+      </a>
+
+    </div>
+
+    <p class="auction-note">
+
+      <strong>Auction Status:</strong>
+      Registration completed.
+
+      Successful fundraising, token distribution
+      and new liquidity deployment remain
+      conditional on the auction outcome
+      and applicable contract requirements.
+
+      Check the official auction page for exact
+      opening and closing times and current status.
+
+    </p>
+
+    <p class="auction-note">
+
+      Token-related financial participation
+      is intended only for legally eligible adults.
+
+      Purchasing tokens is not required
+      to enjoy KOKI stories or participate
+      in free community activities.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- COMMUNITY CHANNELS -->
+
 <section class="community-container">
+
+  <div class="section-label">
+    FIND YOUR PLACE IN THE CREW
+  </div>
 
   <h2 class="community-title">
     Welcome Aboard!
   </h2>
 
   <p class="community-intro">
+
     KOKI is a story-driven meme token on Base,
     inspired by courage, friendship,
-    creativity, and adventure.
-    Discover the project and follow its progress.
+    creativity and adventure.
+
+    Discover the stories, connect with the project
+    and follow the journey.
+
   </p>
 
   <div class="community-grid">
 
-    <article class="community-card">
+    <!-- X -->
+
+    <article class="community-card featured">
 
       <div class="community-icon">𝕏</div>
 
       <h3>Follow KOKI on X</h3>
 
       <p>
-        Discover project announcements,
+
+        Discover official project announcements,
         new stories, character updates,
-        and future community activities.
+        original artwork, auction updates
+        and community activities.
+
       </p>
 
       <a class="community-button"
          href="https://x.com/KokiAdventures"
          target="_blank"
-         rel="noopener noreferrer">
-        Follow @KokiAdventures →
+         rel="noopener noreferrer"
+         onclick="trackCommunity('x_follow')">
+
+        Follow @KokiAdventures ↗
+
       </a>
 
+      <span class="community-status">
+
+        Official Social Channel
+
+      </span>
+
     </article>
+
+    <!-- STORIES -->
 
     <article class="community-card">
 
@@ -424,17 +1122,107 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       <h3>The KOKI Chronicles</h3>
 
       <p>
+
         Explore the adventures of KOKI,
-        Finn, Veyra, and their friends.
-        Three seasons are complete with 36 chapters.
+        Finn, Veyra and their friends.
+
+        Three seasons are complete
+        with 36 chapters.
+
+        Discover a world of mystery,
+        courage and friendship.
+
       </p>
 
       <a class="community-button"
          href="story.html">
+
         Read the Story →
+
       </a>
 
+      <span class="community-status">
+
+        3 Seasons · 36 Chapters
+
+      </span>
+
     </article>
+
+    <!-- TREASURE HUNT -->
+
+    <article class="community-card featured">
+
+      <div class="community-icon">🗺️</div>
+
+      <h3>KOKI Treasure Hunt</h3>
+
+      <p>
+
+        Discover the official KOKI
+        community campaign on Zealy.
+
+        Explore the KOKI universe
+        and review available quests
+        and campaign eligibility.
+
+        No token purchase is required.
+
+      </p>
+
+      <a class="community-button"
+         href="#treasure-hunt">
+
+        Explore Treasure Hunt →
+
+      </a>
+
+      <span class="community-status">
+
+        Free Community Activity
+
+      </span>
+
+    </article>
+
+    <!-- AUCTION -->
+
+    <article class="community-card featured">
+
+      <div class="community-icon">⚓</div>
+
+      <h3>Official Uniswap Auction</h3>
+
+      <p>
+
+        Review the registered KOKI
+        Continuous Clearing Auction,
+        scheduled for December 16–30, 2026.
+
+        Explore the token allocation,
+        funding conditions and liquidity plans.
+
+      </p>
+
+      <a class="community-button"
+         href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="trackCommunity('auction_click')">
+
+        View Auction Information ↗
+
+      </a>
+
+      <span class="community-status">
+
+        Auction Registered
+
+      </span>
+
+    </article>
+
+    <!-- TOKEN -->
 
     <article class="community-card">
 
@@ -443,18 +1231,30 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       <h3>KOKI Token</h3>
 
       <p>
+
         Learn about the KOKI meme token
-        on Base, including token supply,
-        liquidity information,
-        and the official contract address.
+        on Base, including total supply,
+        auction allocation, liquidity information
+        and the official token contract.
+
       </p>
 
       <a class="community-button"
          href="tokenomics.html">
+
         Explore $KOKI →
+
       </a>
 
+      <span class="community-status">
+
+        Base Mainnet · ERC-20
+
+      </span>
+
     </article>
+
+    <!-- ROADMAP -->
 
     <article class="community-card">
 
@@ -463,16 +1263,27 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       <h3>Project Roadmap</h3>
 
       <p>
+
         Follow the KOKI project's
         completed milestones,
         ongoing development,
-        and future creative plans.
+        future creative plans
+        and conditional liquidity goals.
+
       </p>
 
       <a class="community-button"
          href="roadmap.html">
+
         View Roadmap →
+
       </a>
+
+      <span class="community-status">
+
+        The Journey Continues
+
+      </span>
 
     </article>
 
@@ -480,39 +1291,170 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
 </section>
 
-<section class="community-container">
+<!-- TREASURE HUNT -->
+
+<section class="community-container"
+         id="treasure-hunt">
+
+  <div class="treasure-panel">
+
+    <div class="community-label">
+
+      EXPLORE · DISCOVER · ADVENTURE
+
+    </div>
+
+    <div class="community-icon"
+         style="margin-top:20px;">
+
+      🏴‍☠️
+
+    </div>
+
+    <h2>KOKI Treasure Hunt</h2>
+
+    <p>
+
+      Every pirate dreams of discovering
+      a hidden treasure.
+
+      Explore the official KOKI community
+      campaign on Zealy and discover
+      the available quests.
+
+    </p>
+
+    <div class="treasure-grid">
+
+      <div class="treasure-stat">
+
+        <strong>1,000,000</strong>
+
+        <span>KOKI per Eligible Reward</span>
+
+      </div>
+
+      <div class="treasure-stat">
+
+        <strong>100</strong>
+
+        <span>Eligible Participants</span>
+
+      </div>
+
+      <div class="treasure-stat">
+
+        <strong>FREE</strong>
+
+        <span>No Purchase Required</span>
+
+      </div>
+
+    </div>
+
+    <a class="auction-primary"
+       href="https://zealy.io/cw/kokiadventures/questboard/46c9ee89-6e32-4f36-80ca-9ac11d1d11ee/67d0b117-ba16-44e7-ba1c-75127292124b"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackCommunity('treasure_hunt_click')">
+
+      EXPLORE OFFICIAL QUEST ↗
+
+    </a>
+
+    <p class="treasure-note">
+
+      The published campaign offers
+      1,000,000 KOKI to each of the first
+      100 eligible participants,
+      subject to verification,
+      campaign availability and manual
+      weekend distribution.
+
+      One reward per person and wallet.
+      No purchase required.
+
+    </p>
+
+    <p class="treasure-note">
+
+      Token rewards are subject to applicable
+      eligibility rules and legal requirements.
+
+      Token rewards do not guarantee
+      monetary value, profits or future listings.
+
+      Check the official quest for current
+      availability and requirements.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- OFFICIAL TOKEN AND TRADING -->
+
+<section class="community-container"
+         id="official-token">
+
+  <div class="section-label">
+
+    TRANSPARENCY · BASE MAINNET
+
+  </div>
 
   <h2 class="community-title">
+
     Official Token &amp; Trading
+
   </h2>
 
   <p class="community-intro">
+
     KOKI's initial liquidity pool was deployed
     on Uniswap v2 on Base Mainnet
     on October 23, 2026.
+
+    A separate Continuous Clearing Auction
+    was registered in December 2026.
+
     Verify all contract and pool information
     independently before interacting.
+
   </p>
 
   <div class="trading-panel">
 
+    <!-- TOKEN CONTRACT -->
+
     <h3>Official KOKI Contract</h3>
 
     <p>
+
       Network: Base Mainnet<br>
+
       Token: KOKI ($KOKI)<br>
+
+      Token Standard: ERC-20<br>
+
       Total Supply: 1,000,000,000,000 KOKI
+
     </p>
 
     <span class="contract-address"
           id="contractAddress">
+
       0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6
+
     </span>
 
     <button class="community-button"
             type="button"
             onclick="copyContract()">
+
       Copy Contract Address
+
     </button>
 
     <p class="copy-status"
@@ -520,93 +1462,405 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
        role="status"
        aria-live="polite"></p>
 
-    <h3>Uniswap v2 Liquidity Pool</h3>
+    <div class="trading-actions">
+
+      <a class="community-button secondary"
+         href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        Verify Token Contract ↗
+
+      </a>
+
+    </div>
+
+    <hr class="trading-divider">
+
+    <!-- EXISTING V2 LIQUIDITY -->
+
+    <h3>Existing Uniswap V2 Liquidity Pool</h3>
 
     <p>
+
       Pair: WETH / KOKI<br>
-      Initial Deposit: 0.01 ETH + 1,000,000,000 KOKI<br>
-      Initial Liquidity Date: October 23, 2026
+
+      Initial Deposit:
+      0.01 ETH + 1,000,000,000 KOKI<br>
+
+      Initial Liquidity Date:
+      October 23, 2026
+
     </p>
 
     <span class="contract-address">
+
       0x74bb775f2bc3a4f85b7d48498725bbddd9716261
+
     </span>
+
+    <div class="liquidity-info">
+
+      <h4>Existing LP Lock Information</h4>
+
+      <p>
+
+        Lock Platform: PinkLock V2
+
+      </p>
+
+      <p>
+
+        Lock Date: November 26, 2026
+
+      </p>
+
+      <p>
+
+        Unlock Date: November 26, 2027
+
+      </p>
+
+      <p>
+
+        Lock Record ID: 1054509
+
+      </p>
+
+      <p>
+
+        <a href="https://www.pinksale.finance/pinklock/base/record/1054509"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Verify PinkLock Record ↗
+
+        </a>
+
+      </p>
+
+    </div>
 
     <div class="trading-actions">
 
       <a class="community-button"
          href="https://app.uniswap.org/swap?chain=base&amp;inputCurrency=ETH&amp;outputCurrency=0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
          target="_blank"
-         rel="noopener noreferrer">
+         rel="noopener noreferrer"
+         onclick="trackCommunity('uniswap_swap_click')">
+
         Open Uniswap Trading ↗
+
       </a>
 
       <a class="community-button secondary"
          href="https://basescan.org/address/0x74bb775f2bc3a4f85b7d48498725bbddd9716261"
          target="_blank"
          rel="noopener noreferrer">
+
         Verify Liquidity Pool ↗
+
       </a>
 
       <a class="community-button secondary"
-         href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
+         href="https://basescan.org/tx/0xfad73821f652e83865dab2eb3df20457f5b9212fff040d37e04b3d7530cea570"
          target="_blank"
          rel="noopener noreferrer">
-        Verify Token Contract ↗
+
+        Verify Initial Deposit ↗
+
       </a>
 
     </div>
 
     <p>
+
       <strong>Liquidity Disclosure:</strong>
+
       The initial liquidity was approximately
-      0.01 ETH and 1 billion KOKI.
-      This is a very small pool.
-      The initial LP position was locked through PinkLock V2 on November 26, 2026, until November 26, 2027. New LP tokens are not covered by this lock. The locked LP tokens cannot be withdrawn early.
-      Token holdings were highly concentrated
-      in the creator's wallet.
+      0.01 ETH and one billion KOKI.
+
+      This was a very small liquidity pool.
+
+      Current pool balances and available
+      liquidity may differ from the
+      initial deposit amounts.
+
     </p>
 
     <p>
-      <strong>Security Notice:</strong>
-      A Blockaid impersonation warning
-      appeared during Uniswap trading review.
-      A review request was submitted,
-      but no resolution has been confirmed.
-      This warning should not be assumed
-      to have been cleared.
+
+      The existing founder-held LP position
+      was locked through PinkLock V2
+      until November 26, 2027.
+
+      New liquidity positions are not
+      automatically covered by this lock.
+
+      Directly held founder KOKI tokens
+      are not covered by the existing LP lock.
+
+    </p>
+
+    <hr class="trading-divider">
+
+    <!-- NEW AUCTION -->
+
+    <h3>December 2026 Uniswap Auction</h3>
+
+    <p>
+
+      Auction Type:
+      Continuous Clearing Auction (CCA)<br>
+
+      Network: Base Mainnet<br>
+
+      Auction Currency: ETH<br>
+
+      Scheduled Period:
+      December 16–30, 2026
+
     </p>
 
     <p>
-      KOKI is a speculative meme token.
-      Trading can involve substantial price impact,
-      slippage, liquidity risks,
-      and possible total loss.
-      No financial returns are promised.
+
+      Official Auction Address:
+
     </p>
 
-    <p>
-      Read the
-      <a href="tokenomics.html">
-        Tokenomics and Risk Information →
+    <span class="contract-address">
+
+      0x7969ffe0f88d4820276f780043b850bc50f04168
+
+    </span>
+
+    <div class="liquidity-info">
+
+      <h4>Registered Auction Configuration</h4>
+
+      <p>
+
+        Total Auction Allocation:
+        500,000,000,000 KOKI
+
+      </p>
+
+      <p>
+
+        Public Auction Supply:
+        250,000,000,000 KOKI
+
+      </p>
+
+      <p>
+
+        New Liquidity Reserve:
+        250,000,000,000 KOKI
+
+      </p>
+
+      <p>
+
+        Minimum Funding Threshold:
+        3.25 ETH
+
+      </p>
+
+      <p>
+
+        Initial Minimum Token Price:
+        0.000000000013 ETH
+
+      </p>
+
+      <p>
+
+        Initial Minimum FDV:
+        13 ETH
+
+      </p>
+
+      <p>
+
+        Configured Pool Fee Tier:
+        0.3%
+
+      </p>
+
+      <p>
+
+        Configured Liquidity Lock:
+        365 Days
+
+      </p>
+
+    </div>
+
+    <div class="trading-actions">
+
+      <a class="community-button"
+         href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="trackCommunity('auction_click')">
+
+        View Official Auction ↗
+
       </a>
+
+      <a class="community-button secondary"
+         href="https://basescan.org/address/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        Verify Auction Address ↗
+
+      </a>
+
+      <a class="community-button secondary"
+         href="faq.html#official-auction">
+
+        Auction FAQ →
+
+      </a>
+
+    </div>
+
+    <p>
+
+      The auction uses the existing KOKI token.
+
+      It is separate from the original
+      Uniswap v2 liquidity pool and does not
+      increase the total token supply.
+
     </p>
+
+    <p>
+
+      The 365-day liquidity lock is a
+      configured condition for the planned
+      new liquidity position.
+
+      Actual liquidity deployment and locking
+      depend on the auction outcome and
+      applicable contract requirements.
+
+    </p>
+
+    <p>
+
+      Auction allocation does not establish
+      completed public token distribution
+      or decentralized ownership.
+
+      Actual balances, auction results
+      and settlement information must
+      be verified independently.
+
+    </p>
+
+    <!-- SECURITY NOTICE -->
+
+    <div class="security-notice">
+
+      <strong>Security &amp; Risk Notice</strong>
+
+      <p>
+
+        A Blockaid impersonation warning
+        appeared during a Uniswap trading review.
+
+        A review request was submitted
+        on October 23, 2026.
+
+        Removal of the warning
+        has not been confirmed.
+
+      </p>
+
+      <p>
+
+        Auction registration and liquidity
+        locking do not constitute a security
+        audit, endorsement or regulatory approval.
+
+      </p>
+
+      <p>
+
+        No independent security audit
+        has been completed or claimed.
+
+      </p>
+
+      <p>
+
+        KOKI is a speculative meme token.
+
+        Trading and auction participation
+        can involve substantial price volatility,
+        price impact, slippage, liquidity risks
+        and possible total loss.
+
+        No financial returns are promised.
+
+      </p>
+
+      <p>
+
+        Read the
+
+        <a href="tokenomics.html">
+
+          Tokenomics and Risk Information
+
+        </a>
+
+        and the
+
+        <a href="faq.html">
+
+          Frequently Asked Questions
+
+        </a>
+
+        before interacting with KOKI.
+
+      </p>
+
+    </div>
 
   </div>
 
 </section>
 
-<section class="community-container">
+<!-- CONTACT -->
+
+<section class="community-container"
+         id="contact">
+
+  <div class="section-label">
+
+    LET'S BUILD SOMETHING TOGETHER
+
+  </div>
 
   <h2 class="community-title">
+
     Contact the KOKI Project
+
   </h2>
 
   <p class="community-intro">
+
     Have questions about KOKI?
+
     Interested in collaboration,
-    partnerships, or creative opportunities?
+    partnerships or creative opportunities?
+
     Get in touch directly.
+
   </p>
 
   <div class="contact-panel">
@@ -616,79 +1870,279 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <h3>Let's Talk About KOKI</h3>
 
     <p>
-      For general questions, project inquiries,
-      media requests, or collaboration proposals,
+
+      For general questions,
+      project inquiries, media requests,
+      creative collaborations
+      or partnership proposals,
       please contact us by email.
+
     </p>
 
     <div class="contact-actions">
 
       <a class="community-button"
          href="mailto:aadhzz@hanmail.net?subject=KOKI%20General%20Inquiry">
+
         General Inquiry
+
       </a>
 
       <a class="community-button secondary"
          href="mailto:aadhzz@hanmail.net?subject=KOKI%20Partnership%20Proposal">
+
         Partnership Inquiry
+
+      </a>
+
+      <a class="community-button secondary"
+         href="mailto:aadhzz@hanmail.net?subject=KOKI%20Creative%20Collaboration">
+
+        Creative Collaboration
+
       </a>
 
     </div>
 
     <a class="contact-email"
        href="mailto:aadhzz@hanmail.net">
+
       aadhzz@hanmail.net
+
     </a>
-    <span class="koki-email-fallback"><button type="button" class="koki-copy-email">Copy email</button> <span class="koki-copy-status" role="status" aria-live="polite"></span></span>
+
+    <span class="koki-email-fallback">
+
+      <button type="button"
+              class="koki-copy-email">
+
+        Copy email
+
+      </button>
+
+      <span class="koki-copy-status"
+            role="status"
+            aria-live="polite"></span>
+
+    </span>
 
   </div>
 
 </section>
 
+<!-- COMMUNITY SPIRIT -->
+
 <section class="community-container">
 
+  <div class="section-label">
+
+    MORE THAN A TOKEN
+
+  </div>
+
   <h2 class="community-title">
+
     Our Community Spirit
+
   </h2>
 
-  <p class="community-intro">
+  <p class="spirit-message">
+
     Creativity. Courage. Friendship. Adventure.
+
     The values that inspire the KOKI Chronicles
     also shape the project's creative direction.
+
+    <br><br>
+
+    <strong>
+
+      Every adventure is better
+      when no one is left behind.
+
+    </strong>
+
   </p>
 
   <div class="community-note">
 
     <p>
-      <strong>Stay Safe in the KOKI Community</strong>
+
+      <strong>
+
+        Everyone Is Welcome to Enjoy the Stories
+
+      </strong>
+
     </p>
 
     <p>
+
+      The KOKI fictional universe
+      is accessible independently
+      of token ownership.
+
+      You do not need to purchase
+      cryptocurrency or connect a wallet
+      to enjoy the KOKI Chronicles.
+
+    </p>
+
+    <p>
+
+      Financial participation involving
+      cryptocurrency is intended only
+      for legally eligible adults.
+
+    </p>
+
+    <hr class="trading-divider">
+
+    <p>
+
+      <strong>
+
+        Stay Safe in the KOKI Community
+
+      </strong>
+
+    </p>
+
+    <p>
+
       Please use official KOKI links
-      and independently verify the token contract
-      before interacting with any third-party service.
+      and independently verify
+      the token contract before interacting
+      with any third-party service.
+
     </p>
 
     <p>
+
       Official KOKI Contract on Base:
+
       <a href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
          target="_blank"
          rel="noopener noreferrer">
+
         View on BaseScan ↗
+
       </a>
+
     </p>
 
     <p>
+
+      Official KOKI Auction:
+
+      <a href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        View on Uniswap ↗
+
+      </a>
+
+    </p>
+
+    <p>
+
       Never share your wallet recovery phrase,
-      seed phrase, private key, or passwords.
+      seed phrase, private key or passwords.
+
       Be cautious of impersonators,
-      fake giveaways, and unsolicited messages.
+      fake giveaways, fake auction pages
+      and unsolicited messages.
+
     </p>
 
     <p>
-      The <a href="https://zealy.io/cw/kokiadventures/questboard/46c9ee89-6e32-4f36-80ca-9ac11d1d11ee/67d0b117-ba16-44e7-ba1c-75127292124b">official Treasure Hunt</a> offers 1,000,000 KOKI to each of the first 100 eligible participants, subject to verification and manual weekend distribution. One reward per person and wallet; no purchase required. No guaranteed profits or exchange listings.
-      Announcements should be verified
-      through official project channels.
+
+      Always review wallet permissions
+      before approving any transaction.
+
+      Do not ignore security warnings
+      or authorize transactions
+      you do not understand.
+
+    </p>
+
+    <p>
+
+      Project announcements should be
+      independently verified through
+      official project channels.
+
+      No guaranteed profits,
+      exchange listings or future
+      token value are promised.
+
+    </p>
+
+  </div>
+
+</section>
+
+<!-- FINAL COMMUNITY CTA -->
+
+<section class="community-container">
+
+  <div class="contact-panel">
+
+    <div class="community-label">
+
+      THE ADVENTURE CONTINUES
+
+    </div>
+
+    <h3>Become Part of the Story</h3>
+
+    <p>
+
+      Beyond the horizon,
+      another adventure awaits.
+
+      Follow the Pirate Elephant
+      and discover what comes next.
+
+    </p>
+
+    <div class="contact-actions">
+
+      <a class="community-button"
+         href="https://x.com/KokiAdventures"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="trackCommunity('x_follow')">
+
+        Follow KOKI on X ↗
+
+      </a>
+
+      <a class="community-button secondary"
+         href="story.html">
+
+        Read the Chronicles →
+
+      </a>
+
+      <a class="community-button secondary"
+         href="roadmap.html">
+
+        Explore Roadmap →
+
+      </a>
+
+    </div>
+
+    <p style="
+      color:#e8b957;
+      font-weight:bold;
+      letter-spacing:3px;
+      margin-top:35px;">
+
+      NO ONE LEFT BEHIND.
+
     </p>
 
   </div>
@@ -697,53 +2151,178 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
 
-  <p>© 2026 KOKI — The Pirate Elephant</p>
+  <p>
+
+    © 2026 KOKI — The Pirate Elephant
+
+  </p>
 
   <p>
+
     <a href="index.html">Home</a>
+
     ·
+
+    <a href="#official-auction">Auction</a>
+
+    ·
+
     <a href="tokenomics.html">Tokenomics</a>
+
     ·
+
+    <a href="story.html">Story</a>
+
+    ·
+
     <a href="roadmap.html">Roadmap</a>
+
     ·
+
     <a href="faq.html">FAQ</a>
+
     ·
+
     <a href="mailto:aadhzz@hanmail.net">Contact</a>
+
+  </p>
+
+  <p>
+
+    <a href="https://x.com/KokiAdventures"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      @KokiAdventures
+
+    </a>
+
+  </p>
+
+  <div class="koki-email-fallback">
+
+    <span>aadhzz@hanmail.net</span>
+
+    <button type="button"
+            class="koki-copy-email">
+
+      Copy email
+
+    </button>
+
+    <span class="koki-copy-status"
+          role="status"
+          aria-live="polite"></span>
+
+  </div>
+
+  <p class="footer-motto">
+
+    NO ONE LEFT BEHIND.
+
+  </p>
+
+  <p class="footer-update">
+
+    Community page updated: December 10, 2026.
+
+    Auction status and campaign availability
+    are not automatically synchronized.
+
   </p>
 
 </footer>
 
 <script>
+
+/* OFFICIAL TOKEN CONTRACT */
+
 const KOKI_CONTRACT =
   "0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6";
 
+/* COPY CONTRACT */
+
 async function copyContract() {
-  const status = document.getElementById("copyStatus");
+
+  const status =
+    document.getElementById("copyStatus");
 
   try {
-    await navigator.clipboard.writeText(KOKI_CONTRACT);
-    status.textContent = "✓ Contract address copied!";
+
+    await navigator.clipboard.writeText(
+      KOKI_CONTRACT
+    );
+
+    status.textContent =
+      "✓ Contract address copied!";
+
+    trackCommunity("contract_copy");
+
   } catch (error) {
+
     status.textContent =
       "Automatic copy unavailable. Please select and copy the address manually.";
+
   }
+
 }
+
+/* COMMUNITY ANALYTICS */
+
+function trackCommunity(action) {
+
+  if (typeof gtag === "function") {
+
+    gtag("event", action, {
+
+      event_category:"KOKI Community",
+
+      event_label:"Community Page"
+
+    });
+
+  }
+
+}
+
+/* COPY EMAIL */
+
+document.querySelectorAll('.koki-copy-email')
+.forEach(function(button) {
+
+  button.addEventListener('click', async function() {
+
+    const status =
+      button.parentElement.querySelector(
+        '.koki-copy-status'
+      );
+
+    try {
+
+      await navigator.clipboard.writeText(
+        'aadhzz@hanmail.net'
+      );
+
+      status.textContent = 'Copied!';
+
+      trackCommunity("email_copy");
+
+    } catch (error) {
+
+      status.textContent =
+        'Please copy manually: aadhzz@hanmail.net';
+
+    }
+
+  });
+
+});
+
 </script>
 
-<script>
-  document.querySelectorAll('.koki-copy-email').forEach(function(button) {
-    button.addEventListener('click', async function() {
-      const status = button.parentElement.querySelector('.koki-copy-status');
-      try {
-        await navigator.clipboard.writeText('aadhzz@hanmail.net');
-        status.textContent = 'Copied!';
-      } catch (error) {
-        status.textContent = 'Please copy manually: aadhzz@hanmail.net';
-      }
-    });
-  });
-</script>
 </body>
 </html>
