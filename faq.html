@@ -13,31 +13,94 @@
 </script>
 
 <meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description"
-content="Frequently asked questions about KOKI ($KOKI), the Pirate Elephant meme token on Base. Learn about Uniswap v2 trading, liquidity, security warnings, token distribution, and the KOKI community.">
+content="Frequently asked questions about KOKI, the Pirate Elephant meme token on Base, the December 2026 Uniswap Continuous Clearing Auction, token distribution, liquidity locks, security and community.">
 
 <title>KOKI | Frequently Asked Questions</title>
 
 <link rel="stylesheet" href="style.css">
 
 <style>
+
 :root {
-  --gold: #e8b957;
-  --muted: #b4b5bd;
-  --panel: #171920;
+  --gold:#e8b957;
+  --muted:#b4b5bd;
+  --panel:#171920;
+  --bg:#0c0d12;
+  --border:#574322;
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:#f5f3ee;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+/* NAVIGATION */
+
+nav.koki-site-nav {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:25px;
+  padding:19px;
+  margin:0;
+  width:100%;
+  max-width:none;
+  background:#111218;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+nav.koki-site-nav > a {
+  display:inline-block;
+  color:var(--gold);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.8;
+  text-decoration:none;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  white-space:nowrap;
+}
+
+nav.koki-site-nav > a:hover,
+nav.koki-site-nav > a:focus-visible {
+  color:white;
+}
+
+nav.koki-site-nav > a.auction-link,
+nav.koki-site-nav > a.hunt-link {
+  color:#ffdc91;
+}
+
+/* HERO */
+
 .faq-hero {
-  text-align: center;
-  padding: 75px 20px 65px;
-  background: radial-gradient(
+  text-align:center;
+  padding:75px 20px 65px;
+  background:radial-gradient(
     ellipse at top,
     #3d2d1b 0%,
     #17171d 48%,
@@ -46,252 +109,588 @@ content="Frequently asked questions about KOKI ($KOKI), the Pirate Elephant meme
 }
 
 .faq-logo {
-  display: block;
-  width: 165px;
-  max-width: 55vw;
-  height: auto;
-  margin: 0 auto 20px;
+  display:block;
+  width:165px;
+  max-width:55vw;
+  height:auto;
+  margin:0 auto 20px;
 }
 
 .faq-label {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
 }
 
 .faq-hero h1 {
-  color: var(--gold);
-  font-size: clamp(38px, 7vw, 60px);
-  margin: 15px 0;
+  color:var(--gold);
+  font-size:clamp(34px,7vw,60px);
+  line-height:1.3;
+  margin:15px 0;
 }
 
 .faq-hero p {
-  max-width: 680px;
-  margin: 0 auto;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:680px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.8;
 }
 
+/* CATEGORY NAVIGATION */
+
+.faq-categories {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  max-width:950px;
+  margin:30px auto 0;
+  padding:0 20px;
+}
+
+.faq-categories a {
+  display:inline-block;
+  padding:10px 18px;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:7px;
+  color:var(--gold);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.faq-categories a:hover {
+  border-color:var(--gold);
+  background:#302619;
+}
+
+.faq-categories a.featured {
+  background:var(--gold);
+  color:#14110c;
+  border-color:var(--gold);
+}
+
+/* AUCTION HIGHLIGHT */
+
+.auction-highlight {
+  max-width:900px;
+  margin:40px auto 0;
+  padding:40px 28px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at top,
+    #3d2d1b,
+    #171920 75%
+  );
+  border:1px solid #9c763a;
+  border-radius:15px;
+}
+
+.auction-badge {
+  display:inline-block;
+  padding:7px 17px;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.auction-highlight h2 {
+  color:var(--gold);
+  font-size:clamp(27px,6vw,39px);
+  line-height:1.3;
+  margin:20px 0 10px;
+}
+
+.auction-date {
+  color:#f5f3ee;
+  font-size:21px;
+  font-weight:bold;
+}
+
+.auction-highlight p {
+  max-width:700px;
+  margin:18px auto;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.auction-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:30px 0;
+}
+
+.auction-stat {
+  padding:23px 12px;
+  background:#15161c;
+  border:1px solid #70532a;
+  border-radius:9px;
+}
+
+.auction-stat strong {
+  display:block;
+  color:var(--gold);
+  font-size:23px;
+  overflow-wrap:anywhere;
+}
+
+.auction-stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.auction-button {
+  display:inline-block;
+  padding:16px 30px;
+  margin:10px 0;
+  background:linear-gradient(
+    135deg,
+    #f8d785,
+    #c58b35
+  );
+  color:#14110c;
+  font-size:15px;
+  font-weight:bold;
+  text-decoration:none;
+  border-radius:8px;
+  transition:transform .2s;
+}
+
+.auction-button:hover {
+  transform:translateY(-3px);
+}
+
+.auction-highlight .auction-small {
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* FAQ SECTIONS */
+
 .faq-container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 65px 24px;
+  max-width:950px;
+  margin:0 auto;
+  padding:60px 24px;
+  scroll-margin-top:110px;
 }
 
 .faq-title {
-  color: var(--gold);
-  font-size: 30px;
-  text-align: center;
-  margin: 0 0 15px;
+  color:var(--gold);
+  font-size:30px;
+  text-align:center;
+  margin:0 0 15px;
 }
 
 .faq-intro {
-  max-width: 700px;
-  margin: 0 auto 40px;
-  text-align: center;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:700px;
+  margin:0 auto 35px;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.8;
 }
 
+.faq-section-label {
+  color:var(--gold);
+  text-align:center;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:3px;
+  margin-bottom:10px;
+}
+
+/* FAQ ACCORDION */
+
 .faq-item {
-  margin-bottom: 15px;
-  background: var(--panel);
-  border: 1px solid #514027;
-  border-radius: 11px;
-  overflow: hidden;
+  margin-bottom:15px;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:11px;
+  overflow:hidden;
 }
 
 .faq-item[open] {
-  border-color: var(--gold);
+  border-color:var(--gold);
 }
 
 .faq-item summary {
-  padding: 22px 25px;
-  color: #f5f3ee;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+  padding:22px 25px;
+  color:#f5f3ee;
+  font-size:17px;
+  font-weight:bold;
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.faq-item summary:hover {
+  background:rgba(232,185,87,.04);
 }
 
 .faq-item summary::-webkit-details-marker {
-  display: none;
+  display:none;
 }
 
 .faq-item summary::after {
-  content: "+";
-  color: var(--gold);
-  font-size: 25px;
-  flex-shrink: 0;
+  content:"+";
+  color:var(--gold);
+  font-size:25px;
+  flex-shrink:0;
 }
 
 .faq-item[open] summary::after {
-  content: "−";
+  content:"−";
 }
 
 .faq-answer {
-  padding: 0 25px 25px;
-  color: var(--muted);
-  line-height: 1.9;
+  padding:0 25px 25px;
+  color:var(--muted);
+  line-height:1.9;
 }
 
 .faq-answer p {
-  margin: 10px 0;
+  margin:10px 0;
 }
 
 .faq-answer a {
-  color: var(--gold);
+  color:var(--gold);
+  overflow-wrap:anywhere;
 }
 
 .faq-answer strong {
-  color: #f5f3ee;
+  color:#f5f3ee;
+}
+
+.faq-answer ul,
+.faq-answer ol {
+  padding-left:23px;
+  margin:15px 0;
+}
+
+.faq-answer li {
+  margin-bottom:8px;
 }
 
 .contract-address {
-  color: var(--gold);
-  font-family: monospace;
-  font-size: 14px;
-  overflow-wrap: anywhere;
+  color:var(--gold);
+  font-family:monospace;
+  font-size:14px;
+  overflow-wrap:anywhere;
+  padding:14px;
+  background:#101116;
+  border:1px solid #514027;
+  border-radius:6px;
 }
 
+/* INFORMATION TABLE */
+
+.faq-table-wrap {
+  overflow-x:auto;
+  margin:20px 0;
+}
+
+.faq-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:14px;
+}
+
+.faq-table th,
+.faq-table td {
+  padding:13px 15px;
+  text-align:left;
+  border-bottom:1px solid #514027;
+}
+
+.faq-table th {
+  color:var(--gold);
+  background:#242019;
+}
+
+.faq-table td {
+  color:#d7d7dd;
+}
+
+.faq-table td:last-child {
+  color:var(--gold);
+  font-weight:bold;
+}
+
+.faq-notice {
+  padding:18px;
+  margin:20px 0 0;
+  background:rgba(232,185,87,.04);
+  border:1px solid #70532a;
+  border-radius:8px;
+  font-size:13px;
+  line-height:1.9;
+}
+
+.faq-notice strong {
+  color:var(--gold);
+}
+
+/* CONTACT */
+
 .faq-contact {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 40px 25px;
-  text-align: center;
-  background: var(--panel);
-  border: 1px solid #80602e;
-  border-radius: 15px;
+  max-width:850px;
+  margin:0 auto;
+  padding:40px 25px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid #80602e;
+  border-radius:15px;
 }
 
 .faq-contact h2 {
-  color: var(--gold);
-  margin-top: 0;
+  color:var(--gold);
+  margin-top:0;
 }
 
 .faq-contact p {
-  color: var(--muted);
+  color:var(--muted);
 }
 
 .faq-button {
-  display: inline-block;
-  margin: 10px 6px;
-  padding: 13px 23px;
-  background: var(--gold);
-  color: #111;
-  border-radius: 7px;
-  font-weight: bold;
-  text-decoration: none;
+  display:inline-block;
+  margin:10px 6px;
+  padding:13px 23px;
+  background:var(--gold);
+  color:#111;
+  border:1px solid var(--gold);
+  border-radius:7px;
+  font-size:14px;
+  font-weight:bold;
+  text-decoration:none;
 }
 
 .faq-button.secondary {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
 }
 
 .faq-button:hover {
-  opacity: .85;
+  opacity:.85;
 }
 
+.faq-answer a.faq-button {
+  color:#111;
+}
+
+.faq-answer a.faq-button.secondary {
+  color:var(--gold);
+}
+
+/* RISK DISCLOSURE */
+
 .faq-warning {
-  margin-top: 45px;
-  padding: 25px;
-  background: var(--panel);
-  border: 1px solid #80602e;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-  text-align: center;
+  margin-top:45px;
+  padding:25px;
+  background:var(--panel);
+  border:1px solid #80602e;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  text-align:center;
 }
 
 .faq-warning strong {
-  color: var(--gold);
+  color:var(--gold);
 }
 
 .faq-warning a {
-  color: var(--gold);
+  color:var(--gold);
 }
 
+/* FOOTER */
+
 footer {
-  text-align: center;
-  padding: 35px 20px;
-  color: #93939c;
-  font-size: 13px;
-  border-top: 1px solid #40321e;
+  text-align:center;
+  padding:35px 20px;
+  color:#93939c;
+  font-size:13px;
+  border-top:1px solid #40321e;
 }
 
 footer a {
-  color: var(--gold);
+  color:var(--gold);
+  text-decoration:none;
+}
+
+.koki-email-fallback {
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  margin:.5rem;
+  overflow-wrap:anywhere;
+}
+
+.koki-copy-email {
+  font:inherit;
+  font-size:.85rem;
+  color:var(--gold);
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:6px;
+  padding:.35rem .65rem;
+  cursor:pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline:2px solid white;
+  outline-offset:3px;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+  nav.koki-site-nav {
+    gap:13px;
+    padding:15px 10px;
+  }
+
+  nav.koki-site-nav > a {
+    font-size:12px;
+  }
+
 }
 
 @media(max-width:750px) {
+
   .faq-container {
-    padding: 50px 20px;
+    padding:45px 20px;
   }
 
   .faq-hero {
-    padding: 55px 20px;
+    padding:55px 20px;
+  }
+
+  .faq-title {
+    font-size:26px;
+  }
+
+  .faq-categories {
+    gap:7px;
+  }
+
+  .faq-categories a {
+    padding:9px 12px;
+    font-size:12px;
+  }
+
+  .auction-highlight {
+    margin:30px 20px 0;
+    padding:30px 18px;
+  }
+
+  .auction-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .auction-stat {
+    padding:18px 10px;
+  }
+
+  .auction-stat strong {
+    font-size:19px;
+  }
+
+  .auction-button {
+    width:100%;
+    padding:15px 10px;
   }
 
   .faq-item summary {
-    padding: 19px;
-    font-size: 15px;
+    padding:19px;
+    font-size:15px;
   }
 
   .faq-answer {
-    padding: 0 19px 20px;
+    padding:0 19px 20px;
   }
 
   .contract-address {
-    font-size: 12px;
+    font-size:12px;
   }
 
   .faq-button {
-    width: 100%;
-    max-width: 350px;
+    width:100%;
+    max-width:350px;
+    margin:7px 0;
   }
+
+  .faq-table th,
+  .faq-table td {
+    padding:10px;
+    font-size:12px;
+  }
+
 }
 
-/* Unified site navigation */
-nav.koki-site-nav {
-  position:sticky; top:0; z-index:1000;
-  display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
-  gap:25px; padding:19px; margin:0; width:100%; max-width:none;
-  box-sizing:border-box; background:#111218; border:0;
-  border-bottom:1px solid #574322; border-radius:0;
-  font-family:Arial,sans-serif; line-height:1.8;
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior:auto;
+  }
+
+  * {
+    transition:none !important;
+  }
+
 }
-nav.koki-site-nav > a {
-  display:inline-block; color:#e8b957; font-family:Arial,sans-serif;
-  font-size:14px; font-weight:700; line-height:1.8; text-decoration:none;
-  margin:0; padding:0; border:0; background:transparent; white-space:nowrap;
-}
-nav.koki-site-nav > a:hover, nav.koki-site-nav > a:focus-visible {color:white;}
-nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
-@media(max-width:800px) {
-  nav.koki-site-nav {gap:13px; padding:15px 10px;}
-  nav.koki-site-nav > a {font-size:12px;}
-}
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav class="koki-site-nav" aria-label="Main navigation">
+
   <a href="index.html">Home</a>
+
+  <a class="auction-link"
+     href="#official-auction">
+    Auction
+  </a>
+
   <a href="tokenomics.html">Tokenomics</a>
+
   <a href="story.html">Story</a>
+
   <a href="roadmap.html">Roadmap</a>
+
   <a href="community.html">Community</a>
-  <a href="faq.html" aria-current="page">FAQ</a>
+
+  <a href="faq.html"
+     aria-current="page">
+    FAQ
+  </a>
+
+  <a class="hunt-link"
+     href="index.html#treasure-hunt">
+    🏴‍☠️ Treasure Hunt
+  </a>
+
 </nav>
+
+<!-- HERO -->
 
 <header class="faq-hero">
 
@@ -306,84 +705,1005 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   <h1>Frequently Asked Questions</h1>
 
   <p>
-    New to KOKI?
-    Find answers about the Pirate Elephant,
-    the $KOKI token, Base blockchain,
-    Uniswap trading, liquidity, and project risks.
+    Everything you need to know about
+    the Pirate Elephant, the $KOKI token,
+    the Uniswap auction, blockchain,
+    liquidity, community and project risks.
   </p>
 
 </header>
 
 <main>
 
-<section class="faq-container">
+<!-- CATEGORY NAVIGATION -->
+
+<div class="faq-categories">
+
+  <a class="featured"
+     href="#official-auction">
+    Uniswap Auction
+  </a>
+
+  <a href="#about-koki">
+    About KOKI
+  </a>
+
+  <a href="#token-information">
+    Token Information
+  </a>
+
+  <a href="#trading-liquidity">
+    Trading &amp; Liquidity
+  </a>
+
+  <a href="#safety-risks">
+    Safety &amp; Risks
+  </a>
+
+  <a href="#community-contact">
+    Community
+  </a>
+
+</div>
+
+<!-- AUCTION HIGHLIGHT -->
+
+<section class="auction-highlight">
+
+  <span class="auction-badge">
+    LATEST PROJECT MILESTONE
+  </span>
+
+  <h2>KOKI Uniswap Auction</h2>
+
+  <div class="auction-date">
+    December 16 – 30, 2026
+  </div>
+
+  <p>
+    KOKI has registered a Continuous Clearing
+    Auction on Uniswap, representing a new
+    stage of token distribution and potential
+    liquidity development on Base Mainnet.
+  </p>
+
+  <div class="auction-grid">
+
+    <div class="auction-stat">
+      <strong>500 Billion</strong>
+      <span>Total Auction Allocation</span>
+    </div>
+
+    <div class="auction-stat">
+      <strong>250 Billion</strong>
+      <span>Public Auction Supply</span>
+    </div>
+
+    <div class="auction-stat">
+      <strong>250 Billion</strong>
+      <span>New Liquidity Reserve</span>
+    </div>
+
+    <div class="auction-stat">
+      <strong>3.25 ETH</strong>
+      <span>Minimum Funding Threshold</span>
+    </div>
+
+    <div class="auction-stat">
+      <strong>365 Days</strong>
+      <span>Configured Liquidity Lock</span>
+    </div>
+
+    <div class="auction-stat">
+      <strong>13 ETH</strong>
+      <span>Initial Minimum FDV</span>
+    </div>
+
+  </div>
+
+  <a class="auction-button"
+     href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+     target="_blank"
+     rel="noopener noreferrer"
+     onclick="trackAuction()">
+
+    VIEW OFFICIAL AUCTION ↗
+
+  </a>
+
+  <p class="auction-small">
+    Auction registration is complete.
+    Successful fundraising, token distribution
+    and new liquidity deployment are not guaranteed.
+    Check the official auction page for exact
+    times, current status and applicable terms.
+  </p>
+
+</section>
+
+<!-- AUCTION FAQ -->
+
+<section class="faq-container"
+         id="official-auction">
+
+  <div class="faq-section-label">
+    DECEMBER 2026 · PUBLIC TOKEN AUCTION
+  </div>
+
+  <h2 class="faq-title">
+    Uniswap Auction
+  </h2>
+
+  <p class="faq-intro">
+    Learn about the KOKI Continuous Clearing
+    Auction, its configuration, token allocation
+    and conditions.
+  </p>
+
+  <details class="faq-item" open>
+
+    <summary>
+      What is the KOKI Uniswap Auction?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        KOKI has registered a
+        <strong>Continuous Clearing Auction (CCA)</strong>
+        on Uniswap using the existing KOKI token
+        on Base Mainnet.
+      </p>
+
+      <p>
+        The auction is designed to facilitate
+        token distribution and price discovery
+        over a scheduled period.
+      </p>
+
+      <p>
+        Subject to the auction outcome and
+        applicable contract requirements,
+        a portion of the allocated tokens
+        and auction proceeds may be used
+        to establish a new liquidity position.
+      </p>
+
+      <p>
+        This is a new distribution mechanism
+        for the existing KOKI token,
+        not the creation of a separate token.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      When does the auction start and end?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        The KOKI auction was registered
+        on December 10, 2026.
+      </p>
+
+      <div class="faq-table-wrap">
+
+        <table class="faq-table">
+
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Auction Registration</td>
+              <td>December 10, 2026</td>
+            </tr>
+
+            <tr>
+              <td>Scheduled Opening</td>
+              <td>December 16, 2026</td>
+            </tr>
+
+            <tr>
+              <td>Scheduled Closing</td>
+              <td>December 30, 2026</td>
+            </tr>
+
+            <tr>
+              <td>Scheduled Duration</td>
+              <td>14 Days</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p>
+        Please check the official Uniswap
+        auction page for exact opening and
+        closing times in your local timezone.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Where is the official auction page?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        The KOKI auction is available through
+        the Uniswap auction interface
+        on Base Mainnet.
+      </p>
+
+      <p>
+        Official auction address:
+      </p>
+
+      <p class="contract-address">
+        0x7969ffe0f88d4820276f780043b850bc50f04168
+      </p>
+
+      <p>
+        This is the auction address,
+        not the KOKI ERC-20 token contract address.
+      </p>
+
+      <a class="faq-button"
+         href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="trackAuction()">
+
+        View Official Auction ↗
+
+      </a>
+
+      <a class="faq-button secondary"
+         href="https://basescan.org/address/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        Verify Auction Address ↗
+
+      </a>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      How many KOKI tokens are allocated to the auction?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        A total of
+        <strong>500,000,000,000 KOKI</strong>
+        has been allocated to the auction arrangement,
+        representing 50% of the total token supply.
+      </p>
+
+      <div class="faq-table-wrap">
+
+        <table class="faq-table">
+
+          <thead>
+            <tr>
+              <th>Allocation</th>
+              <th>KOKI</th>
+              <th>Supply</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Public Auction</td>
+              <td>250 Billion</td>
+              <td>25%</td>
+            </tr>
+
+            <tr>
+              <td>New Liquidity Reserve</td>
+              <td>250 Billion</td>
+              <td>25%</td>
+            </tr>
+
+            <tr>
+              <td>Outside Auction Allocation</td>
+              <td>500 Billion</td>
+              <td>50%</td>
+            </tr>
+
+            <tr>
+              <td>Total Supply</td>
+              <td>1 Trillion</td>
+              <td>100%</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p>
+        The public auction supply is
+        250 billion KOKI, not 500 billion KOKI.
+      </p>
+
+      <p>
+        The remaining 250 billion KOKI
+        within the auction allocation is
+        reserved for potential new liquidity.
+      </p>
+
+      <p>
+        Actual sales and liquidity deployment
+        depend on the auction outcome
+        and applicable contract terms.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      What is the minimum funding threshold?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        The auction has a configured minimum
+        funding threshold of
+        <strong>3.25 ETH.</strong>
+      </p>
+
+      <p>
+        This is a condition associated
+        with the planned new liquidity launch.
+      </p>
+
+      <p>
+        Meeting this threshold does not
+        guarantee price stability,
+        sufficient market liquidity,
+        future demand or financial returns.
+      </p>
+
+      <p>
+        Other applicable auction and contract
+        requirements must also be satisfied.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      What is the initial auction price?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        The configured initial minimum
+        token price is:
+      </p>
+
+      <p class="contract-address">
+        0.000000000013 ETH per KOKI
+      </p>
+
+      <p>
+        Based on the total supply
+        of one trillion KOKI,
+        this corresponds to an initial
+        minimum fully diluted valuation
+        (FDV) of <strong>13 ETH.</strong>
+      </p>
+
+      <p>
+        This is an auction configuration,
+        not a guaranteed market valuation
+        or final clearing price.
+      </p>
+
+      <p>
+        Actual auction prices and subsequent
+        trading prices may differ substantially.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      What is a Continuous Clearing Auction?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        A Continuous Clearing Auction
+        is a token distribution mechanism
+        designed to facilitate price discovery
+        over a defined auction period.
+      </p>
+
+      <p>
+        Participants submit bids according
+        to the auction's applicable rules.
+        Token allocation and clearing prices
+        depend on bidding activity and
+        the auction contract.
+      </p>
+
+      <p>
+        Submitting a bid does not guarantee
+        a particular token allocation,
+        final price or financial return.
+      </p>
+
+      <p>
+        Participants should review the
+        auction interface and its applicable
+        documentation before submitting a bid.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Which network and currency does the auction use?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        The auction operates on
+        <strong>Base Mainnet.</strong>
+      </p>
+
+      <p>
+        The configured auction currency
+        is ETH on Base.
+      </p>
+
+      <p>
+        Network transaction fees are separate
+        from auction bid amounts.
+      </p>
+
+      <p>
+        ETH held on another blockchain
+        is not automatically available on Base.
+        Always verify the selected network
+        before authorizing any transaction.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      How can eligible adults participate in the auction?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        Auction participation is intended
+        only for legally eligible adults
+        who understand cryptocurrency risks.
+      </p>
+
+      <p>
+        The official Uniswap auction interface
+        provides the available bidding options,
+        auction terms and transaction information.
+      </p>
+
+      <p>
+        Participation generally requires
+        a compatible wallet and the appropriate
+        assets on Base Mainnet.
+      </p>
+
+      <p>
+        Review all bid conditions,
+        wallet permissions, transaction fees
+        and security warnings before making
+        an independent decision.
+      </p>
+
+      <p>
+        Participation is entirely optional.
+        Reading KOKI stories or joining
+        free community activities does not
+        require purchasing tokens.
+      </p>
+
+      <a class="faq-button secondary"
+         href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="trackAuction()">
+
+        Review Auction Information ↗
+
+      </a>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Will the new liquidity be locked?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        The auction has been configured
+        with a <strong>365-day liquidity lock.</strong>
+      </p>
+
+      <p>
+        This configuration applies to
+        the new liquidity position
+        if successfully created under
+        the auction arrangement.
+      </p>
+
+      <p>
+        The configured new pool fee tier
+        is 0.3%.
+      </p>
+
+      <p>
+        The new liquidity lock is separate
+        from the existing Uniswap v2 LP position
+        locked through PinkLock V2.
+      </p>
+
+      <div class="faq-notice">
+
+        <strong>Important:</strong>
+
+        The auction liquidity lock is currently
+        a configured condition.
+        Actual deployment and locking must
+        be verified after the auction concludes.
+
+      </div>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      What happens if the auction reaches its funding threshold?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        If the minimum funding threshold
+        and other applicable contract
+        requirements are satisfied,
+        the auction arrangement is intended
+        to facilitate the creation
+        of a new liquidity position.
+      </p>
+
+      <p>
+        The project intends to publish:
+      </p>
+
+      <ul>
+
+        <li>Final auction results</li>
+
+        <li>Actual token distribution</li>
+
+        <li>New liquidity pool information</li>
+
+        <li>On-chain liquidity verification</li>
+
+        <li>Liquidity lock verification</li>
+
+        <li>Updated Tokenomics disclosures</li>
+
+      </ul>
+
+      <p>
+        These are conditional milestones.
+        Successful completion is not guaranteed.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      What happens if the auction does not meet its funding threshold?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        If the auction does not satisfy
+        the applicable funding or launch
+        requirements, the planned new
+        liquidity position may not be created.
+      </p>
+
+      <p>
+        The treatment of submitted bids,
+        unallocated tokens, potential refunds
+        and any required claim transactions
+        is governed by the applicable
+        auction contracts and terms.
+      </p>
+
+      <p>
+        Participants should consult
+        the official Uniswap interface
+        for the actual settlement outcome
+        and any available claim or refund options.
+      </p>
+
+      <p>
+        The project intends to publish
+        the auction results and evaluate
+        its next steps.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Is the auction the same as the existing Uniswap v2 pool?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        No. The existing Uniswap v2 pool
+        and the new Continuous Clearing
+        Auction are separate arrangements
+        involving the same KOKI token.
+      </p>
+
+      <div class="faq-table-wrap">
+
+        <table class="faq-table">
+
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Existing V2 Pool</th>
+              <th>New Auction</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Launch</td>
+              <td>Oct 23, 2026</td>
+              <td>Dec 16, 2026 scheduled</td>
+            </tr>
+
+            <tr>
+              <td>Purpose</td>
+              <td>Token Trading</td>
+              <td>Token Distribution</td>
+            </tr>
+
+            <tr>
+              <td>Token Allocation</td>
+              <td>1 Billion Initially</td>
+              <td>500 Billion Allocated</td>
+            </tr>
+
+            <tr>
+              <td>Liquidity Lock</td>
+              <td>Existing PinkLock</td>
+              <td>365 Days Configured</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p>
+        The existing LP lock does not
+        automatically cover the new
+        auction liquidity position.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Does the auction guarantee a higher KOKI price?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        <strong>No.</strong>
+      </p>
+
+      <p>
+        The auction is a token distribution
+        and price discovery mechanism.
+        It does not guarantee price appreciation,
+        future demand, trading volume,
+        exchange listings or investment returns.
+      </p>
+
+      <p>
+        KOKI may experience substantial
+        price volatility and may lose
+        its entire market value.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Does auction registration mean Uniswap has approved KOKI?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        <strong>No.</strong>
+      </p>
+
+      <p>
+        Registering an auction through
+        the Uniswap interface does not
+        constitute an endorsement,
+        independent security audit,
+        regulatory approval or guarantee
+        of token safety.
+      </p>
+
+      <p>
+        The previously reported Blockaid
+        security warning remains a separate
+        matter. Its removal has not
+        been confirmed.
+      </p>
+
+    </div>
+
+  </details>
+
+</section>
+
+<!-- ABOUT KOKI -->
+
+<section class="faq-container"
+         id="about-koki">
+
+  <div class="faq-section-label">
+    THE PIRATE ELEPHANT
+  </div>
 
   <h2 class="faq-title">
     About KOKI
   </h2>
 
   <p class="faq-intro">
-    Everything you need to know
-    about the KOKI project.
+    Discover the story behind the token.
   </p>
 
   <details class="faq-item">
+
     <summary>What is KOKI?</summary>
+
     <div class="faq-answer">
+
       <p>
         KOKI is a story-driven meme token
         on the Base blockchain.
+      </p>
+
+      <p>
         The project is inspired by an original
         pirate elephant character whose adventures
-        explore courage, friendship, and freedom.
+        explore courage, friendship, freedom
+        and hope.
       </p>
+
       <p>
         KOKI combines creative storytelling
         with a blockchain-based token project.
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
+
     <summary>What makes KOKI different?</summary>
+
     <div class="faq-answer">
+
       <p>
-        KOKI is built around an original fictional
-        universe rather than only a meme image.
-        The KOKI Chronicles feature an ongoing
-        adventure with recurring characters
-        and connected storylines.
+        KOKI is built around an original
+        fictional universe rather than
+        only a meme image.
       </p>
+
       <p>
-        Three seasons and 36 chapters are complete. Future stories are planned.
+        The KOKI Chronicles feature
+        an ongoing adventure with recurring
+        characters and connected storylines.
       </p>
+
+      <p>
+        Three seasons and 36 chapters
+        are complete. Future stories are planned.
+      </p>
+
       <p>
         <a href="story.html">
           Explore the KOKI Chronicles →
         </a>
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
+
     <summary>Is KOKI a utility token?</summary>
+
     <div class="faq-answer">
+
       <p>
-        KOKI is currently presented as a meme token
-        and creative project.
-        No specific token utility, income entitlement,
-        or financial return is promised.
+        KOKI is currently presented
+        as a meme token and creative project.
       </p>
+
       <p>
-        Any future features would be announced
-        through official project channels.
+        No specific token utility,
+        income entitlement or financial
+        return is promised.
       </p>
+
+      <p>
+        Any future features would be
+        announced through official
+        project channels.
+      </p>
+
     </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Do I need KOKI tokens to enjoy the stories?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        <strong>No.</strong>
+      </p>
+
+      <p>
+        The KOKI Chronicles and original
+        creative content are accessible
+        independently of token ownership.
+      </p>
+
+      <p>
+        You do not need to purchase
+        cryptocurrency to enjoy KOKI's
+        adventures.
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      Does owning KOKI give me ownership of the character or story?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        No. Holding KOKI tokens does not
+        provide ownership of the KOKI character,
+        intellectual property, copyright
+        or future creative revenue.
+      </p>
+
+      <p>
+        The token and the creative intellectual
+        property are separate.
+      </p>
+
+    </div>
+
   </details>
 
 </section>
 
-<section class="faq-container">
+<!-- TOKEN INFORMATION -->
+
+<section class="faq-container"
+         id="token-information">
+
+  <div class="faq-section-label">
+    BASE MAINNET · ERC-20
+  </div>
 
   <h2 class="faq-title">
     Token Information
@@ -394,302 +1714,626 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   </p>
 
   <details class="faq-item">
-    <summary>Which blockchain is KOKI on?</summary>
+
+    <summary>
+      Which blockchain is KOKI on?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
         KOKI is an ERC-20 token deployed
-        on Base Mainnet, an Ethereum Layer 2 network.
+        on Base Mainnet, an Ethereum
+        Layer 2 network.
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>What is the total token supply?</summary>
+
+    <summary>
+      What is the total token supply?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
         The total token supply is
         <strong>1,000,000,000,000 KOKI</strong>
         (one trillion tokens).
       </p>
+
       <p>
-        You can review the token information
-        on the
-        <a href="tokenomics.html">
-          Tokenomics page
-        </a>.
+        The December 2026 auction uses
+        the existing token supply.
+        It does not create a new KOKI token.
       </p>
+
+      <p>
+        <a href="tokenomics.html">
+          Explore Tokenomics →
+        </a>
+      </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>What is the official contract address?</summary>
+
+    <summary>
+      What is the official contract address?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        KOKI's official Base contract address is:
+        KOKI's official Base token
+        contract address is:
       </p>
+
       <p class="contract-address">
         0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6
       </p>
+
       <p>
         <a href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
            target="_blank"
            rel="noopener noreferrer">
+
           Verify on BaseScan ↗
+
         </a>
       </p>
+
+      <p>
+        Always distinguish the official
+        token contract address from
+        the auction and liquidity pool addresses.
+      </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>Can more KOKI tokens be minted?</summary>
+
+    <summary>
+      Can more KOKI tokens be minted?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
         According to the project's stated
         token specifications, the contract
-        does not include an additional minting function.
+        does not include an additional
+        minting function.
       </p>
+
       <p>
         Users should independently review
-        the smart contract and on-chain information.
+        the smart contract and on-chain
+        information.
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>How are KOKI tokens distributed?</summary>
+
+    <summary>
+      How are KOKI tokens distributed?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        At the initial Uniswap v2 liquidity launch,
-        1,000,000,000 KOKI (0.1% of total supply)
-        were deposited into the WETH/KOKI pool.
+        At the initial Uniswap v2
+        liquidity launch, one billion KOKI,
+        representing 0.1% of total supply,
+        was deposited into the WETH/KOKI pool.
       </p>
+
       <p>
-        Approximately 999,000,000,000 KOKI
+        Approximately 999 billion KOKI
         remained in the creator's wallet
-        immediately after the launch.
+        immediately after the initial launch.
         These are historical figures,
-        not live balances.
+        not current wallet balances.
       </p>
+
       <p>
-        The allocation percentages shown
-        on the Tokenomics page are proposed
-        allocations. They have not been fully
-        implemented through separate wallets,
-        token locks, or vesting contracts.
+        On December 10, 2026,
+        500 billion KOKI was allocated
+        to the registered Uniswap auction
+        arrangement.
       </p>
+
+      <div class="faq-table-wrap">
+
+        <table class="faq-table">
+
+          <thead>
+            <tr>
+              <th>Current Auction Allocation</th>
+              <th>Amount</th>
+              <th>Supply</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Public Auction Supply</td>
+              <td>250 Billion</td>
+              <td>25%</td>
+            </tr>
+
+            <tr>
+              <td>New Liquidity Reserve</td>
+              <td>250 Billion</td>
+              <td>25%</td>
+            </tr>
+
+            <tr>
+              <td>Outside Auction Allocation</td>
+              <td>500 Billion</td>
+              <td>50%</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+      <p>
+        Tokens outside the auction allocation
+        include creator-held tokens,
+        existing liquidity and other
+        token holdings or distributions.
+      </p>
+
+      <p>
+        Auction allocation does not establish
+        completed token sales, decentralized
+        ownership or completed vesting.
+      </p>
+
+      <p>
+        Current balances and ownership
+        should be independently checked
+        using on-chain data.
+      </p>
+
       <p>
         <a href="tokenomics.html">
-          Review the Tokenomics disclosures →
+          Review Tokenomics disclosures →
         </a>
       </p>
+
     </div>
+
   </details>
 
 </section>
 
-<section class="faq-container">
+<!-- TRADING AND LIQUIDITY -->
+
+<section class="faq-container"
+         id="trading-liquidity">
+
+  <div class="faq-section-label">
+    DECENTRALIZED EXCHANGE
+  </div>
 
   <h2 class="faq-title">
     Trading &amp; Liquidity
   </h2>
 
   <p class="faq-intro">
-    Understand how KOKI trading works
-    and what risks are involved.
+    Understand the existing KOKI trading
+    arrangements and associated risks.
   </p>
 
   <details class="faq-item">
-    <summary>Where can I buy KOKI?</summary>
+
+    <summary>
+      Where can I buy KOKI?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        A WETH/KOKI liquidity pool was deployed
-        on Uniswap v2 on Base Mainnet
-        on October 23, 2026.
+        A WETH/KOKI liquidity pool
+        was deployed on Uniswap v2
+        on Base Mainnet on October 23, 2026.
       </p>
+
       <p>
         The Uniswap interface can display
-        a trading quote for KOKI.
+        trading quotes for KOKI.
         However, a displayed quote does not
-        guarantee that a transaction will succeed
-        or that liquidity will remain available.
+        guarantee successful execution
+        or available liquidity.
       </p>
+
       <p>
-        <a href="https://app.uniswap.org/swap?chain=base&amp;inputCurrency=ETH&amp;outputCurrency=0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
-           target="_blank"
-           rel="noopener noreferrer">
-          Open KOKI on Uniswap ↗
-        </a>
+        A separate public token auction
+        is scheduled for December 16–30, 2026.
       </p>
+
+      <a class="faq-button secondary"
+         href="https://app.uniswap.org/swap?chain=base&amp;inputCurrency=ETH&amp;outputCurrency=0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        View Uniswap Trading Interface ↗
+
+      </a>
+
+      <a class="faq-button secondary"
+         href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+         target="_blank"
+         rel="noopener noreferrer"
+         onclick="trackAuction()">
+
+        View Auction Information ↗
+
+      </a>
+
       <p>
-        Before proceeding, verify the contract
-        address and review all security warnings,
-        fees, and price impact.
+        Verify the token contract address
+        and review all security warnings,
+        fees and price impact before making
+        an independent decision.
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>Is KOKI listed on an exchange?</summary>
+
+    <summary>
+      Is KOKI listed on an exchange?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        KOKI has a liquidity pool on Uniswap v2,
-        a decentralized exchange protocol
-        on Base Mainnet.
+        KOKI has a liquidity pool on
+        Uniswap v2, a decentralized
+        exchange protocol on Base Mainnet.
       </p>
+
       <p>
-        This is not the same as a centralized
-        exchange listing or an endorsement
-        by Uniswap.
+        KOKI has also registered
+        a Uniswap Continuous Clearing Auction.
       </p>
+
+      <p>
+        Neither arrangement constitutes
+        a centralized exchange listing
+        or an endorsement by Uniswap.
+      </p>
+
       <p>
         No centralized exchange listing
         is claimed by the project.
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>How much liquidity was initially added?</summary>
+
+    <summary>
+      How much liquidity was initially added?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
         The initial liquidity deposit
         on October 23, 2026 was:
       </p>
+
       <p>
         <strong>
           0.01 ETH + 1,000,000,000 KOKI
         </strong>
       </p>
+
       <p>
         The pool was created on Uniswap v2
         using the WETH/KOKI pair.
       </p>
+
       <p>
-        These are the initial deposit amounts.
-        The current balances, market value,
+        These are historical deposit amounts.
+        Current balances, market value
         and available liquidity can change.
       </p>
+
       <p>
         <a href="https://basescan.org/tx/0xfad73821f652e83865dab2eb3df20457f5b9212fff040d37e04b3d7530cea570"
            target="_blank"
            rel="noopener noreferrer">
-          Verify the liquidity launch transaction ↗
+
+          Verify Initial Liquidity Transaction ↗
+
         </a>
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>What is the official liquidity pool address?</summary>
+
+    <summary>
+      What is the existing liquidity pool address?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        The official KOKI/WETH Uniswap v2
+        The existing KOKI/WETH Uniswap v2
         pool contract on Base is:
       </p>
+
       <p class="contract-address">
         0x74bb775f2bc3a4f85b7d48498725bbddd9716261
       </p>
+
       <p>
         <a href="https://basescan.org/address/0x74bb775f2bc3a4f85b7d48498725bbddd9716261"
            target="_blank"
            rel="noopener noreferrer">
-          Verify the pool on BaseScan ↗
+
+          Verify Pool on BaseScan ↗
+
         </a>
       </p>
+
+      <p>
+        Any new auction liquidity pool
+        information will be published
+        if successfully created.
+      </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>Is KOKI liquidity locked?</summary>
+
+    <summary>
+      Is KOKI liquidity locked?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        <strong>Yes, the initial LP position is locked.</strong> The initial LP position was locked through PinkLock V2 on November 26, 2026, until November 26, 2027. New LP tokens are not covered by this lock.
+        <strong>
+          The existing founder-held
+          LP position is locked.
+        </strong>
       </p>
+
+      <div class="faq-table-wrap">
+
+        <table class="faq-table">
+
+          <thead>
+            <tr>
+              <th>Existing LP Lock</th>
+              <th>Information</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>Lock Platform</td>
+              <td>PinkLock V2</td>
+            </tr>
+
+            <tr>
+              <td>Lock Date</td>
+              <td>Nov 26, 2026</td>
+            </tr>
+
+            <tr>
+              <td>Unlock Date</td>
+              <td>Nov 26, 2027</td>
+            </tr>
+
+            <tr>
+              <td>Lock Record</td>
+              <td>1054509</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
       <p>
-        The locked LP tokens cannot be withdrawn early. <a href="https://www.pinksale.finance/pinklock/base/record/1054509" target="_blank" rel="noopener noreferrer">Verify the PinkLock record ↗</a>.
+        <a href="https://www.pinksale.finance/pinklock/base/record/1054509"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Verify PinkLock Record ↗
+
+        </a>
       </p>
+
       <p>
-        Liquidity removal may make
-        trading difficult or impossible.
-        The lock does not guarantee market liquidity, price stability, or safety. Founder-held KOKI tokens are not locked.
+        The existing lock applies only
+        to the specified locked LP tokens.
+        Newly created liquidity positions
+        are not automatically covered.
       </p>
+
+      <p>
+        The new auction arrangement
+        has a separately configured
+        365-day liquidity lock,
+        conditional on successful deployment.
+      </p>
+
+      <p>
+        Directly held founder KOKI tokens
+        are not covered by the existing
+        PinkLock LP lock.
+      </p>
+
+      <p>
+        Liquidity locking does not guarantee
+        sufficient liquidity, price stability
+        or token safety.
+      </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>Why does Uniswap show an impersonation warning?</summary>
+
+    <summary>
+      Why does Uniswap show an impersonation warning?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
         During a trading quote review,
         Uniswap displayed an impersonation
         warning for KOKI provided through
         Blockaid's security screening.
       </p>
+
       <p>
         The exact reason for this classification
         has not been independently established.
-        The warning should not be assumed
-        to be either correct or incorrect
-        without further review.
       </p>
+
       <p>
         A review request was submitted
         to Blockaid on October 23, 2026.
-        Submission does not mean the warning
-        has been removed or the token
-        has passed a security review.
       </p>
+
       <p>
-        Users should not ignore security warnings
-        solely because a project disputes them.
-        Verify the contract independently
-        and consider the risks carefully.
+        The project reports that Blockaid
+        subsequently confirmed the existing
+        LP lock on November 26, 2026.
       </p>
+
+      <p>
+        However, removal of the security
+        warning has not been confirmed.
+      </p>
+
+      <p>
+        Neither liquidity locking nor
+        auction registration constitutes
+        security clearance.
+      </p>
+
+      <p>
+        Users should not ignore security
+        warnings solely because a project
+        disputes them.
+      </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>Has KOKI been security audited?</summary>
+
+    <summary>
+      Has KOKI been security audited?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        <strong>No independent security audit
-        has been completed or claimed.</strong>
+        <strong>
+          No independent security audit
+          has been completed or claimed.
+        </strong>
       </p>
+
       <p>
-        A verified contract on BaseScan
+        Contract verification on BaseScan
         allows users to inspect published code,
         but verification is not equivalent
-        to a security audit.
+        to an independent security audit.
       </p>
+
+      <p>
+        Uniswap auction registration
+        does not replace a security audit.
+      </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>Why can small trades affect the price?</summary>
+
+    <summary>
+      Why can small trades affect the price?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
         KOKI's initial liquidity pool
         was very small.
       </p>
+
       <p>
         Automated market maker pools
         adjust token prices according
         to the pool's token balances.
+      </p>
+
+      <p>
         Even relatively small trades
         can create significant price impact
         when liquidity is limited.
       </p>
+
       <p>
-        Slippage, transaction fees,
+        Slippage, transaction fees
         and changing pool balances
         can affect the final amount received.
       </p>
+
     </div>
+
   </details>
 
 </section>
 
-<section class="faq-container">
+<!-- SAFETY AND RISKS -->
+
+<section class="faq-container"
+         id="safety-risks">
+
+  <div class="faq-section-label">
+    IMPORTANT INFORMATION
+  </div>
 
   <h2 class="faq-title">
     Safety &amp; Risks
@@ -701,153 +2345,460 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   </p>
 
   <details class="faq-item">
-    <summary>Is KOKI an investment?</summary>
+
+    <summary>
+      Is KOKI an investment?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        KOKI is a meme token and creative project.
+        KOKI is a meme token
+        and creative project.
+      </p>
+
+      <p>
         It does not guarantee profits,
-        token price appreciation,
+        token price appreciation
         or financial returns.
       </p>
+
       <p>
         Cryptocurrency assets are speculative
         and may lose their entire value.
+      </p>
+
+      <p>
         Nothing on this website
         constitutes financial advice.
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>What are the main risks of KOKI?</summary>
+
+    <summary>
+      What are the main risks of KOKI?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        Key risks include limited liquidity,
-        substantial price volatility,
-        slippage, liquidity withdrawal,
-        smart contract vulnerabilities,
-        and the possible loss
-        of the entire token value.
+        Key risks include:
       </p>
+
+      <ul>
+
+        <li>Limited market liquidity</li>
+
+        <li>Substantial price volatility</li>
+
+        <li>Significant slippage and price impact</li>
+
+        <li>Concentrated token ownership</li>
+
+        <li>Smart contract vulnerabilities</li>
+
+        <li>Unsuccessful auction fundraising</li>
+
+        <li>Failure to establish new liquidity</li>
+
+        <li>Security screening warnings</li>
+
+        <li>Wallet and transaction risks</li>
+
+        <li>Potential loss of the entire token value</li>
+
+      </ul>
+
       <p>
         A large portion of the token supply
         remained in the creator's wallet
         immediately after launch.
-        Concentrated token ownership
-        can create additional market risks.
       </p>
+
       <p>
-        KOKI has not undergone
-        an independent security audit,
-        and a security screening warning
-        has been reported.
+        Auction allocation alone does not
+        establish decentralized token ownership.
       </p>
+
+      <p>
+        KOKI has not undergone an independent
+        security audit, and a security
+        screening warning has been reported.
+      </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>How can I avoid scams?</summary>
+
+    <summary>
+      Can minors participate in the token auction?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        Use only links published
-        on the official KOKI website.
-        Independently verify the Base
-        contract address before interacting
-        with a token or trading platform.
+        Token-related financial participation
+        is intended only for legally eligible adults.
       </p>
+
       <p>
-        Never share your wallet recovery phrase,
-        seed phrase, or private key with anyone.
-        Be cautious of impersonators,
-        fake giveaways, and unsolicited messages.
+        The KOKI fictional universe
+        and creative stories are separate
+        from cryptocurrency participation.
       </p>
+
       <p>
-        Do not bypass a security warning
-        without understanding the risk.
+        Enjoying KOKI stories does not
+        require owning a cryptocurrency
+        wallet or purchasing tokens.
       </p>
+
     </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      How can I avoid scams?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        Use links published on the
+        official KOKI website and independently
+        verify their authenticity.
+      </p>
+
+      <p>
+        Always verify the official Base
+        token contract address before
+        interacting with a token
+        or trading platform.
+      </p>
+
+      <p>
+        Never share your wallet recovery
+        phrase, seed phrase or private key
+        with anyone.
+      </p>
+
+      <p>
+        Be cautious of impersonators,
+        fake auction pages, fake giveaways
+        and unsolicited messages.
+      </p>
+
+      <p>
+        Review wallet permissions carefully.
+        Do not approve transactions
+        you do not understand.
+      </p>
+
+      <p>
+        Do not bypass security warnings
+        without understanding the risks.
+      </p>
+
+    </div>
+
   </details>
 
 </section>
 
-<section class="faq-container">
+<!-- COMMUNITY AND CONTACT -->
+
+<section class="faq-container"
+         id="community-contact">
+
+  <div class="faq-section-label">
+    JOIN THE ADVENTURE
+  </div>
 
   <h2 class="faq-title">
     Community &amp; Contact
   </h2>
 
+  <p class="faq-intro">
+    Follow the adventures of KOKI
+    and stay informed about project updates.
+  </p>
+
   <details class="faq-item">
-    <summary>Where can I follow KOKI?</summary>
+
+    <summary>
+      Where can I follow KOKI?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
         Follow the official KOKI account
-        on X for project updates
-        and new stories.
+        on X for project updates,
+        original artwork and new stories.
       </p>
+
       <p>
         <a href="https://x.com/KokiAdventures"
            target="_blank"
            rel="noopener noreferrer">
+
           Follow @KokiAdventures on X ↗
+
         </a>
       </p>
+
     </div>
+
   </details>
 
   <details class="faq-item">
-    <summary>How can I contact the KOKI project?</summary>
+
+    <summary>
+      What is the KOKI Treasure Hunt?
+    </summary>
+
     <div class="faq-answer">
+
       <p>
-        For general questions, media inquiries,
-        and collaboration proposals,
-        email:
+        The KOKI Treasure Hunt
+        is a community activity designed
+        around the KOKI universe.
       </p>
+
+      <p>
+        The project has published
+        a Treasure Hunt campaign through Zealy.
+      </p>
+
+      <p>
+        Participation in free community
+        activities does not require
+        purchasing KOKI tokens.
+      </p>
+
+      <p>
+        Any token rewards are subject
+        to campaign eligibility,
+        applicable rules and availability.
+      </p>
+
+      <p>
+        <a href="index.html#treasure-hunt">
+          Explore the KOKI Treasure Hunt →
+        </a>
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      What are the future plans for KOKI?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        The project intends to continue
+        developing the KOKI fictional universe
+        and its community.
+      </p>
+
+      <p>
+        Potential future plans include:
+      </p>
+
+      <ul>
+
+        <li>New seasons of the KOKI Chronicles</li>
+
+        <li>Original stories and artwork</li>
+
+        <li>Illustrated storybooks</li>
+
+        <li>Animated adventures</li>
+
+        <li>Creative collaborations</li>
+
+        <li>Community activities</li>
+
+        <li>Conditional liquidity development</li>
+
+        <li>Further project transparency initiatives</li>
+
+      </ul>
+
+      <p>
+        These plans are goals for future
+        development, not guaranteed commitments.
+      </p>
+
+      <p>
+        <a href="roadmap.html">
+          Explore the KOKI Roadmap →
+        </a>
+      </p>
+
+    </div>
+
+  </details>
+
+  <details class="faq-item">
+
+    <summary>
+      How can I contact the KOKI project?
+    </summary>
+
+    <div class="faq-answer">
+
+      <p>
+        For general questions,
+        media inquiries and collaboration
+        proposals, email:
+      </p>
+
       <p>
         <a href="mailto:aadhzz@hanmail.net">
           aadhzz@hanmail.net
         </a>
-    <span class="koki-email-fallback"><button type="button" class="koki-copy-email">Copy email</button> <span class="koki-copy-status" role="status" aria-live="polite"></span></span>
       </p>
+
+      <span class="koki-email-fallback">
+
+        <button type="button"
+                class="koki-copy-email">
+
+          Copy email
+
+        </button>
+
+        <span class="koki-copy-status"
+              role="status"
+              aria-live="polite"></span>
+
+      </span>
+
     </div>
+
   </details>
 
+  <!-- IMPORTANT NOTICE -->
+
   <div class="faq-warning">
-    <strong>Important Notice</strong>
+
+    <strong>
+      Important Notice &amp; Risk Disclosure
+    </strong>
+
     <p>
       KOKI is an early-stage meme token
       and creative project.
-      Initial liquidity was small. The initial LP position was locked through PinkLock V2 on November 26, 2026, until November 26, 2027. New LP tokens are not covered by this lock.
-      Token ownership was highly concentrated
-      at launch. No independent security audit
-      has been completed.
+      Cryptocurrency participation
+      involves substantial financial risk.
     </p>
+
     <p>
+      Initial liquidity was small.
+      The existing founder-held LP position
+      was locked through PinkLock V2
+      on November 26, 2026,
+      until November 26, 2027.
+    </p>
+
+    <p>
+      The December 2026 Uniswap auction
+      has a configured minimum funding
+      threshold of 3.25 ETH and a configured
+      liquidity lock duration of 365 days.
+    </p>
+
+    <p>
+      Successful fundraising, token distribution,
+      creation of new liquidity and actual
+      liquidity locking remain conditional
+      on the auction outcome and applicable
+      contract requirements.
+    </p>
+
+    <p>
+      Token ownership was highly concentrated
+      at launch. Auction allocation alone
+      does not establish decentralized
+      ownership.
+    </p>
+
+    <p>
+      No independent security audit
+      has been completed or claimed.
       A Blockaid impersonation warning
       was reported and a review request
       was submitted. Its resolution
       has not been confirmed.
     </p>
+
     <p>
       No investment return, future listing,
+      price appreciation, security approval
       or continuous trading availability
       is guaranteed.
+    </p>
+
+    <p>
+      Token-related financial participation
+      is intended only for legally eligible adults.
+      KOKI stories and free community activities
+      do not require token purchases.
+    </p>
+
+    <p>
+
       Always verify the
+
       <a href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
          target="_blank"
          rel="noopener noreferrer">
-        official contract
+
+        official token contract
+
       </a>
+
+      and review the
+
+      <a href="tokenomics.html">
+        Tokenomics disclosures
+      </a>
+
       before interacting with KOKI.
+
     </p>
+
   </div>
 
 </section>
+
+<!-- CONTACT SECTION -->
 
 <section class="faq-container">
 
   <div class="faq-contact">
 
-    <h2>Still Have Questions?</h2>
+    <div class="faq-label">
+      THE ADVENTURE CONTINUES
+    </div>
+
+    <h2 style="margin-top:15px;">
+      Still Have Questions?
+    </h2>
 
     <p>
       Contact the KOKI project directly
@@ -856,14 +2807,32 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
     <a class="faq-button"
        href="mailto:aadhzz@hanmail.net?subject=KOKI%20Project%20Question">
+
       ✉ Contact KOKI
+
     </a>
 
     <a class="faq-button secondary"
        href="https://x.com/KokiAdventures"
        target="_blank"
        rel="noopener noreferrer">
+
       Follow @KokiAdventures ↗
+
+    </a>
+
+    <a class="faq-button secondary"
+       href="roadmap.html">
+
+      Explore Roadmap →
+
+    </a>
+
+    <a class="faq-button secondary"
+       href="story.html">
+
+      Read the KOKI Chronicles →
+
     </a>
 
   </div>
@@ -872,34 +2841,127 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
 
-  <p>© 2026 KOKI — The Pirate Elephant</p>
+  <p>
+    © 2026 KOKI — The Pirate Elephant
+  </p>
 
   <p>
+
     <a href="index.html">Home</a>
+
     ·
+
+    <a href="#official-auction">Auction</a>
+
+    ·
+
     <a href="tokenomics.html">Tokenomics</a>
+
     ·
+
     <a href="community.html">Community</a>
+
     ·
-    <a href="mailto:aadhzz@hanmail.net">Contact</a>
+
+    <a href="mailto:aadhzz@hanmail.net">
+      Contact
+    </a>
+
+  </p>
+
+  <div class="koki-email-fallback">
+
+    <span>aadhzz@hanmail.net</span>
+
+    <button type="button"
+            class="koki-copy-email">
+
+      Copy email
+
+    </button>
+
+    <span class="koki-copy-status"
+          role="status"
+          aria-live="polite"></span>
+
+  </div>
+
+  <p style="
+    color:#e8b957;
+    letter-spacing:3px;
+    margin-top:25px;">
+
+    NO ONE LEFT BEHIND.
+
+  </p>
+
+  <p style="
+    color:#93939c;
+    font-size:12px;
+    margin-top:20px;">
+
+    FAQ updated: December 10, 2026.
+    Auction status is not automatically
+    synchronized with on-chain data.
+
   </p>
 
 </footer>
 
 <script>
-  document.querySelectorAll('.koki-copy-email').forEach(function(button) {
-    button.addEventListener('click', async function() {
-      const status = button.parentElement.querySelector('.koki-copy-status');
-      try {
-        await navigator.clipboard.writeText('aadhzz@hanmail.net');
-        status.textContent = 'Copied!';
-      } catch (error) {
-        status.textContent = 'Please copy manually: aadhzz@hanmail.net';
-      }
+
+/* AUCTION ANALYTICS */
+
+function trackAuction() {
+
+  if (typeof gtag === "function") {
+
+    gtag("event", "auction_click", {
+
+      event_category:"KOKI Auction",
+
+      event_label:"FAQ Official Auction"
+
     });
+
+  }
+
+}
+
+/* COPY EMAIL */
+
+document.querySelectorAll('.koki-copy-email')
+.forEach(function(button) {
+
+  button.addEventListener('click', async function() {
+
+    const status =
+      button.parentElement.querySelector('.koki-copy-status');
+
+    try {
+
+      await navigator.clipboard.writeText(
+        'aadhzz@hanmail.net'
+      );
+
+      status.textContent = 'Copied!';
+
+    } catch (error) {
+
+      status.textContent =
+        'Please copy manually: aadhzz@hanmail.net';
+
+    }
+
   });
+
+});
+
 </script>
+
 </body>
 </html>
