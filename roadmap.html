@@ -16,27 +16,94 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description"
-content="Explore the KOKI roadmap: completed Base Mainnet token deployment, Uniswap v2 liquidity launch, the KOKI Chronicles, community development, and future creative plans.">
+content="Explore the KOKI roadmap, Base Mainnet token deployment, Uniswap liquidity, official December 2026 CCA auction, community development and the future of the KOKI Chronicles.">
 
 <title>KOKI | Project Roadmap</title>
 
 <link rel="stylesheet" href="style.css">
 
 <style>
+
 :root {
-  --gold: #e8b957;
-  --muted: #b4b5bd;
-  --panel: #171920;
+  --gold:#e8b957;
+  --muted:#b4b5bd;
+  --panel:#171920;
+  --bg:#0c0d12;
+  --border:#574322;
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:#f5f3ee;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+a {
+  text-decoration:none;
+}
+
+/* NAVIGATION */
+
+nav.koki-site-nav {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:25px;
+  padding:19px;
+  margin:0;
+  width:100%;
+  max-width:none;
+  background:#111218;
+  border:0;
+  border-bottom:1px solid var(--border);
+  border-radius:0;
+  font-family:Arial,sans-serif;
+  line-height:1.8;
+}
+
+nav.koki-site-nav > a {
+  display:inline-block;
+  color:var(--gold);
+  font-size:14px;
+  font-weight:700;
+  line-height:1.8;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  white-space:nowrap;
+}
+
+nav.koki-site-nav > a:hover,
+nav.koki-site-nav > a:focus-visible {
+  color:white;
+}
+
+nav.koki-site-nav > a.auction-link,
+nav.koki-site-nav > a.hunt-link {
+  color:#ffdc91;
+}
+
+/* HERO */
+
 .roadmap-hero {
-  text-align: center;
-  padding: 75px 20px 65px;
-  background: radial-gradient(
+  text-align:center;
+  padding:75px 20px 65px;
+  background:radial-gradient(
     ellipse at top,
     #3d2d1b 0%,
     #17171d 48%,
@@ -45,268 +112,669 @@ content="Explore the KOKI roadmap: completed Base Mainnet token deployment, Unis
 }
 
 .roadmap-logo {
-  display: block;
-  width: 165px;
-  max-width: 55vw;
-  height: auto;
-  margin: 0 auto 20px;
+  display:block;
+  width:165px;
+  max-width:55vw;
+  height:auto;
+  margin:0 auto 20px;
 }
 
 .roadmap-label {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
 }
 
 .roadmap-hero h1 {
-  color: var(--gold);
-  font-size: clamp(38px, 7vw, 60px);
-  margin: 15px 0;
+  color:var(--gold);
+  font-size:clamp(38px,7vw,60px);
+  margin:15px 0;
 }
 
 .roadmap-hero p {
-  max-width: 680px;
-  margin: 0 auto;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:680px;
+  margin:0 auto;
+  color:var(--muted);
+  line-height:1.8;
 }
 
+/* MILESTONE SUMMARY */
+
+.milestone-summary {
+  max-width:1000px;
+  margin:0 auto;
+  padding:30px 24px 0;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.milestone-card {
+  padding:25px 15px;
+  text-align:center;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:12px;
+}
+
+.milestone-card strong {
+  display:block;
+  color:var(--gold);
+  font-size:25px;
+  margin-bottom:7px;
+}
+
+.milestone-card span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* GENERAL SECTIONS */
+
 .roadmap-container {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 70px 24px;
+  max-width:1000px;
+  margin:0 auto;
+  padding:65px 24px;
 }
 
 .roadmap-title {
-  color: var(--gold);
-  text-align: center;
-  font-size: 32px;
-  margin: 0 0 15px;
+  color:var(--gold);
+  text-align:center;
+  font-size:clamp(26px,5vw,32px);
+  margin:0 0 15px;
 }
 
 .roadmap-intro {
-  max-width: 720px;
-  margin: 0 auto 45px;
-  text-align: center;
-  color: var(--muted);
-  line-height: 1.8;
+  max-width:720px;
+  margin:0 auto 45px;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.8;
 }
 
+/* AUCTION HIGHLIGHT */
+
+.auction-highlight {
+  max-width:950px;
+  margin:45px auto 0;
+  padding:40px 28px;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at top,
+    #3d2d1b,
+    #171920 70%
+  );
+  border:1px solid #9c763a;
+  border-radius:16px;
+  scroll-margin-top:120px;
+}
+
+.auction-badge {
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid var(--gold);
+  border-radius:25px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.auction-highlight h2 {
+  color:var(--gold);
+  font-size:clamp(28px,6vw,40px);
+  line-height:1.3;
+  margin:20px 0 10px;
+}
+
+.auction-date {
+  color:#f5f3ee;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.auction-highlight p {
+  max-width:700px;
+  margin:18px auto;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.auction-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:30px 0;
+}
+
+.auction-stat {
+  padding:25px 15px;
+  background:#15161c;
+  border:1px solid #70532a;
+  border-radius:10px;
+}
+
+.auction-stat strong {
+  display:block;
+  color:var(--gold);
+  font-size:23px;
+  overflow-wrap:anywhere;
+}
+
+.auction-stat span {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.auction-button {
+  display:inline-block;
+  padding:16px 30px;
+  margin:10px 0;
+  background:linear-gradient(
+    135deg,
+    #f8d785,
+    #c58b35
+  );
+  color:#14110c;
+  font-size:15px;
+  font-weight:bold;
+  border-radius:8px;
+  transition:transform .2s;
+}
+
+.auction-button:hover {
+  transform:translateY(-3px);
+}
+
+.auction-small {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:20px;
+}
+
+/* TIMELINE */
+
 .timeline {
-  position: relative;
-  max-width: 850px;
-  margin: 0 auto;
-  padding-left: 38px;
-  border-left: 2px solid #70532a;
+  position:relative;
+  max-width:850px;
+  margin:0 auto;
+  padding-left:38px;
+  border-left:2px solid #70532a;
 }
 
 .phase {
-  position: relative;
-  margin-bottom: 30px;
-  padding: 32px;
-  background: var(--panel);
-  border: 1px solid #514027;
-  border-radius: 13px;
+  position:relative;
+  margin-bottom:30px;
+  padding:32px;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:13px;
 }
 
 .phase::before {
-  content: "";
-  position: absolute;
-  left: -47px;
-  top: 38px;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 3px solid #0c0d12;
+  content:"";
+  position:absolute;
+  left:-47px;
+  top:38px;
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--gold);
+  border:3px solid #0c0d12;
+}
+
+.phase.completed::before {
+  background:#67b99a;
+}
+
+.phase.current {
+  border-color:#c89b48;
+  background:linear-gradient(
+    145deg,
+    #2c2419,
+    #171920 65%
+  );
+}
+
+.phase.current::before {
+  background:#ffce72;
+  box-shadow:0 0 14px rgba(232,185,87,.5);
 }
 
 .phase-number {
-  color: var(--gold);
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  color:var(--gold);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
 }
 
 .phase h2 {
-  color: #f5f3ee;
-  font-size: 25px;
-  margin: 10px 0 15px;
+  color:#f5f3ee;
+  font-size:25px;
+  margin:10px 0 15px;
 }
 
 .phase p {
-  color: var(--muted);
-  line-height: 1.8;
+  color:var(--muted);
+  line-height:1.8;
 }
 
 .phase ul {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0 0;
+  list-style:none;
+  padding:0;
+  margin:20px 0 0;
 }
 
 .phase li {
-  color: #d7d7dd;
-  padding: 9px 0;
-  border-bottom: 1px solid #343038;
-  line-height: 1.7;
+  color:#d7d7dd;
+  padding:10px 0;
+  border-bottom:1px solid #343038;
+  line-height:1.7;
 }
 
 .phase li:last-child {
-  border-bottom: none;
+  border-bottom:none;
 }
 
 .phase li::before {
-  content: "✦";
-  color: var(--gold);
-  margin-right: 12px;
+  content:"✦";
+  color:var(--gold);
+  margin-right:12px;
+}
+
+.phase li.done::before {
+  content:"✓";
+  color:#9bd9b1;
+  font-weight:bold;
+}
+
+.phase li.pending::before {
+  content:"○";
+  color:#e8b957;
 }
 
 .phase a {
-  color: var(--gold);
-  overflow-wrap: anywhere;
+  color:var(--gold);
+  overflow-wrap:anywhere;
 }
 
+.phase-date {
+  margin-top:15px;
+  color:var(--gold);
+  font-size:14px;
+  font-weight:bold;
+}
+
+/* STATUS */
+
 .status {
-  display: inline-block;
-  padding: 7px 14px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: bold;
-  margin-top: 10px;
+  display:inline-block;
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:10px;
 }
 
 .status-complete {
-  background: #173b2a;
-  color: #a5e4bd;
-  border: 1px solid #32674b;
+  background:#173b2a;
+  color:#a5e4bd;
+  border:1px solid #32674b;
 }
 
 .status-progress {
-  background: #44331c;
-  color: #f3cb7c;
-  border: 1px solid #80602e;
+  background:#44331c;
+  color:#f3cb7c;
+  border:1px solid #80602e;
 }
 
 .status-planned {
-  background: #252934;
-  color: #c5cad6;
-  border: 1px solid #50596a;
+  background:#252934;
+  color:#c5cad6;
+  border:1px solid #50596a;
 }
 
+/* PHASE DETAILS */
+
+.phase-details {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:25px 0;
+}
+
+.phase-detail {
+  padding:20px 15px;
+  background:#14151b;
+  border:1px solid #514027;
+  border-radius:9px;
+  text-align:center;
+}
+
+.phase-detail strong {
+  display:block;
+  color:var(--gold);
+  font-size:21px;
+  overflow-wrap:anywhere;
+}
+
+.phase-detail span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.phase-notice {
+  padding:20px;
+  margin-top:25px;
+  border:1px solid #70532a;
+  border-radius:9px;
+  background:rgba(232,185,87,.04);
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.phase-notice strong {
+  color:var(--gold);
+}
+
+/* UPCOMING MILESTONES */
+
+.upcoming-section {
+  max-width:850px;
+  margin:65px auto 0;
+}
+
+.upcoming-list {
+  display:grid;
+  gap:14px;
+  margin-top:30px;
+}
+
+.upcoming-item {
+  display:grid;
+  grid-template-columns:145px 1fr;
+  gap:20px;
+  align-items:center;
+  padding:22px;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:10px;
+}
+
+.upcoming-date {
+  color:var(--gold);
+  font-weight:bold;
+  font-size:15px;
+}
+
+.upcoming-item h3 {
+  margin:0 0 5px;
+  color:#f5f3ee;
+  font-size:17px;
+}
+
+.upcoming-item p {
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* DISCLAIMER */
+
 .roadmap-note {
-  max-width: 850px;
-  margin: 45px auto 0;
-  padding: 25px;
-  background: var(--panel);
-  border: 1px solid #514027;
-  border-radius: 10px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
-  text-align: center;
+  max-width:850px;
+  margin:45px auto 0;
+  padding:25px;
+  background:var(--panel);
+  border:1px solid #514027;
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  text-align:center;
 }
 
 .roadmap-note strong {
-  color: var(--gold);
+  color:var(--gold);
 }
 
 .roadmap-note a {
-  color: var(--gold);
+  color:var(--gold);
 }
 
+/* BUTTONS */
+
 .roadmap-links {
-  text-align: center;
-  margin-top: 45px;
+  text-align:center;
+  margin-top:45px;
 }
 
 .roadmap-button {
-  display: inline-block;
-  padding: 13px 23px;
-  margin: 7px;
-  background: var(--gold);
-  color: #111;
-  border-radius: 7px;
-  font-weight: bold;
-  text-decoration: none;
+  display:inline-block;
+  padding:13px 23px;
+  margin:7px;
+  background:var(--gold);
+  color:#111;
+  border:1px solid var(--gold);
+  border-radius:7px;
+  font-weight:bold;
+  font-size:14px;
+  text-decoration:none;
 }
 
 .roadmap-button.secondary {
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid var(--gold);
+  background:transparent;
+  color:var(--gold);
 }
 
 .roadmap-button:hover {
-  opacity: .85;
+  opacity:.85;
+}
+
+.phase a.roadmap-button {
+  color:#111;
+}
+
+.phase a.roadmap-button.secondary {
+  color:var(--gold);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline:2px solid white;
+  outline-offset:3px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align:center;
+  padding:35px 20px;
+  border-top:1px solid var(--border);
+  color:#93939c;
+  font-size:13px;
+}
+
+footer a {
+  color:var(--gold);
+}
+
+.koki-email-fallback {
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  margin:.5rem;
+  overflow-wrap:anywhere;
+}
+
+.koki-copy-email {
+  font:inherit;
+  font-size:.85rem;
+  color:var(--gold);
+  background:var(--panel);
+  border:1px solid var(--gold);
+  border-radius:6px;
+  padding:.35rem .65rem;
+  cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+  nav.koki-site-nav {
+    gap:13px;
+    padding:15px 10px;
+  }
+
+  nav.koki-site-nav > a {
+    font-size:12px;
+  }
+
 }
 
 @media(max-width:750px) {
+
   .roadmap-container {
-    padding: 55px 20px;
+    padding:55px 20px;
   }
 
   .roadmap-hero {
-    padding: 55px 20px;
+    padding:55px 20px;
+  }
+
+  .milestone-summary {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    padding:25px 20px 0;
+  }
+
+  .milestone-card {
+    padding:20px 10px;
+  }
+
+  .milestone-card strong {
+    font-size:21px;
+  }
+
+  .auction-highlight {
+    margin:30px 20px 0;
+    padding:30px 18px;
+  }
+
+  .auction-grid {
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+  }
+
+  .auction-stat {
+    padding:20px 10px;
+  }
+
+  .auction-stat strong {
+    font-size:19px;
+  }
+
+  .auction-button {
+    width:100%;
+    padding:16px 10px;
   }
 
   .timeline {
-    padding-left: 23px;
+    padding-left:23px;
   }
 
   .phase {
-    padding: 25px 20px;
+    padding:25px 20px;
   }
 
   .phase::before {
-    left: -32px;
+    left:-32px;
   }
 
   .phase h2 {
-    font-size: 21px;
+    font-size:21px;
+  }
+
+  .phase-details {
+    gap:10px;
+  }
+
+  .phase-detail {
+    padding:17px 10px;
+  }
+
+  .phase-detail strong {
+    font-size:18px;
+  }
+
+  .upcoming-item {
+    grid-template-columns:1fr;
+    gap:7px;
   }
 
   .roadmap-button {
-    width: 100%;
-    max-width: 350px;
-    margin: 7px 0;
+    width:100%;
+    max-width:350px;
+    margin:7px 0;
   }
+
 }
 
-/* Unified site navigation */
-nav.koki-site-nav {
-  position:sticky; top:0; z-index:1000;
-  display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
-  gap:25px; padding:19px; margin:0; width:100%; max-width:none;
-  box-sizing:border-box; background:#111218; border:0;
-  border-bottom:1px solid #574322; border-radius:0;
-  font-family:Arial,sans-serif; line-height:1.8;
+@media(prefers-reduced-motion:reduce) {
+
+  html {
+    scroll-behavior:auto;
+  }
+
+  * {
+    transition:none !important;
+  }
+
 }
-nav.koki-site-nav > a {
-  display:inline-block; color:#e8b957; font-family:Arial,sans-serif;
-  font-size:14px; font-weight:700; line-height:1.8; text-decoration:none;
-  margin:0; padding:0; border:0; background:transparent; white-space:nowrap;
-}
-nav.koki-site-nav > a:hover, nav.koki-site-nav > a:focus-visible {color:white;}
-nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
-@media(max-width:800px) {
-  nav.koki-site-nav {gap:13px; padding:15px 10px;}
-  nav.koki-site-nav > a {font-size:12px;}
-}
+
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav class="koki-site-nav" aria-label="Main navigation">
+
   <a href="index.html">Home</a>
+
+  <a class="auction-link"
+     href="#official-auction">
+    Auction
+  </a>
+
   <a href="tokenomics.html">Tokenomics</a>
+
   <a href="story.html">Story</a>
-  <a href="roadmap.html" aria-current="page">Roadmap</a>
+
+  <a href="roadmap.html"
+     aria-current="page">
+    Roadmap
+  </a>
+
   <a href="community.html">Community</a>
+
   <a href="faq.html">FAQ</a>
+
+  <a class="hunt-link"
+     href="index.html#treasure-hunt">
+    🏴‍☠️ Treasure Hunt
+  </a>
+
 </nav>
+
+<!-- HERO -->
 
 <header class="roadmap-hero">
 
@@ -323,15 +791,181 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   <p>
     From a little pirate elephant
     to an expanding creative universe.
-    Explore our completed milestones,
-    current development, and future plans.
+    Every chapter is a new adventure.
+    Every milestone is another step
+    toward the horizon.
   </p>
+
+  <div style="margin-top:25px;">
+
+    <a class="roadmap-button"
+       href="#official-auction">
+      Latest Milestone →
+    </a>
+
+    <a class="roadmap-button secondary"
+       href="#project-roadmap">
+      Explore Our Journey →
+    </a>
+
+  </div>
 
 </header>
 
 <main>
 
-<section class="roadmap-container">
+<!-- PROJECT SUMMARY -->
+
+<section class="milestone-summary"
+         aria-label="Project milestones">
+
+  <div class="milestone-card">
+
+    <strong>36</strong>
+
+    <span>Story Chapters Completed</span>
+
+  </div>
+
+  <div class="milestone-card">
+
+    <strong>3 Seasons</strong>
+
+    <span>The KOKI Chronicles</span>
+
+  </div>
+
+  <div class="milestone-card">
+
+    <strong>Base</strong>
+
+    <span>Blockchain Deployment</span>
+
+  </div>
+
+  <div class="milestone-card">
+
+    <strong>CCA</strong>
+
+    <span>Uniswap Auction Registered</span>
+
+  </div>
+
+</section>
+
+<!-- OFFICIAL AUCTION -->
+
+<section class="auction-highlight"
+         id="official-auction">
+
+  <span class="auction-badge">
+    LATEST PROJECT MILESTONE
+  </span>
+
+  <h2>The Next Chapter of KOKI</h2>
+
+  <div class="auction-date">
+    December 16 – 30, 2026
+  </div>
+
+  <p>
+    On December 10, 2026,
+    KOKI registered its Continuous Clearing
+    Auction on Uniswap.
+    This represents a new stage in
+    the project's token distribution
+    and liquidity development.
+  </p>
+
+  <div class="auction-grid">
+
+    <div class="auction-stat">
+
+      <strong>500 Billion</strong>
+
+      <span>Total Auction Allocation</span>
+
+    </div>
+
+    <div class="auction-stat">
+
+      <strong>250 Billion</strong>
+
+      <span>Public Auction Supply</span>
+
+    </div>
+
+    <div class="auction-stat">
+
+      <strong>250 Billion</strong>
+
+      <span>New Liquidity Reserve</span>
+
+    </div>
+
+    <div class="auction-stat">
+
+      <strong>3.25 ETH</strong>
+
+      <span>Minimum Funding Threshold</span>
+
+    </div>
+
+    <div class="auction-stat">
+
+      <strong>365 Days</strong>
+
+      <span>Configured Liquidity Lock</span>
+
+    </div>
+
+    <div class="auction-stat">
+
+      <strong>13 ETH</strong>
+
+      <span>Initial Minimum FDV</span>
+
+    </div>
+
+  </div>
+
+  <a class="auction-button"
+     href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+     target="_blank"
+     rel="noopener noreferrer"
+     onclick="trackAuction()">
+
+    VIEW OFFICIAL AUCTION ↗
+
+  </a>
+
+  <div>
+
+    <a class="roadmap-button secondary"
+       href="tokenomics.html#official-auction">
+
+      Auction Details &amp; Tokenomics →
+
+    </a>
+
+  </div>
+
+  <p class="auction-small">
+    Auction registration is complete.
+    Successful fundraising, token distribution
+    and creation of the new liquidity pool
+    remain conditional on the auction outcome
+    and applicable contract requirements.
+    Participation involves financial risk.
+  </p>
+
+</section>
+
+<!-- PROJECT ROADMAP -->
+
+<section class="roadmap-container"
+         id="project-roadmap"
+         style="scroll-margin-top:110px;">
 
   <h2 class="roadmap-title">
     Our Journey So Far
@@ -339,19 +973,20 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
   <p class="roadmap-intro">
     Every great voyage begins with a first step.
-    KOKI has completed its initial token
-    and liquidity deployment.
-    The creative journey continues.
+    From the creation of KOKI to blockchain
+    deployment, storytelling and community
+    development, our journey continues
+    toward new horizons.
   </p>
 
   <div class="timeline">
 
     <!-- PHASE 01 -->
 
-    <article class="phase">
+    <article class="phase completed">
 
       <div class="phase-number">
-        PHASE 01
+        PHASE 01 · FOUNDATION
       </div>
 
       <h2>The Beginning</h2>
@@ -363,32 +998,69 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       <p>
         The foundations of the KOKI project
         have been established.
+        An original fictional character
+        became the center of a growing
+        creative universe.
       </p>
 
       <ul>
-        <li>Created the original KOKI pirate elephant character</li>
-        <li>Deployed the KOKI ERC-20 token on Base Mainnet</li>
-        <li>Established the official KOKI website</li>
-        <li>Created the official KOKI X account</li>
-        <li>Completed three seasons of the KOKI Chronicles — 36 chapters</li>
-        <li>
+
+        <li class="done">
+          Created the original KOKI pirate elephant character
+        </li>
+
+        <li class="done">
+          Deployed the KOKI ERC-20 token on Base Mainnet
+        </li>
+
+        <li class="done">
+          Established the official KOKI website
+        </li>
+
+        <li class="done">
+          Created the official KOKI X account
+        </li>
+
+        <li class="done">
+          Completed three seasons of the KOKI Chronicles
+          — 36 chapters
+        </li>
+
+        <li class="done">
+
           Published the official token contract:
+
           <a href="https://basescan.org/token/0xDd7b1b38eF421C4Cf19195f59D987e99f5d055c6"
              target="_blank"
              rel="noopener noreferrer">
+
             Verify on BaseScan ↗
+
           </a>
+
         </li>
+
       </ul>
+
+      <div style="margin-top:20px;">
+
+        <a class="roadmap-button secondary"
+           href="story.html">
+
+          Explore the KOKI Chronicles →
+
+        </a>
+
+      </div>
 
     </article>
 
     <!-- PHASE 02 -->
 
-    <article class="phase">
+    <article class="phase completed">
 
       <div class="phase-number">
-        PHASE 02
+        PHASE 02 · INITIAL LAUNCH
       </div>
 
       <h2>Launching the Voyage</h2>
@@ -397,6 +1069,10 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
         COMPLETED
       </span>
 
+      <div class="phase-date">
+        October – November 2026
+      </div>
+
       <p>
         KOKI's initial decentralized exchange
         liquidity was deployed on Base Mainnet
@@ -404,28 +1080,96 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       </p>
 
       <ul>
-        <li>Created the WETH/KOKI liquidity pool on Uniswap v2</li>
-        <li>Deposited an initial 0.01 ETH and 1,000,000,000 KOKI</li>
-        <li>Connected the official website to the Uniswap trading interface</li>
-        <li>Published the liquidity pool address and launch transaction</li>
-        <li>Updated the Tokenomics and FAQ pages with trading and risk information</li>
-        <li>
-          Published the liquidity launch transaction:
-          <a href="https://basescan.org/tx/0xfad73821f652e83865dab2eb3df20457f5b9212fff040d37e04b3d7530cea570"
-             target="_blank"
-             rel="noopener noreferrer">
-            Verify on BaseScan ↗
-          </a>
+
+        <li class="done">
+          Created the WETH/KOKI liquidity pool on Uniswap v2
         </li>
+
+        <li class="done">
+          Deposited an initial 0.01 ETH and 1,000,000,000 KOKI
+        </li>
+
+        <li class="done">
+          Connected the official website to the Uniswap trading interface
+        </li>
+
+        <li class="done">
+          Published the liquidity pool address and launch transaction
+        </li>
+
+        <li class="done">
+          Updated Tokenomics and FAQ with trading and risk information
+        </li>
+
+        <li class="done">
+          Locked the existing founder-held LP position through PinkLock V2
+        </li>
+
+        <li class="done">
+          Published public liquidity lock verification information
+        </li>
+
       </ul>
 
-      <p>
-        The initial liquidity was very small.
-        The initial LP position was locked through PinkLock V2 on November 26, 2026, until November 26, 2027. New LP tokens are not covered by this lock.
-        These milestones confirm deployment,
-        not a guarantee of continuous trading,
-        security, or market liquidity.
-      </p>
+      <div class="phase-details">
+
+        <div class="phase-detail">
+
+          <strong>Nov 26, 2026</strong>
+
+          <span>Existing LP Lock Date</span>
+
+        </div>
+
+        <div class="phase-detail">
+
+          <strong>Nov 26, 2027</strong>
+
+          <span>Existing LP Unlock Date</span>
+
+        </div>
+
+      </div>
+
+      <a class="roadmap-button secondary"
+         href="https://basescan.org/tx/0xfad73821f652e83865dab2eb3df20457f5b9212fff040d37e04b3d7530cea570"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        Verify Initial Launch ↗
+
+      </a>
+
+      <a class="roadmap-button secondary"
+         href="https://www.pinksale.finance/pinklock/base/record/1054509"
+         target="_blank"
+         rel="noopener noreferrer">
+
+        Verify PinkLock ↗
+
+      </a>
+
+      <div class="phase-notice">
+
+        <strong>Liquidity Disclosure</strong>
+
+        <p>
+          The initial liquidity was very small.
+          The existing LP lock applies only
+          to the specified locked LP tokens.
+          Newly created liquidity positions
+          are not automatically covered
+          by this lock.
+        </p>
+
+        <p>
+          These milestones confirm reported
+          deployment and locking activities,
+          not a guarantee of sufficient liquidity,
+          security or continuous trading.
+        </p>
+
+      </div>
 
     </article>
 
@@ -434,7 +1178,7 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <article class="phase">
 
       <div class="phase-number">
-        PHASE 03
+        PHASE 03 · COMMUNITY &amp; TRANSPARENCY
       </div>
 
       <h2>Building Trust &amp; Community</h2>
@@ -444,64 +1188,296 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       </span>
 
       <p>
-        Improving project transparency,
-        communication, and community resources
-        after the initial token launch.
+        Building an active community around
+        the adventures of KOKI while improving
+        project transparency, communication
+        and public information.
       </p>
 
       <ul>
-        <li>Continue maintaining and updating the official website</li>
-        <li>Develop and publish a detailed token allocation and distribution plan</li>
-        <li>Maintain liquidity disclosures and monitor the existing PinkLock position</li>
-        <li>Expand community engagement through the official X account and the published Zealy Treasure Hunt</li>
-        <li>Review security information and consider independent contract auditing</li>
-        <li>
-          Follow up on the Blockaid impersonation warning review
-          submitted on October 23, 2026
+
+        <li class="done">
+          Published the KOKI Treasure Hunt community activity
         </li>
+
+        <li class="done">
+          Published existing liquidity lock information
+        </li>
+
+        <li class="done">
+          Updated Tokenomics with the December 2026 auction allocation
+        </li>
+
+        <li class="done">
+          Established official communication channels
+        </li>
+
+        <li class="pending">
+          Continue maintaining and improving the official website
+        </li>
+
+        <li class="pending">
+          Develop a revised long-term token allocation framework
+        </li>
+
+        <li class="pending">
+          Expand community engagement through X and Zealy
+        </li>
+
+        <li class="pending">
+          Continue publishing original stories and artwork
+        </li>
+
+        <li class="pending">
+          Improve project wallet and token ownership transparency
+        </li>
+
+        <li class="pending">
+          Consider independent smart contract auditing
+        </li>
+
+        <li class="pending">
+          Continue following up on the Blockaid security warning review
+        </li>
+
       </ul>
 
-      <p>
-        A Blockaid review request was submitted,
-        but no resolution or security clearance
-        has been confirmed.
-      </p>
+      <div class="phase-notice">
+
+        <strong>Security Review Status</strong>
+
+        <p>
+          A Blockaid review request was submitted
+          on October 23, 2026.
+        </p>
+
+        <p>
+          According to the project's reported
+          correspondence, Blockaid subsequently
+          confirmed the existing LP lock
+          on November 26, 2026.
+        </p>
+
+        <p>
+          However, removal of the existing
+          security warning has not been confirmed.
+          Liquidity locking does not constitute
+          security approval or an independent audit.
+        </p>
+
+      </div>
+
+      <div style="margin-top:20px;">
+
+        <a class="roadmap-button"
+           href="index.html#treasure-hunt">
+
+          Explore Treasure Hunt →
+
+        </a>
+
+        <a class="roadmap-button secondary"
+           href="community.html">
+
+          Join the Community →
+
+        </a>
+
+      </div>
 
     </article>
 
     <!-- PHASE 04 -->
 
-    <article class="phase">
+    <article class="phase current">
 
       <div class="phase-number">
-        PHASE 04
+        PHASE 04 · PUBLIC TOKEN AUCTION
       </div>
 
-      <h2>The Open Sea</h2>
+      <h2>The Great Voyage</h2>
 
-      <span class="status status-planned">
-        PLANNED
+      <span class="status status-progress">
+        AUCTION REGISTERED · SCHEDULED
       </span>
 
+      <div class="phase-date">
+        December 10 – 30, 2026
+      </div>
+
       <p>
-        Exploring broader discovery,
-        storytelling, and community participation.
+        KOKI has entered a new stage
+        of token distribution through
+        a registered Uniswap Continuous
+        Clearing Auction on Base Mainnet.
       </p>
 
       <ul>
-        <li>Explore future seasons of the KOKI Chronicles</li>
-        <li>Continue publishing original KOKI stories and artwork</li>
-        <li>Explore community participation in future story development</li>
-        <li>Evaluate eligibility for CoinGecko and CoinMarketCap token information pages</li>
-        <li>Consider suitable partnerships and community events</li>
-        <li>Explore future liquidity improvements subject to available resources</li>
+
+        <li class="done">
+          Established the auction configuration
+        </li>
+
+        <li class="done">
+          Allocated 500 billion KOKI to the auction arrangement
+        </li>
+
+        <li class="done">
+          Configured 250 billion KOKI as public auction supply
+        </li>
+
+        <li class="done">
+          Configured 250 billion KOKI as the new liquidity reserve
+        </li>
+
+        <li class="done">
+          Configured a minimum funding threshold of 3.25 ETH
+        </li>
+
+        <li class="done">
+          Configured a 365-day liquidity lock
+        </li>
+
+        <li class="done">
+          Registered the Uniswap auction on December 10, 2026
+        </li>
+
+        <li class="done">
+          Published the official auction link on the KOKI website
+        </li>
+
+        <li class="pending">
+          Scheduled auction opening on December 16, 2026
+        </li>
+
+        <li class="pending">
+          Monitor auction progress and publish factual updates
+        </li>
+
+        <li class="pending">
+          Scheduled auction closing on December 30, 2026
+        </li>
+
+        <li class="pending">
+          Publish the final auction outcome
+        </li>
+
       </ul>
 
-      <p>
-        Future token information platform listings
-        are goals for evaluation only.
-        No approval or listing is guaranteed.
-      </p>
+      <div class="phase-details">
+
+        <div class="phase-detail">
+
+          <strong>250 Billion</strong>
+
+          <span>Auction Sale Supply</span>
+
+        </div>
+
+        <div class="phase-detail">
+
+          <strong>250 Billion</strong>
+
+          <span>Liquidity Reserve</span>
+
+        </div>
+
+        <div class="phase-detail">
+
+          <strong>3.25 ETH</strong>
+
+          <span>Minimum Funding Threshold</span>
+
+        </div>
+
+        <div class="phase-detail">
+
+          <strong>365 Days</strong>
+
+          <span>Configured Liquidity Lock</span>
+
+        </div>
+
+        <div class="phase-detail">
+
+          <strong>13 ETH</strong>
+
+          <span>Initial Minimum FDV</span>
+
+        </div>
+
+        <div class="phase-detail">
+
+          <strong>0.3%</strong>
+
+          <span>Configured Pool Fee Tier</span>
+
+        </div>
+
+      </div>
+
+      <div class="phase-notice">
+
+        <strong>Auction Conditions</strong>
+
+        <p>
+          The new liquidity pool launch
+          is conditional upon meeting
+          the minimum funding threshold
+          of 3.25 ETH and other applicable
+          auction requirements.
+        </p>
+
+        <p>
+          Auction registration does not mean
+          that the auction has successfully
+          raised funds or completed
+          token distribution.
+        </p>
+
+        <p>
+          The configured 365-day liquidity lock
+          applies to the new liquidity position
+          if successfully created.
+        </p>
+
+        <p>
+          Actual token sales, proceeds,
+          liquidity deployment and final
+          allocation depend on the auction
+          outcome and contract terms.
+        </p>
+
+        <p>
+          Registration does not constitute
+          an endorsement or security
+          certification by Uniswap.
+        </p>
+
+      </div>
+
+      <div style="text-align:center;margin-top:25px;">
+
+        <a class="auction-button"
+           href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+           target="_blank"
+           rel="noopener noreferrer"
+           onclick="trackAuction()">
+
+          VIEW OFFICIAL AUCTION ↗
+
+        </a>
+
+        <a class="roadmap-button secondary"
+           href="https://basescan.org/address/0x7969ffe0f88d4820276f780043b850bc50f04168"
+           target="_blank"
+           rel="noopener noreferrer">
+
+          Verify Auction Address ↗
+
+        </a>
+
+      </div>
 
     </article>
 
@@ -510,7 +1486,102 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
     <article class="phase">
 
       <div class="phase-number">
-        PHASE 05
+        PHASE 05 · ECOSYSTEM EXPANSION
+      </div>
+
+      <h2>The Open Sea</h2>
+
+      <span class="status status-planned">
+        PLANNED · CONDITIONAL
+      </span>
+
+      <p>
+        Following the auction,
+        KOKI intends to evaluate
+        the next stage of liquidity,
+        transparency, community growth
+        and broader ecosystem development.
+      </p>
+
+      <ul>
+
+        <li class="pending">
+          Review and publish the final auction results
+        </li>
+
+        <li class="pending">
+          Confirm creation of the new liquidity pool if auction requirements are met
+        </li>
+
+        <li class="pending">
+          Publish the new liquidity position and its on-chain verification
+        </li>
+
+        <li class="pending">
+          Verify the configured 365-day liquidity lock after successful deployment
+        </li>
+
+        <li class="pending">
+          Update token distribution and ownership disclosures
+        </li>
+
+        <li class="pending">
+          Develop a transparent founder holdings and project reserve framework
+        </li>
+
+        <li class="pending">
+          Monitor genuine trading activity and liquidity development
+        </li>
+
+        <li class="pending">
+          Request further security review when sufficient supporting evidence is available
+        </li>
+
+        <li class="pending">
+          Evaluate eligibility for CoinGecko and CoinMarketCap information pages
+        </li>
+
+        <li class="pending">
+          Consider suitable partnerships and community events
+        </li>
+
+        <li class="pending">
+          Explore additional liquidity improvements subject to available resources
+        </li>
+
+      </ul>
+
+      <div class="phase-notice">
+
+        <strong>Conditional Development</strong>
+
+        <p>
+          New liquidity deployment depends
+          on the auction outcome.
+          If the auction does not meet
+          the applicable requirements,
+          the project will review the result
+          and evaluate its next steps.
+        </p>
+
+        <p>
+          Future security classifications,
+          information platform listings
+          and partnerships are goals
+          for evaluation only.
+          No approval or listing is guaranteed.
+        </p>
+
+      </div>
+
+    </article>
+
+    <!-- PHASE 06 -->
+
+    <article class="phase">
+
+      <div class="phase-number">
+        PHASE 06 · LONG-TERM CREATIVE VISION
       </div>
 
       <h2>Beyond the Horizon</h2>
@@ -520,79 +1591,449 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
       </span>
 
       <p>
-        KOKI's long-term creative possibilities
-        extend beyond the token itself.
+        KOKI is more than a token.
+        At the heart of the project
+        is an original fictional universe
+        built around courage, friendship,
+        adventure and hope.
+      </p>
+
+      <p>
+        Our long-term creative vision
+        extends beyond blockchain technology
+        into storytelling, illustration,
+        animation and community experiences.
       </p>
 
       <ul>
-        <li>Explore illustrated stories and animations</li>
-        <li>Consider digital collectibles and original artwork</li>
-        <li>Explore KOKI-themed merchandise</li>
-        <li>Seek creative collaborations and partnerships</li>
-        <li>Continue expanding the KOKI fictional universe</li>
+
+        <li class="pending">
+          Explore future seasons of the KOKI Chronicles
+        </li>
+
+        <li class="pending">
+          Continue publishing original KOKI stories and artwork
+        </li>
+
+        <li class="pending">
+          Explore illustrated storybooks and digital publications
+        </li>
+
+        <li class="pending">
+          Explore animated KOKI adventures
+        </li>
+
+        <li class="pending">
+          Consider digital collectibles and original artwork
+        </li>
+
+        <li class="pending">
+          Explore KOKI-themed merchandise
+        </li>
+
+        <li class="pending">
+          Explore community participation in future story development
+        </li>
+
+        <li class="pending">
+          Seek creative collaborations and intellectual property partnerships
+        </li>
+
+        <li class="pending">
+          Continue expanding the KOKI fictional universe
+        </li>
+
       </ul>
+
+      <div class="phase-notice">
+
+        <strong>Story First. Adventure Always.</strong>
+
+        <p>
+          KOKI stories and creative content
+          are intended to be accessible
+          independently of token ownership.
+        </p>
+
+        <p>
+          Enjoying the KOKI universe
+          does not require purchasing
+          or holding cryptocurrency.
+          Token ownership does not provide
+          ownership of KOKI intellectual property
+          or rights to future creative revenue.
+        </p>
+
+      </div>
+
+      <div style="margin-top:20px;">
+
+        <a class="roadmap-button secondary"
+           href="story.html">
+
+          Discover the KOKI Universe →
+
+        </a>
+
+      </div>
 
     </article>
 
   </div>
 
+  <!-- UPCOMING MILESTONES -->
+
+  <section class="upcoming-section">
+
+    <div class="roadmap-label"
+         style="text-align:center;">
+
+      THE NEXT DESTINATIONS
+
+    </div>
+
+    <h2 class="roadmap-title"
+        style="margin-top:15px;">
+
+      Upcoming Milestones
+
+    </h2>
+
+    <p class="roadmap-intro">
+
+      Key scheduled events and conditional
+      development milestones for the next
+      stage of the KOKI project.
+
+    </p>
+
+    <div class="upcoming-list">
+
+      <div class="upcoming-item">
+
+        <div class="upcoming-date">
+          DEC 10, 2026
+        </div>
+
+        <div>
+
+          <h3>Uniswap Auction Registration</h3>
+
+          <span class="status status-complete">
+            COMPLETED
+          </span>
+
+          <p style="margin-top:10px;">
+            The KOKI Continuous Clearing Auction
+            was registered on Base Mainnet.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="upcoming-item">
+
+        <div class="upcoming-date">
+          DEC 16, 2026
+        </div>
+
+        <div>
+
+          <h3>Public Auction Opening</h3>
+
+          <span class="status status-progress">
+            SCHEDULED
+          </span>
+
+          <p style="margin-top:10px;">
+            Scheduled opening of the
+            250-billion-KOKI public auction.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="upcoming-item">
+
+        <div class="upcoming-date">
+          DEC 30, 2026
+        </div>
+
+        <div>
+
+          <h3>Public Auction Closing</h3>
+
+          <span class="status status-planned">
+            SCHEDULED
+          </span>
+
+          <p style="margin-top:10px;">
+            Scheduled conclusion of the auction.
+            Final results will depend on
+            participation and contract conditions.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="upcoming-item">
+
+        <div class="upcoming-date">
+          POST-AUCTION
+        </div>
+
+        <div>
+
+          <h3>New Liquidity Deployment</h3>
+
+          <span class="status status-planned">
+            CONDITIONAL
+          </span>
+
+          <p style="margin-top:10px;">
+            Potential creation of the new liquidity
+            position, subject to meeting
+            the 3.25 ETH minimum funding threshold
+            and other applicable requirements.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="upcoming-item">
+
+        <div class="upcoming-date">
+          POST-AUCTION
+        </div>
+
+        <div>
+
+          <h3>New Liquidity Lock Verification</h3>
+
+          <span class="status status-planned">
+            CONDITIONAL
+          </span>
+
+          <p style="margin-top:10px;">
+            Publish verification of the configured
+            365-day lock if the new liquidity
+            position is successfully created.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="upcoming-item">
+
+        <div class="upcoming-date">
+          2027 &amp; BEYOND
+        </div>
+
+        <div>
+
+          <h3>Community &amp; Creative Expansion</h3>
+
+          <span class="status status-planned">
+            LONG-TERM GOAL
+          </span>
+
+          <p style="margin-top:10px;">
+            Continue developing the KOKI Chronicles,
+            original artwork, community activities
+            and potential creative partnerships.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="upcoming-item">
+
+        <div class="upcoming-date">
+          NOV 26, 2027
+        </div>
+
+        <div>
+
+          <h3>Existing PinkLock Unlock Date</h3>
+
+          <span class="status status-planned">
+            EXISTING LOCK SCHEDULE
+          </span>
+
+          <p style="margin-top:10px;">
+            Scheduled unlock date of the original
+            founder-held Uniswap v2 LP position.
+            This is separate from the new
+            auction liquidity lock configuration.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <p style="
+      text-align:center;
+      color:#b4b5bd;
+      font-size:12px;
+      margin-top:25px;">
+
+      Check the official Uniswap auction page
+      for exact auction times and current status.
+      Conditional milestones do not have
+      guaranteed completion dates.
+
+    </p>
+
+  </section>
+
+  <!-- ROADMAP DISCLAIMER -->
+
   <div class="roadmap-note">
 
-    <strong>Roadmap &amp; Risk Disclaimer</strong>
+    <strong>
+      Roadmap &amp; Risk Disclaimer
+    </strong>
 
     <p>
-      This roadmap outlines current goals
-      and intentions, not guaranteed commitments
-      or fixed deadlines.
+      This roadmap outlines current goals,
+      completed milestones and project intentions,
+      not guaranteed commitments or fixed deadlines.
       Plans may change based on project development,
-      available resources, and community feedback.
+      available resources, auction results
+      and community feedback.
     </p>
 
     <p>
       KOKI is an early-stage meme token.
-      Initial liquidity was small. The initial LP position was locked through PinkLock V2 on November 26, 2026, until November 26, 2027. New LP tokens are not covered by this lock.
-      Token ownership was highly concentrated
-      in the creator's wallet at launch.
-      No independent security audit has been completed.
+      Initial liquidity was very small.
+      The existing founder-held LP position
+      was locked through PinkLock V2
+      on November 26, 2026,
+      until November 26, 2027.
     </p>
 
     <p>
-      A Blockaid impersonation warning
-      was displayed during Uniswap trading review.
-      A review request was submitted,
-      but its resolution has not been confirmed.
+      The existing PinkLock position
+      does not automatically cover
+      newly created liquidity positions
+      or directly held KOKI tokens.
+    </p>
+
+    <p>
+      The December 2026 auction has a configured
+      minimum funding threshold of 3.25 ETH
+      and a configured liquidity lock
+      duration of 365 days.
+      The creation of the new liquidity pool
+      remains conditional on the auction outcome
+      and applicable contract requirements.
+    </p>
+
+    <p>
+      Token ownership was highly concentrated
+      in the creator's wallet at launch.
+      Auction allocation alone does not
+      establish decentralized ownership
+      or completed token distribution.
+    </p>
+
+    <p>
+      No independent security audit
+      has been disclosed as completed.
+      Removal of the existing Blockaid
+      security warning has not been confirmed.
     </p>
 
     <p>
       No milestone represents a promise
       of financial returns, exchange listings,
-      or future market value.
+      security approval or future market value.
+      Cryptocurrency participants may lose
+      their entire investment.
+    </p>
+
+    <p>
+      Token-related financial participation
+      is intended only for legally eligible adults.
+      KOKI stories and free community activities
+      do not require token purchases.
+    </p>
+
+    <p>
+
       Please review the
+
       <a href="tokenomics.html">
         Tokenomics and risk disclosures
       </a>
+
       before interacting with KOKI.
+
     </p>
 
   </div>
 
+  <!-- OFFICIAL LINKS -->
+
   <div class="roadmap-links">
 
+    <div class="roadmap-label">
+      THE KOKI CHRONICLES
+    </div>
+
+    <h2 class="roadmap-title"
+        style="margin-top:15px;">
+
+      The Adventure Continues
+
+    </h2>
+
+    <p class="roadmap-intro">
+
+      One Token. One Story.
+      Endless Adventures.
+
+    </p>
+
     <a class="roadmap-button"
+       href="https://app.uniswap.org/explore/auctions/base/0x7969ffe0f88d4820276f780043b850bc50f04168"
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackAuction()">
+
+      View Official Auction ↗
+
+    </a>
+
+    <a class="roadmap-button secondary"
        href="tokenomics.html">
+
       Explore $KOKI →
+
     </a>
 
     <a class="roadmap-button secondary"
        href="story.html">
-      Read the KOKI Chronicles
+
+      Read the KOKI Chronicles →
+
     </a>
 
     <a class="roadmap-button secondary"
        href="https://x.com/KokiAdventures"
        target="_blank"
        rel="noopener noreferrer">
+
       Follow @KokiAdventures ↗
+
     </a>
 
   </div>
@@ -601,33 +2042,135 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
 
-  <p>© 2026 KOKI — The Pirate Elephant</p>
+  <p>
+    © 2026 KOKI — The Pirate Elephant
+  </p>
 
   <p>
+
     <a href="index.html">Home</a>
+
     ·
+
+    <a href="#official-auction">Auction</a>
+
+    ·
+
     <a href="community.html">Community</a>
+
     ·
-    <a href="mailto:aadhzz@hanmail.net">Contact</a>
-    <span class="koki-email-fallback"><span>aadhzz@hanmail.net</span> <button type="button" class="koki-copy-email">Copy email</button> <span class="koki-copy-status" role="status" aria-live="polite"></span></span>
+
+    <a href="https://x.com/KokiAdventures"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      X
+
+    </a>
+
+    ·
+
+    <a href="mailto:aadhzz@hanmail.net">
+
+      Contact
+
+    </a>
+
+  </p>
+
+  <div class="koki-email-fallback">
+
+    <span>aadhzz@hanmail.net</span>
+
+    <button type="button"
+            class="koki-copy-email">
+
+      Copy email
+
+    </button>
+
+    <span class="koki-copy-status"
+          role="status"
+          aria-live="polite"></span>
+
+  </div>
+
+  <p style="
+    color:#e8b957;
+    letter-spacing:3px;
+    margin-top:25px;">
+
+    NO ONE LEFT BEHIND.
+
+  </p>
+
+  <p style="
+    color:#93939c;
+    font-size:12px;
+    margin-top:20px;">
+
+    Roadmap updated: December 10, 2026.
+    Status information is not automatically
+    synchronized with on-chain data.
+
   </p>
 
 </footer>
 
 <script>
-  document.querySelectorAll('.koki-copy-email').forEach(function(button) {
-    button.addEventListener('click', async function() {
-      const status = button.parentElement.querySelector('.koki-copy-status');
-      try {
-        await navigator.clipboard.writeText('aadhzz@hanmail.net');
-        status.textContent = 'Copied!';
-      } catch (error) {
-        status.textContent = 'Please copy manually: aadhzz@hanmail.net';
-      }
+
+/* AUCTION ANALYTICS */
+
+function trackAuction() {
+
+  if (typeof gtag === "function") {
+
+    gtag("event", "auction_click", {
+
+      event_category:"KOKI Auction",
+
+      event_label:"Roadmap Official Auction"
+
     });
+
+  }
+
+}
+
+/* COPY EMAIL */
+
+document.querySelectorAll('.koki-copy-email')
+.forEach(function(button) {
+
+  button.addEventListener('click', async function() {
+
+    const status =
+      button.parentElement.querySelector('.koki-copy-status');
+
+    try {
+
+      await navigator.clipboard.writeText(
+        'aadhzz@hanmail.net'
+      );
+
+      status.textContent = 'Copied!';
+
+    } catch (error) {
+
+      status.textContent =
+        'Please copy manually: aadhzz@hanmail.net';
+
+    }
+
   });
+
+});
+
 </script>
+
 </body>
 </html>
