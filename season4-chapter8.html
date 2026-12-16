@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chapter 8 - The Pirate Without a Heart | KOKI</title>
+
+<meta name="description" content="Captain KOKI confronts a mysterious pirate elephant, discovers his forgotten brother Orion, and uncovers the secret of the thirteenth throne.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLV8VJ8P9J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLV8VJ8P9J');
+</script>
+
+<style>
+:root {
+    --bg: #0c0d12;
+    --panel: #171920;
+    --gold: #e8b957;
+    --text: #e5e5e5;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12,13,18,.96);
+    border-bottom: 1px solid #292929;
+    padding: 14px 24px;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #d1d1d1;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.chapter-header {
+    text-align: center;
+    padding: 65px 24px 40px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117 0%,
+        #0c0d12 70%
+    );
+}
+
+.season-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.season-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #dddddd;
+    margin-top: 18px;
+}
+
+.chapter-number {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 20px auto;
+    max-width: 1050px;
+}
+
+.subtitle {
+    color: #c8c8c8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: auto;
+}
+
+.cover {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #574322;
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+
+.story-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 50px 55px;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.95;
+}
+
+.story-container p {
+    margin: 0 0 22px;
+}
+
+.story-container .opening {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.story-container h2 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    text-align: center;
+    line-height: 1.4;
+    margin: 55px 0 35px;
+}
+
+.separator {
+    color: var(--gold);
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 14px;
+    margin: 45px 0;
+}
+
+.highlight {
+    color: #f1d9a2;
+    font-weight: bold;
+}
+
+.end-card {
+    text-align: center;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117,
+        #111218 75%
+    );
+    padding: 40px 25px;
+    margin-top: 45px;
+}
+
+.end-card h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.end-card p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.end-card .motto {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+.chapter-navigation {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.chapter-navigation a,
+.chapter-navigation span {
+    display: inline-block;
+    padding: 14px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    color: var(--gold);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.chapter-navigation a:hover {
+    background: var(--gold);
+    color: #111111;
+}
+
+.chapter-navigation .coming-soon {
+    opacity: .5;
+}
+
+.community {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+}
+
+.community h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.community p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.community a {
+    display: inline-block;
+    background: var(--gold);
+    color: #111111;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+@media (max-width: 768px) {
+    .nav-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .chapter-header {
+        padding: 45px 18px 30px;
+    }
+
+    .story-container {
+        margin: 30px 15px;
+        padding: 30px 22px;
+        font-size: 17px;
+    }
+
+    .story-container h2 {
+        font-size: 24px;
+    }
+
+    .community {
+        margin: 35px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a class="logo" href="index.html">
+            <img src="koki-logo.png" alt="KOKI Logo">
+            KOKI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html" class="active">Story</a>
+            <a href="tokenomics.html">Tokenomics</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="community.html">Community</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+    </div>
+</nav>
+
+<header class="chapter-header">
+
+    <div class="season-label">
+        The KOKI Chronicles · Season Four
+    </div>
+
+    <div class="season-title">
+        The Gods of the Forgotten World
+    </div>
+
+    <div class="chapter-number">
+        CHAPTER 08
+    </div>
+
+    <h1>The Pirate Without a Heart</h1>
+
+    <div class="subtitle">
+        We are not defined by the purpose for which we were created,
+        but by the choices we make afterward.
+    </div>
+
+</header>
+
+<div class="cover">
+    <img
+        src="season4-chapter8-cover.png"
+        alt="Captain KOKI clashes with the crowned pirate elephant Orion amid golden sparks and crimson lightning aboard a shattered ship"
+    >
+</div>
+
+<main class="story-container">
+
+<p class="opening">The rebellion had begun.</p>
+
+<p>Thousands of ships sailed beneath the awakened stars.</p>
+
+<p>For the first time, the golden fleet was retreating.</p>
+
+<p>But KOKI felt uneasy.</p>
+
+<p>The First Heart was beating strangely.</p>
+
+<p>Somewhere in the darkness, another presence was calling to him.</p>
+
+<p>Suddenly, a black warship emerged from a burning star.</p>
+
+<p>Its sails carried the symbol of a broken heart.</p>
+
+<p>A figure stood upon its bow.</p>
+
+<p>A gray elephant wearing a black pirate hat and a golden crown.</p>
+
+<p>His two red eyes burned like dying suns.</p>
+
+<p>Finn dropped his telescope.</p>
+
+<p>"Captain..."</p>
+
+<p class="highlight">"That looks like you."</p>
+
+<p>The stranger drew a black sword.</p>
+
+<p class="highlight">"I have come to erase you."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>I. The Forgotten Brother</h2>
+
+<p>The black warship crashed against KOKI's vessel.</p>
+
+<p>The mysterious elephant leaped onto the deck.</p>
+
+<p>KOKI barely escaped his first strike.</p>
+
+<p>Brann raised his axe, but KOKI stopped him.</p>
+
+<p>"Stay back!"</p>
+
+<p>The stranger moved with terrifying speed.</p>
+
+<p>Every attack seemed familiar.</p>
+
+<p>Every movement resembled KOKI's own.</p>
+
+<p>"Who are you?" KOKI shouted.</p>
+
+<p>"I am the perfected creation."</p>
+
+<p>"What is your name?"</p>
+
+<p>The stranger hesitated.</p>
+
+<p class="highlight">"I have no name."</p>
+
+<p>Elaria stepped forward.</p>
+
+<p>Her golden lantern fell from her hands.</p>
+
+<p>"No..."</p>
+
+<p>The stranger turned toward her.</p>
+
+<p>"Creator identified."</p>
+
+<p>Elaria covered her mouth.</p>
+
+<p>"You're still alive."</p>
+
+<p>KOKI stared at his mother.</p>
+
+<p>"You know him?"</p>
+
+<p>Tears filled her eyes.</p>
+
+<p class="highlight">"He was the first."</p>
+
+<p class="highlight">"Before you."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>II. The Child Who Was Never Free</h2>
+
+<p>Ten thousand years earlier, Elaria had attempted to create a living heart.</p>
+
+<p>But the Immortal Kings had interfered.</p>
+
+<p>They removed its ability to choose.</p>
+
+<p>They replaced kindness with obedience.</p>
+
+<p>They transformed her first creation into a weapon.</p>
+
+<p>Elaria had tried to rescue him.</p>
+
+<p>But the First King had hidden him beyond the boundaries of time.</p>
+
+<p>She had believed him destroyed.</p>
+
+<p>Until now.</p>
+
+<p>KOKI lowered his weapon.</p>
+
+<p class="highlight">"So he's my brother?"</p>
+
+<p>Elaria nodded slowly.</p>
+
+<p>The stranger raised his sword.</p>
+
+<p>"Incorrect."</p>
+
+<p>"I have no family."</p>
+
+<p>"I have no desires."</p>
+
+<p class="highlight">"I exist to obey."</p>
+
+<p>KOKI looked into his burning eyes.</p>
+
+<p>"That sounds like a terrible way to live."</p>
+
+<p>The stranger attacked again.</p>
+
+<p>But something inside him hesitated.</p>
+
+<p>For the first time, a question appeared within his empty mind.</p>
+
+<p class="highlight">What did it mean to live?</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>III. The Battle of Two Pirates</h2>
+
+<p>The two elephants fought across the shattered deck.</p>
+
+<p>Black lightning collided with golden light.</p>
+
+<p>The ocean of stars erupted around them.</p>
+
+<p>The stranger possessed the strength of the Immortal Kings.</p>
+
+<p>KOKI possessed something he could not understand.</p>
+
+<p class="highlight">Unpredictability.</p>
+
+<p>When the stranger attacked, KOKI sometimes defended.</p>
+
+<p>Sometimes he escaped.</p>
+
+<p>Sometimes he laughed.</p>
+
+<p>"Why are you smiling?" the stranger demanded.</p>
+
+<p>"Because you're getting better!"</p>
+
+<p>"I am trying to destroy you."</p>
+
+<p>"Nobody's perfect."</p>
+
+<p>The stranger roared and unleashed a wave of darkness.</p>
+
+<p>KOKI was thrown against the mast.</p>
+
+<p>His pirate hat fell beside him.</p>
+
+<p>The stranger approached.</p>
+
+<p>"Your existence is inefficient."</p>
+
+<p>"You protect weaker creatures."</p>
+
+<p>"You experience fear."</p>
+
+<p>"You make mistakes."</p>
+
+<p>KOKI slowly stood.</p>
+
+<p class="highlight">"That's called being alive."</p>
+
+<p>The stranger raised his sword.</p>
+
+<p>But before he could strike, a golden voice echoed through his crown.</p>
+
+<p>"COMPLETE YOUR MISSION."</p>
+
+<p>His eyes burned brighter.</p>
+
+<p>He screamed in pain.</p>
+
+<p>And KOKI finally understood.</p>
+
+<p>The golden crown was not a symbol of royalty.</p>
+
+<p class="highlight">It was another chain.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>IV. A Name of His Own</h2>
+
+<p>KOKI threw his weapon aside.</p>
+
+<p>The stranger stared at him.</p>
+
+<p>"Defend yourself."</p>
+
+<p>"No."</p>
+
+<p>"YOU WILL BE DESTROYED."</p>
+
+<p>"Maybe."</p>
+
+<p>KOKI stepped closer.</p>
+
+<p class="highlight">"But I won't destroy my brother."</p>
+
+<p>The stranger's sword trembled.</p>
+
+<p>Deep within his mind, two commands collided.</p>
+
+<p>Obey the king.</p>
+
+<p>Destroy the enemy.</p>
+
+<p>Yet the enemy was offering him a hand.</p>
+
+<p>KOKI reached toward the golden crown.</p>
+
+<p>The First King screamed through the heavens.</p>
+
+<p>"DO NOT TOUCH HIM!"</p>
+
+<p>Golden lightning struck KOKI.</p>
+
+<p>He fell to his knees.</p>
+
+<p>But he refused to let go.</p>
+
+<p>Elaria raised her lantern.</p>
+
+<p>Finn grabbed KOKI's shoulder.</p>
+
+<p>The First Heart released a brilliant light.</p>
+
+<p>The golden crown shattered.</p>
+
+<p>The stranger collapsed.</p>
+
+<p>For the first time, his eyes were no longer red.</p>
+
+<p>They were blue.</p>
+
+<p>He looked at his hands.</p>
+
+<p>"What... am I supposed to do now?"</p>
+
+<p>KOKI smiled.</p>
+
+<p class="highlight">"Whatever you want."</p>
+
+<p>The stranger looked toward the stars.</p>
+
+<p>"I want..."</p>
+
+<p>He stopped.</p>
+
+<p>It was the first time he had ever spoken those words.</p>
+
+<p>"I want a name."</p>
+
+<p>KOKI picked up his pirate hat.</p>
+
+<p>"Then choose one."</p>
+
+<p>After a long silence, the stranger whispered.</p>
+
+<p class="highlight">"Orion."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>V. The Thirteenth Throne</h2>
+
+<p>Orion stood beside KOKI.</p>
+
+<p>For the first time, he felt the wind.</p>
+
+<p>He heard the laughter of the crew.</p>
+
+<p>He watched the stars without receiving an order.</p>
+
+<p>Elaria approached him.</p>
+
+<p>"I'm sorry."</p>
+
+<p>Orion looked at her.</p>
+
+<p>He did not yet understand forgiveness.</p>
+
+<p>But he wanted to learn.</p>
+
+<p>Suddenly, the golden fragments of his crown rose into the air.</p>
+
+<p>They formed a mysterious map.</p>
+
+<p>Twelve golden thrones appeared.</p>
+
+<p class="highlight">Then a thirteenth.</p>
+
+<p>Vaelgor stepped backward in horror.</p>
+
+<p>"That cannot be..."</p>
+
+<p>Orion pointed toward the final throne.</p>
+
+<p>"I remember that place."</p>
+
+<p>"The First King was afraid of it."</p>
+
+<p>KOKI frowned.</p>
+
+<p>"What could frighten a god?"</p>
+
+<p>Orion looked at him.</p>
+
+<p class="highlight">"The one who created them."</p>
+
+<p>Across the universe, every star suddenly flickered.</p>
+
+<p>Beyond the boundaries of creation, an enormous stone door began to open.</p>
+
+<p>A voice older than time whispered through the darkness.</p>
+
+<p class="highlight">"My children."</p>
+
+<p class="highlight">"What have you done to my world?"</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<div class="end-card">
+
+    <div class="season-label">
+        The Fourth Voyage
+    </div>
+
+    <h3>TO BE CONTINUED...</h3>
+
+    <div class="separator">✦ ✦ ✦</div>
+
+    <p>NEXT CHAPTER · 09</p>
+
+    <h3>The God Before the Gods</h3>
+
+    <p>
+        A forgotten throne beyond creation.<br>
+        A secret feared by the Immortal Kings.<br>
+        And an ancient being awakening after ten thousand years.
+    </p>
+
+    <p class="motto">
+        NO ONE LEFT BEHIND.
+    </p>
+
+</div>
+
+</main>
+
+<div class="chapter-navigation">
+
+    <a href="season4-chapter7.html">
+        ← Chapter 07
+    </a>
+
+    <a href="story.html">
+        All Chapters
+    </a>
+
+    <span class="coming-soon">
+        Chapter 09 · Coming Soon
+    </span>
+
+</div>
+
+<section class="community">
+
+    <h3>The Fourth Voyage Has Begun</h3>
+
+    <p>
+        Beyond the stars.<br>
+        Beyond the known universe.<br>
+        Beyond everything KOKI once believed.<br><br>
+        Follow Captain KOKI on his greatest adventure yet.
+    </p>
+
+    <a
+        href="https://x.com/KokiAdventures"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Follow KOKI on X →
+    </a>
+
+</section>
+
+<footer>
+
+    <strong>NO ONE LEFT BEHIND.</strong>
+
+    <p>
+        The Adventures of KOKI<br>
+        The KOKI Chronicles · Season Four<br>
+        The Gods of the Forgotten World
+    </p>
+
+    <p>
+        Season One · Complete<br>
+        Season Two · Complete<br>
+        Season Three · Complete<br>
+        Season Four · Now Sailing
+    </p>
+
+    <p>
+        © 2026 KOKI — The Pirate Elephant.<br>
+        All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
