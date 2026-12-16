@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="The KOKI Chronicles — The Forgotten Sea, The Twelve Stars, Beyond the Edge of Time, and The Gods of the Forgotten World. Four seasons and 37 chapters of epic pirate adventures.">
+<meta name="description" content="The KOKI Chronicles — The Forgotten Sea, The Twelve Stars, Beyond the Edge of Time, and The Gods of the Forgotten World. Four complete seasons and 48 chapters of epic pirate adventures.">
 <title>KOKI | The KOKI Chronicles</title>
 
 <!-- Google Analytics -->
@@ -16,7 +17,6 @@ gtag('config','G-PLV8VJ8P9J');
 </script>
 
 <style>
-
 :root {
   --bg:#0c0d12;
   --panel:#171920;
@@ -36,27 +36,36 @@ body {
   line-height:1.8;
 }
 
-nav {
+nav.koki-site-nav {
   position:sticky;
   top:0;
-  z-index:10;
+  z-index:1000;
   display:flex;
   justify-content:center;
+  align-items:center;
   flex-wrap:wrap;
-  gap:28px;
-  padding:20px;
+  gap:25px;
+  padding:19px;
+  margin:0;
+  width:100%;
   background:#111218;
   border-bottom:1px solid var(--border);
 }
 
-nav a {
+nav.koki-site-nav > a {
+  display:inline-block;
   color:var(--gold);
-  text-decoration:none;
-  font-weight:bold;
   font-size:14px;
+  font-weight:700;
+  line-height:1.8;
+  text-decoration:none;
+  white-space:nowrap;
 }
 
-nav a:hover {color:white}
+nav.koki-site-nav > a:hover,
+nav.koki-site-nav > a:focus-visible {
+  color:white;
+}
 
 .hero {
   min-height:430px;
@@ -301,7 +310,7 @@ h1 {
   color:white;
 }
 
-.new-chapter {
+.finale-chapter {
   border-color:var(--gold);
 }
 
@@ -354,6 +363,53 @@ h1 {
   color:#111;
 }
 
+.separator {
+  color:var(--gold);
+  letter-spacing:12px;
+  margin:30px 0;
+  text-align:center;
+}
+
+.season-five-preview {
+  margin-top:65px;
+  padding:60px 25px;
+  text-align:center;
+  border:1px solid var(--border);
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at top,rgba(104,135,190,.18),transparent 65%),
+    linear-gradient(145deg,#151c2a,#101116);
+}
+
+.season-five-preview h2 {
+  font-family:Georgia,serif;
+  font-size:clamp(30px,5vw,45px);
+  color:#d6e5ff;
+  margin:15px 0;
+}
+
+.season-five-preview p {
+  color:var(--muted);
+  max-width:700px;
+  margin:20px auto;
+}
+
+.season-five-preview a {
+  display:inline-block;
+  color:var(--gold);
+  border:1px solid var(--gold);
+  border-radius:7px;
+  padding:13px 25px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:20px;
+}
+
+.season-five-preview a:hover {
+  background:var(--gold);
+  color:#111;
+}
+
 .closing {
   margin-top:70px;
   padding:40px 20px;
@@ -384,24 +440,22 @@ footer {
 }
 
 @media(max-width:1000px) {
-
   .season-selector {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-
 }
 
 @media(max-width:800px) {
-
   .chapter-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
-  nav {
+  nav.koki-site-nav {
     gap:13px;
+    padding:15px 10px;
   }
 
-  nav a {
+  nav.koki-site-nav > a {
     font-size:12px;
   }
 
@@ -412,11 +466,9 @@ footer {
   .chapter p {
     min-height:0;
   }
-
 }
 
 @media(max-width:550px) {
-
   .chapter-grid,
   .season-selector {
     grid-template-columns:1fr;
@@ -430,29 +482,6 @@ footer {
     min-height:350px;
     padding:45px 20px;
   }
-
-}
-
-
-/* Unified site navigation */
-nav.koki-site-nav {
-  position:sticky; top:0; z-index:1000;
-  display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
-  gap:25px; padding:19px; margin:0; width:100%; max-width:none;
-  box-sizing:border-box; background:#111218; border:0;
-  border-bottom:1px solid #574322; border-radius:0;
-  font-family:Arial,sans-serif; line-height:1.8;
-}
-nav.koki-site-nav > a {
-  display:inline-block; color:#e8b957; font-family:Arial,sans-serif;
-  font-size:14px; font-weight:700; line-height:1.8; text-decoration:none;
-  margin:0; padding:0; border:0; background:transparent; white-space:nowrap;
-}
-nav.koki-site-nav > a:hover, nav.koki-site-nav > a:focus-visible {color:white;}
-nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
-@media(max-width:800px) {
-  nav.koki-site-nav {gap:13px; padding:15px 10px;}
-  nav.koki-site-nav > a {font-size:12px;}
 }
 </style>
 </head>
@@ -467,6 +496,7 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   <a href="community.html">Community</a>
   <a href="faq.html">FAQ</a>
 </nav>
+
 <header class="hero">
 
   <img src="koki-logo.png"
@@ -481,7 +511,7 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
   <p>
     One Captain. Endless Adventures.<br>
-    Four Seasons · 37 Chapters · The Adventure Continues
+    Four Complete Seasons · 48 Chapters · The Adventure Continues
   </p>
 
 </header>
@@ -490,857 +520,58 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
 <!-- SEASON SELECTOR -->
 
-<div class="season-selector">
+<div class="season-selector" id="seasonSelector"></div>
 
-  <!-- SEASON ONE CARD -->
+<!-- SEASON CONTENT -->
 
-  <button class="season-card"
-          id="season1Button"
-          type="button"
-          aria-pressed="false"
-          aria-controls="season1"
-          onclick="showSeason(1)">
+<div id="seasonContent"></div>
 
-    <img src="chapter1-cover.png"
-         alt="KOKI Season One The Forgotten Sea">
+<!-- SEASON FIVE PREVIEW -->
 
-    <div class="season-card-body">
+<section class="season-five-preview">
 
-      <div class="season-label">SEASON ONE</div>
-
-      <h2>The Forgotten Sea</h2>
-
-      <span class="status status-complete">
-        12 CHAPTERS · COMPLETE
-      </span>
-
-      <p>
-        The beginning of a legend.
-        A young pirate elephant discovers
-        friendship, courage, sacrifice,
-        and the secrets of a forgotten ocean.
-      </p>
-
-      <span class="season-button">
-        Explore Season One
-      </span>
-
-    </div>
-
-  </button>
-
-  <!-- SEASON TWO CARD -->
-
-  <button class="season-card"
-          id="season2Button"
-          type="button"
-          aria-pressed="false"
-          aria-controls="season2"
-          onclick="showSeason(2)">
-
-    <img src="season2-chapter1-cover.png"
-         alt="KOKI Season Two The Twelve Stars">
-
-    <div class="season-card-body">
-
-      <div class="season-label">SEASON TWO</div>
-
-      <h2>The Twelve Stars</h2>
-
-      <span class="status status-complete">
-        12 CHAPTERS · COMPLETE
-      </span>
-
-      <p>
-        Twelve mysterious stars, the Thirteenth Door,
-        and a captain who risks everything
-        to save his friends and the memories
-        of countless forgotten worlds.
-      </p>
-
-      <span class="season-button">
-        Explore Season Two
-      </span>
-
-    </div>
-
-  </button>
-
-  <!-- SEASON THREE CARD -->
-
-  <button class="season-card"
-          id="season3Button"
-          type="button"
-          aria-pressed="false"
-          aria-controls="season3"
-          onclick="showSeason(3)">
-
-    <img src="season3-chapter1-cover.png"
-         alt="KOKI Season Three Beyond the Edge of Time">
-
-    <div class="season-card-body">
-
-      <div class="season-label">SEASON THREE</div>
-
-      <h2>Beyond the Edge of Time</h2>
-
-      <span class="status status-complete">
-        12 CHAPTERS · COMPLETE
-      </span>
-
-      <p>
-        A ship falls from tomorrow.
-        A civilization challenges the laws of time.
-        And KOKI must protect his friends
-        from a future that threatens to erase them.
-      </p>
-
-      <span class="season-button">
-        Explore Season Three
-      </span>
-
-    </div>
-
-  </button>
-
-  <!-- SEASON FOUR CARD -->
-
-  <button class="season-card active"
-          id="season4Button"
-          type="button"
-          aria-pressed="true"
-          aria-controls="season4"
-          onclick="showSeason(4)">
-
-    <img src="season4-chapter1-cover.png"
-         alt="KOKI Season Four The Gods of the Forgotten World">
-
-    <div class="season-card-body">
-
-      <div class="season-label">SEASON FOUR</div>
-
-      <h2>The Gods of the Forgotten World</h2>
-
-      <span class="status status-ongoing">
-        1/12 CHAPTERS · ONGOING
-      </span>
-
-      <p>
-        Beyond the known universe,
-        an ancient lighthouse awakens.
-        The forgotten gods are searching for KOKI,
-        and the secret of his existence
-        is about to be revealed.
-      </p>
-
-      <span class="season-button">
-        Explore Season Four
-      </span>
-
-    </div>
-
-  </button>
-
-</div>
-
-<!-- ====================================== -->
-<!-- SEASON ONE -->
-<!-- ====================================== -->
-
-<section id="season1" class="season-section" hidden>
-
-  <div class="season-heading">
-
-    <div class="season-label">
-      THE KOKI CHRONICLES · SEASON ONE
-    </div>
-
-    <h2>The Forgotten Sea</h2>
-
-    <p>The First Voyage · 12 Chapters · Complete</p>
-
+  <div class="season-label">
+    THE KOKI CHRONICLES · THE FIFTH VOYAGE
   </div>
 
-  <div class="chapter-grid">
+  <h2>The Lighthouse of Infinite Worlds</h2>
 
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter1-cover.png" alt="KOKI sails into the unknown sea" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 01</div>
-        <h3>Beyond the Horizon</h3>
-        <p>One little elephant dares to leave everything behind and sail toward an unknown world.</p>
-        <a href="chapter1.html">Read Chapter →</a>
-      </div>
-    </article>
+  <span class="status status-ongoing">
+    SEASON FIVE · COMING SOON
+  </span>
 
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter2-cover.png" alt="KOKI faces the storm" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 02</div>
-        <h3>The Unknown Sea</h3>
-        <p>A deadly storm. A mysterious shipwreck. And a stranger carrying the key to a forgotten secret.</p>
-        <a href="chapter2.html">Read Chapter →</a>
-      </div>
-    </article>
+  <div class="separator">✦ ✦ ✦</div>
 
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter3-cover.png" alt="KOKI and Finn discover the Forgotten Island" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 03</div>
-        <h3>The Forgotten Island</h3>
-        <p>An island of lost ships. A mysterious raven captain. And a terrible choice that reveals what kind of pirate KOKI truly is.</p>
-        <a href="chapter3.html">Read Chapter →</a>
-      </div>
-    </article>
+  <p>
+    Beyond the universe he saved.<br>
+    Beyond the gods he once challenged.<br>
+    Beyond the limits of everything he knows.
+  </p>
 
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter4-cover.png" alt="KOKI boards the haunted Mourning Crown" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 04</div>
-        <h3>The Ghost Ship</h3>
-        <p>A battle against a cursed crew. A father's hidden message. And a young captain who discovers that even the dead deserve mercy.</p>
-        <a href="chapter4.html">Read Chapter →</a>
-      </div>
-    </article>
+  <p>
+    An ancient mechanical lighthouse has awakened.
+    Thousands of undiscovered worlds lie beyond its mysterious door.
+    And Captain KOKI's compass is pointing toward a star
+    that has never existed before.
+  </p>
 
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter5-cover.png" alt="KOKI fights to rescue Finn" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 05</div>
-        <h3>The Betrayal</h3>
-        <p>A terrible secret. A broken promise. KOKI loses everything while fighting to protect his first true friend.</p>
-        <a href="chapter5.html">Read Chapter →</a>
-      </div>
-    </article>
+  <p>
+    A new horizon. A new mystery. An entirely new adventure.
+  </p>
 
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter6-cover.png" alt="KOKI discovers the City of Tides" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 06</div>
-        <h3>The Last Compass</h3>
-        <p>An ancient guardian. A forgotten city beneath the waves. And a golden compass that reveals the true meaning of courage.</p>
-        <a href="chapter6.html">Read Chapter →</a>
-      </div>
-    </article>
+  <p style="color:#d6e5ff;font-family:Georgia,serif;font-size:23px;font-style:italic;">
+    Every ending is another beginning.
+  </p>
 
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter7-cover.png" alt="KOKI leads a fleet into battle" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 07</div>
-        <h3>The Broken Seal</h3>
-        <p>The first seal has fallen. An army rises from the deep. And a young captain must unite the living and the dead.</p>
-        <a href="chapter7.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter8-cover.png" alt="KOKI sacrifices himself to save Veyra" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 08</div>
-        <h3>The Captain's Sacrifice</h3>
-        <p>A life-bound curse. A broken promise. KOKI risks his freedom to save the captain who once betrayed him.</p>
-        <a href="chapter8.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter9-cover.png" alt="KOKI and Finn discover the Hollow Lighthouse" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 09</div>
-        <h3>The Lost Navigator</h3>
-        <p>A lighthouse of forgotten memories. A father's message. And a terrible truth about the ancient seals beneath the sea.</p>
-        <a href="chapter9.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter10-cover.png" alt="KOKI discovers the Drowned Kingdom" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 10</div>
-        <h3>The Drowned Kingdom</h3>
-        <p>An ancient kingdom beneath the sea. A villain's heartbreaking secret. And a sleeping king who must never awaken.</p>
-        <a href="chapter10.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter11-cover.png" alt="KOKI fights the Drowned King" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 11</div>
-        <h3>The Last Bell</h3>
-        <p>The final battle begins. The Last Compass must be sacrificed. And KOKI faces the greatest choice of his life.</p>
-        <a href="chapter11.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="chapter12-cover.png" alt="KOKI and Finn reunite after the final battle" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 12 · SEASON FINALE</div>
-        <h3>A Captain's Promise</h3>
-        <p>The final promise. A father's return. An ancient king's last choice. And the beginning of a new voyage.</p>
-        <a href="chapter12.html">Read Season Finale →</a>
-      </div>
-    </article>
-
-  </div>
-
-  <div class="coming-soon">
-
-    <div class="season-label">
-      THE FIRST VOYAGE · COMPLETE
-    </div>
-
-    <h3>The Adventure Continues</h3>
-
-    <button class="next-season-button"
-            type="button"
-            onclick="showSeason(2)">
-      Explore Season Two →
-    </button>
-
-  </div>
+  <a href="https://x.com/KokiAdventures"
+     target="_blank"
+     rel="noopener noreferrer">
+    Follow KOKI on X →
+  </a>
 
 </section>
 
-<!-- ====================================== -->
-<!-- SEASON TWO -->
-<!-- ====================================== -->
-
-<section id="season2" class="season-section" hidden>
-
-  <div class="season-heading">
-
-    <div class="season-label">
-      THE KOKI CHRONICLES · SEASON TWO
-    </div>
-
-    <h2>The Twelve Stars</h2>
-
-    <p>The Second Voyage · 12 Chapters · Complete</p>
-
-  </div>
-
-  <div class="chapter-grid">
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter1-cover.png" alt="KOKI begins his second voyage" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 01</div>
-        <h3>The Second Voyage</h3>
-        <p>A city beneath the ocean. An awakened golden star. And a captain who refuses to leave anyone behind.</p>
-        <a href="season2-chapter1.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter2-cover.png" alt="KOKI and the Missing Star" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 02</div>
-        <h3>The Missing Star</h3>
-        <p>A missing star. A dangerous new mystery. And a captain who must uncover the secrets of an unknown world.</p>
-        <a href="season2-chapter2.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter3-cover.png" alt="KOKI battles an ancient guardian in Aetheria" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 03</div>
-        <h3>The City Without Time</h3>
-        <p>A civilization frozen in time. A sacrifice to save an entire city. And a terrifying vision of KOKI's own future.</p>
-        <a href="season2-chapter3.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter4-cover.png" alt="KOKI clashes swords with the Shadow Captain" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 04</div>
-        <h3>The Shadow Captain</h3>
-        <p>A mysterious pirate fleet. A captain with a familiar face. And a battle against a future that must never come true.</p>
-        <a href="season2-chapter4.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter5-cover.png" alt="KOKI reaches the Island of Whispering Bones" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 05</div>
-        <h3>The Island of Whispering Bones</h3>
-        <p>An island built from ancient bones. The keeper of the Second Star. And a forgotten secret known as the Thirteenth Light.</p>
-        <a href="season2-chapter5.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter6-cover.png" alt="KOKI steers through a lightning storm toward Auralis" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 06</div>
-        <h3>The Kingdom Beyond the Storm</h3>
-        <p>A kingdom trapped behind an eternal storm. A battle against the Midnight Warden. And a lost memory that may reveal the truth about KOKI's existence.</p>
-        <a href="season2-chapter6.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter7-cover.png" alt="KOKI confronts the Shadow Captain in an ancient mirror" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 07</div>
-        <h3>The Captain Who Never Existed</h3>
-        <p>A tower of impossible reflections. A confrontation with the Shadow Captain. And a mysterious truth about the Thirteenth Light and KOKI's past.</p>
-        <a href="season2-chapter7.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter8-cover.png" alt="KOKI rescues Milo as the First Star falls into the Silver Sea" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 08</div>
-        <h3>The First Falling Star</h3>
-        <p>A falling star shatters the Silver Sea. KOKI risks his life to save Milo, encounters the Last Witness, and faces a choice that could change his destiny forever.</p>
-        <a href="season2-chapter8.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter9-cover.png" alt="KOKI faces the forgotten armada beneath eleven crimson stars" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 09</div>
-        <h3>The War of Twelve Stars</h3>
-        <p>Eleven crimson stars awaken an ancient armada. KOKI leads a desperate battle, discovers the tragedy of a forgotten admiral, and uncovers a terrifying secret about his own existence.</p>
-        <a href="season2-chapter9.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter10-cover.png" alt="KOKI confronts Nox before the underwater Forgotten Kingdoms" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 10</div>
-        <h3>The Kingdom of Two Shadows</h3>
-        <p>Beneath the sea lies a kingdom erased from history. KOKI confronts Nox, a captain bearing his own face, and discovers the truth behind the Thirteenth Light.</p>
-        <a href="season2-chapter10.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter11-cover.png" alt="KOKI and his crew face the Hollow King at the Thirteenth Door" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 11</div>
-        <h3>The Thirteenth Door</h3>
-        <p>The Hollow King opens the final door. KOKI and Nox enter the Archive of Lost Histories, where one desperate choice could save countless forgotten worlds.</p>
-        <a href="season2-chapter11.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season2-chapter12-cover.png" alt="KOKI and his companions reunite beneath the light of thirteen stars" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 12 · SEASON FINALE</div>
-        <h3>The Last Promise</h3>
-        <p>KOKI and Nox confront the final memory of the Hollow King. Their friends sail into the unknown to bring them home, and the promise that began the adventure reaches its greatest test.</p>
-        <a href="season2-chapter12.html">Read Season Finale →</a>
-      </div>
-    </article>
-
-  </div>
-
-  <div class="coming-soon">
-
-    <div class="season-label">
-      THE SECOND VOYAGE · COMPLETE
-    </div>
-
-    <h3>A New Voyage Awaits</h3>
-
-    <button class="next-season-button"
-            type="button"
-            onclick="showSeason(3)">
-      Explore Season Three →
-    </button>
-
-  </div>
-
-</section>
-
-<!-- ====================================== -->
-<!-- SEASON THREE -->
-<!-- ====================================== -->
-
-<section id="season3" class="season-section" hidden>
-
-  <div class="season-heading">
-
-    <div class="season-label">
-      THE KOKI CHRONICLES · SEASON THREE
-    </div>
-
-    <h2>Beyond the Edge of Time</h2>
-
-    <p>The Third Voyage · 12 Chapters · Complete</p>
-
-    <p>
-      Yesterday is gone.<br>
-      Tomorrow has not yet come.<br>
-      But somewhere between them, a new adventure awaits.
-    </p>
-
-  </div>
-
-  <div class="chapter-grid">
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter1-cover.png" alt="KOKI and his crew witness a burning pirate ship falling through a broken sky" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 01</div>
-        <h3>The Ship That Arrived Tomorrow</h3>
-        <p>A burning ship falls from a shattered sky. A mysterious messenger brings a warning from tomorrow. And KOKI discovers that even time itself can threaten the people he has sworn to protect.</p>
-        <a href="season3-chapter1.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter2-cover.png" alt="KOKI and his animal companions confront the guardians of time" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 02</div>
-        <h3>The Island of Two Suns</h3>
-        <p>An island beneath two suns. A council with the power to erase time. And a desperate race to save Milo from a future in which he was never born.</p>
-        <a href="season3-chapter2.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter3-cover.png" alt="KOKI battles a golden mechanical serpent train inside an underwater railway tunnel" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 03</div>
-        <h3>The Market of Stolen Hours</h3>
-        <p>A hidden market where lifetimes are bought and sold. A spectacular battle aboard a golden underwater train. And a captain who discovers that some things are worth more than time itself.</p>
-        <a href="season3-chapter3.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter4-cover.png" alt="KOKI confronts a colossal mechanical sea creature amid the golden ocean of time" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 04</div>
-        <h3>The Ship That Never Sailed</h3>
-        <p>A past in which KOKI never became a pirate. A spectacular battle against the guardians of time. And a ship rebuilt from the memories of friendships that history cannot erase.</p>
-        <a href="season3-chapter4.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter5-cover.png" alt="KOKI confronts a colossal six-armed golden knight in the collapsing kingdom of Eldoria" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 05</div>
-        <h3>The Kingdom of Unwritten History</h3>
-        <p>A forgotten kingdom where Milo has become a king. An army determined to erase an entire civilization. And a captain who refuses to abandon a world that history says should never have existed.</p>
-        <a href="season3-chapter5.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter6-cover.png" alt="KOKI rides a colossal mechanical dragon through a burning fortress surrounded by molten iron" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 06</div>
-        <h3>The Forge of Broken Histories</h3>
-        <p>A fortress surrounded by rivers of molten iron. A blacksmith forced to forge the end of history. And a captain who discovers the tragic secret behind Vaelor's war against time.</p>
-        <a href="season3-chapter6.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter7-cover.png" alt="KOKI confronts Admiral Veyra and an endless fleet of warships" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 07</div>
-        <h3>The Admiral of the Endless Fleet</h3>
-        <p>An endless fleet commanded by a forgotten friend. An ocean where safety has come at the cost of freedom. And a pirate captain who risks everything to remind an admiral what it means to protect others.</p>
-        <a href="season3-chapter7.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter8-cover.png" alt="KOKI confronts a colossal serpent made of books inside an endless cosmic library" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 08</div>
-        <h3>The Library of Unwritten Tomorrows</h3>
-        <p>An endless library where every future has been written. A forgotten friend imprisoned by prophecy. And a captain who challenges his own destiny to reclaim the freedom to choose tomorrow.</p>
-        <a href="season3-chapter8.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter9-cover.png" alt="KOKI confronts the colossal Leviathan of Regret as a thousand ships sail across the stormy ocean" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 09</div>
-        <h3>The Ocean of a Thousand Goodbyes</h3>
-        <p>An ocean haunted by a thousand lost ships. A forgotten friend imprisoned by regret. And a captain who teaches him that letting go does not mean forgetting.</p>
-        <a href="season3-chapter9.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter10-cover.png" alt="Captain KOKI leads his pirate fleet against the colossal golden Guardian of Eternity before Meridian Tower" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 10</div>
-        <h3>The Siege of Meridian Tower</h3>
-        <p>A thousand ships sail toward the end of time. Two captains confront the Guardian of Eternity. And an unexpected friendship forces Vaelor to question the perfect world he has created.</p>
-        <a href="season3-chapter10.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter11-cover.png" alt="Captain KOKI and his companions confront the colossal Final Tomorrow as the universe approaches its final second" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 11</div>
-        <h3>The Last Second of Eternity</h3>
-        <p>A universe approaching its final second. A father facing an impossible choice. And a pirate captain who refuses to sacrifice an imperfect world for a perfect tomorrow.</p>
-        <a href="season3-chapter11.html">Read Chapter →</a>
-      </div>
-    </article>
-
-    <article class="chapter">
-      <div class="chapter-cover">
-        <img src="season3-chapter12-cover.png" alt="Captain KOKI and his companions sail toward a golden sunrise beyond the shattered rings of Meridian Tower" loading="lazy">
-      </div>
-      <div class="chapter-body">
-        <div class="chapter-number">CHAPTER 12 · SEASON FINALE</div>
-        <h3>The Dawn of a Thousand Tomorrows</h3>
-        <p>The final second of eternity. A father who must choose an uncertain tomorrow. And a pirate captain who fights for the future of a thousand worlds, proving that even an imperfect universe is worth saving.</p>
-        <a href="season3-chapter12.html">Read Season Finale →</a>
-      </div>
-    </article>
-
-  </div>
-
-  <!-- SEASON THREE COMPLETE -->
-
-  <div class="coming-soon">
-
-    <div class="season-label">
-      THE THIRD VOYAGE · COMPLETE
-    </div>
-
-    <h3>Beyond the Edge of Time</h3>
-
-    <p>
-      Twelve chapters. A thousand tomorrows.<br>
-      The third voyage has reached its end.<br>
-      But the adventure of Captain KOKI is far from over.
-    </p>
-
-    <div style="color:var(--gold);letter-spacing:12px;margin:30px 0;">
-      ✦ ✦ ✦
-    </div>
-
-    <div class="season-label">
-      THE FOURTH VOYAGE
-    </div>
-
-    <h3>Season Four Has Begun</h3>
-
-    <p>
-      Beyond the stars lies an ocean without light.<br>
-      An ancient lighthouse has awakened.<br>
-      And the forgotten gods are searching for a little elephant.
-    </p>
-
-    <p>
-      A new world. A new mystery. A new adventure.
-    </p>
-
-    <button class="next-season-button"
-            type="button"
-            onclick="showSeason(4)">
-      Explore Season Four →
-    </button>
-
-    <p>
-      <a href="season4-chapter1.html">
-        Read The White Lighthouse →
-      </a>
-    </p>
-
-  </div>
-
-</section>
-
-<!-- ====================================== -->
-<!-- SEASON FOUR -->
-<!-- ====================================== -->
-
-<section id="season4" class="season-section">
-
-  <div class="season-heading">
-
-    <div class="season-label">
-      THE KOKI CHRONICLES · SEASON FOUR
-    </div>
-
-    <h2>The Gods of the Forgotten World</h2>
-
-    <p>
-      The Fourth Voyage · 1/12 Chapters · Ongoing
-    </p>
-
-    <p>
-      Before the first ocean.<br>
-      Before the first star.<br>
-      There was a secret even the gods feared.
-    </p>
-
-  </div>
-
-  <div class="chapter-grid">
-
-    <!-- SEASON FOUR CHAPTER 01 -->
-
-    <article class="chapter new-chapter">
-
-      <div class="chapter-cover">
-
-        <img src="season4-chapter1-cover.png"
-             alt="Captain KOKI and his companions confront the forgotten gods near the White Lighthouse"
-             loading="lazy">
-
-      </div>
-
-      <div class="chapter-body">
-
-        <div class="chapter-number">
-          CHAPTER 01 · SEASON PREMIERE · NEW
-        </div>
-
-        <h3>The White Lighthouse</h3>
-
-        <p>
-          An ancient lighthouse awakens beyond
-          the known universe.
-          An army of forgotten gods demands KOKI's heart.
-          And a golden feather reveals a mysterious
-          secret about his childhood.
-        </p>
-
-        <a href="season4-chapter1.html">
-          Read Chapter →
-        </a>
-
-      </div>
-
-    </article>
-
-  </div>
-
-  <!-- NEXT CHAPTER TEASER -->
-
-  <div class="coming-soon">
-
-    <div class="season-label">
-      THE NEXT ADVENTURE
-    </div>
-
-    <h3>Chapter 02 Coming Soon</h3>
-
-    <h3>The Island That Fell from Heaven</h3>
-
-    <p>
-      A mysterious child with white wings.<br>
-      An island falling from the heavens.<br>
-      And a secret that even the gods fear.
-    </p>
-
-    <div style="color:var(--gold);letter-spacing:12px;margin:30px 0;">
-      ✦ ✦ ✦
-    </div>
-
-    <p>
-      The fourth voyage has only just begun.<br>
-      Follow Captain KOKI into the unknown.
-    </p>
-
-    <a href="https://x.com/KokiAdventures"
-       target="_blank"
-       rel="noopener noreferrer">
-      Follow KOKI on X →
-    </a>
-
-  </div>
-
-</section>
-
-<!-- ====================================== -->
 <!-- CLOSING -->
-<!-- ====================================== -->
 
 <section class="closing">
 
@@ -1351,7 +582,7 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   </p>
 
   <p>
-    Four seasons. Thirty-seven chapters.<br>
+    Four complete seasons. Forty-eight chapters.<br>
     An adventure without end.
   </p>
 
@@ -1363,19 +594,574 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
 
   © 2026 KOKI — The Pirate Elephant<br>
 
-  The KOKI Chronicles<br>
+  The KOKI Chronicles<br><br>
 
-  Seasons One, Two &amp; Three · Complete<br>
-
-  Season Four · Now Sailing
+  Season One · The Forgotten Sea · Complete<br>
+  Season Two · The Twelve Stars · Complete<br>
+  Season Three · Beyond the Edge of Time · Complete<br>
+  Season Four · The Gods of the Forgotten World · Complete<br>
+  Season Five · The Lighthouse of Infinite Worlds · Coming Soon
 
 </footer>
 
-<!-- ====================================== -->
-<!-- SEASON SELECTOR SCRIPT -->
-<!-- ====================================== -->
-
 <script>
+
+/* ======================================
+   SEASON INFORMATION
+====================================== */
+
+const seasons = [
+
+{
+  number:1,
+  word:"One",
+  voyage:"First",
+  title:"The Forgotten Sea",
+  description:"The beginning of a legend. A young pirate elephant discovers friendship, courage, sacrifice, and the secrets of a forgotten ocean.",
+  introduction:"",
+  chapters:[
+
+    [
+      "Beyond the Horizon",
+      "One little elephant dares to leave everything behind and sail toward an unknown world."
+    ],
+
+    [
+      "The Unknown Sea",
+      "A deadly storm. A mysterious shipwreck. And a stranger carrying the key to a forgotten secret."
+    ],
+
+    [
+      "The Forgotten Island",
+      "An island of lost ships. A mysterious raven captain. And a terrible choice that reveals what kind of pirate KOKI truly is."
+    ],
+
+    [
+      "The Ghost Ship",
+      "A battle against a cursed crew. A father's hidden message. And a young captain who discovers that even the dead deserve mercy."
+    ],
+
+    [
+      "The Betrayal",
+      "A terrible secret. A broken promise. KOKI loses everything while fighting to protect his first true friend."
+    ],
+
+    [
+      "The Last Compass",
+      "An ancient guardian. A forgotten city beneath the waves. And a golden compass that reveals the true meaning of courage."
+    ],
+
+    [
+      "The Broken Seal",
+      "The first seal has fallen. An army rises from the deep. And a young captain must unite the living and the dead."
+    ],
+
+    [
+      "The Captain's Sacrifice",
+      "A life-bound curse. A broken promise. KOKI risks his freedom to save the captain who once betrayed him."
+    ],
+
+    [
+      "The Lost Navigator",
+      "A lighthouse of forgotten memories. A father's message. And a terrible truth about the ancient seals beneath the sea."
+    ],
+
+    [
+      "The Drowned Kingdom",
+      "An ancient kingdom beneath the sea. A villain's heartbreaking secret. And a sleeping king who must never awaken."
+    ],
+
+    [
+      "The Last Bell",
+      "The final battle begins. The Last Compass must be sacrificed. And KOKI faces the greatest choice of his life."
+    ],
+
+    [
+      "A Captain's Promise",
+      "The final promise. A father's return. An ancient king's last choice. And the beginning of a new voyage."
+    ]
+
+  ]
+},
+
+{
+  number:2,
+  word:"Two",
+  voyage:"Second",
+  title:"The Twelve Stars",
+  description:"Twelve mysterious stars, the Thirteenth Door, and a captain who risks everything to save his friends and the memories of countless forgotten worlds.",
+  introduction:"",
+  chapters:[
+
+    [
+      "The Second Voyage",
+      "A city beneath the ocean. An awakened golden star. And a captain who refuses to leave anyone behind."
+    ],
+
+    [
+      "The Missing Star",
+      "A missing star. A dangerous new mystery. And a captain who must uncover the secrets of an unknown world."
+    ],
+
+    [
+      "The City Without Time",
+      "A civilization frozen in time. A sacrifice to save an entire city. And a terrifying vision of KOKI's own future."
+    ],
+
+    [
+      "The Shadow Captain",
+      "A mysterious pirate fleet. A captain with a familiar face. And a battle against a future that must never come true."
+    ],
+
+    [
+      "The Island of Whispering Bones",
+      "An island built from ancient bones. The keeper of the Second Star. And a forgotten secret known as the Thirteenth Light."
+    ],
+
+    [
+      "The Kingdom Beyond the Storm",
+      "A kingdom trapped behind an eternal storm. A battle against the Midnight Warden. And a lost memory that may reveal the truth about KOKI's existence."
+    ],
+
+    [
+      "The Captain Who Never Existed",
+      "A tower of impossible reflections. A confrontation with the Shadow Captain. And a mysterious truth about the Thirteenth Light and KOKI's past."
+    ],
+
+    [
+      "The First Falling Star",
+      "A falling star shatters the Silver Sea. KOKI risks his life to save Milo, encounters the Last Witness, and faces a choice that could change his destiny forever."
+    ],
+
+    [
+      "The War of Twelve Stars",
+      "Eleven crimson stars awaken an ancient armada. KOKI leads a desperate battle, discovers the tragedy of a forgotten admiral, and uncovers a terrifying secret about his own existence."
+    ],
+
+    [
+      "The Kingdom of Two Shadows",
+      "Beneath the sea lies a kingdom erased from history. KOKI confronts Nox, a captain bearing his own face, and discovers the truth behind the Thirteenth Light."
+    ],
+
+    [
+      "The Thirteenth Door",
+      "The Hollow King opens the final door. KOKI and Nox enter the Archive of Lost Histories, where one desperate choice could save countless forgotten worlds."
+    ],
+
+    [
+      "The Last Promise",
+      "KOKI and Nox confront the final memory of the Hollow King. Their friends sail into the unknown to bring them home, and the promise that began the adventure reaches its greatest test."
+    ]
+
+  ]
+},
+
+{
+  number:3,
+  word:"Three",
+  voyage:"Third",
+  title:"Beyond the Edge of Time",
+  description:"A ship falls from tomorrow. A civilization challenges the laws of time. And KOKI must protect his friends from a future that threatens to erase them.",
+  introduction:"Yesterday is gone.<br>Tomorrow has not yet come.<br>But somewhere between them, a new adventure awaits.",
+  chapters:[
+
+    [
+      "The Ship That Arrived Tomorrow",
+      "A burning ship falls from a shattered sky. A mysterious messenger brings a warning from tomorrow. And KOKI discovers that even time itself can threaten the people he has sworn to protect."
+    ],
+
+    [
+      "The Island of Two Suns",
+      "An island beneath two suns. A council with the power to erase time. And a desperate race to save Milo from a future in which he was never born."
+    ],
+
+    [
+      "The Market of Stolen Hours",
+      "A hidden market where lifetimes are bought and sold. A spectacular battle aboard a golden underwater train. And a captain who discovers that some things are worth more than time itself."
+    ],
+
+    [
+      "The Ship That Never Sailed",
+      "A past in which KOKI never became a pirate. A spectacular battle against the guardians of time. And a ship rebuilt from the memories of friendships that history cannot erase."
+    ],
+
+    [
+      "The Kingdom of Unwritten History",
+      "A forgotten kingdom where Milo has become a king. An army determined to erase an entire civilization. And a captain who refuses to abandon a world that history says should never have existed."
+    ],
+
+    [
+      "The Forge of Broken Histories",
+      "A fortress surrounded by rivers of molten iron. A blacksmith forced to forge the end of history. And a captain who discovers the tragic secret behind Vaelor's war against time."
+    ],
+
+    [
+      "The Admiral of the Endless Fleet",
+      "An endless fleet commanded by a forgotten friend. An ocean where safety has come at the cost of freedom. And a pirate captain who risks everything to remind an admiral what it means to protect others."
+    ],
+
+    [
+      "The Library of Unwritten Tomorrows",
+      "An endless library where every future has been written. A forgotten friend imprisoned by prophecy. And a captain who challenges his own destiny to reclaim the freedom to choose tomorrow."
+    ],
+
+    [
+      "The Ocean of a Thousand Goodbyes",
+      "An ocean haunted by a thousand lost ships. A forgotten friend imprisoned by regret. And a captain who teaches him that letting go does not mean forgetting."
+    ],
+
+    [
+      "The Siege of Meridian Tower",
+      "A thousand ships sail toward the end of time. Two captains confront the Guardian of Eternity. And an unexpected friendship forces Vaelor to question the perfect world he has created."
+    ],
+
+    [
+      "The Last Second of Eternity",
+      "A universe approaching its final second. A father facing an impossible choice. And a pirate captain who refuses to sacrifice an imperfect world for a perfect tomorrow."
+    ],
+
+    [
+      "The Dawn of a Thousand Tomorrows",
+      "The final second of eternity. A father who must choose an uncertain tomorrow. And a pirate captain who fights for the future of a thousand worlds, proving that even an imperfect universe is worth saving."
+    ]
+
+  ]
+},
+
+{
+  number:4,
+  word:"Four",
+  voyage:"Fourth",
+  title:"The Gods of the Forgotten World",
+  description:"Beyond the known universe, an ancient lighthouse awakens. The forgotten gods are searching for KOKI, and the secret of his existence is about to be revealed.",
+  introduction:"Before the first ocean.<br>Before the first star.<br>There was a secret even the gods feared.",
+  chapters:[
+
+    [
+      "The White Lighthouse",
+      "An ancient lighthouse awakens beyond the known universe. An army of forgotten gods demands KOKI's heart. And a golden feather reveals a mysterious secret about his childhood."
+    ],
+
+    [
+      "The Island That Fell from Heaven",
+      "A mysterious child with white wings. An island falling from the heavens. And a secret that even the gods fear."
+    ],
+
+    [
+      "The Kingdom of Broken Wings",
+      ""
+    ],
+
+    [
+      "The War of Immortal Kings",
+      ""
+    ],
+
+    [
+      "The Temple of the First Heart",
+      ""
+    ],
+
+    [
+      "The Mother of a Thousand Stars",
+      ""
+    ],
+
+    [
+      "The Captain Who Defied Heaven",
+      ""
+    ],
+
+    [
+      "The Pirate Without a Heart",
+      ""
+    ],
+
+    [
+      "The God Before the Gods",
+      ""
+    ],
+
+    [
+      "The Ocean Beyond Creation",
+      ""
+    ],
+
+    [
+      "The Battle for Tomorrow",
+      ""
+    ],
+
+    [
+      "The Horizon of Tomorrow",
+      "A captain returns to the friends who never stopped waiting. The gods discover the meaning of freedom. And a mysterious lighthouse awakens beyond the boundaries of creation."
+    ]
+
+  ]
+}
+
+];
+
+/* ======================================
+   FILE NAME GENERATOR
+====================================== */
+
+function chapterFile(season,chapter) {
+
+  if(season===1) {
+    return "chapter"+chapter;
+  }
+
+  return "season"+season+"-chapter"+chapter;
+
+}
+
+/* ======================================
+   SEASON SELECTOR
+====================================== */
+
+function renderSeasonSelector() {
+
+  const selector=document.getElementById("seasonSelector");
+
+  selector.innerHTML=seasons.map(season=>{
+
+    const cover=chapterFile(season.number,1)+"-cover.png";
+
+    return `
+
+      <button class="season-card"
+              id="season${season.number}Button"
+              type="button"
+              aria-pressed="false"
+              aria-controls="season${season.number}"
+              onclick="showSeason(${season.number})">
+
+        <img src="${cover}"
+             alt="KOKI Season ${season.word} ${season.title}">
+
+        <div class="season-card-body">
+
+          <div class="season-label">
+            SEASON ${season.word.toUpperCase()}
+          </div>
+
+          <h2>${season.title}</h2>
+
+          <span class="status status-complete">
+            12 CHAPTERS · COMPLETE
+          </span>
+
+          <p>${season.description}</p>
+
+          <span class="season-button">
+            Explore Season ${season.word}
+          </span>
+
+        </div>
+
+      </button>
+
+    `;
+
+  }).join("");
+
+}
+
+/* ======================================
+   CHAPTER CARDS
+====================================== */
+
+function renderChapter(season,chapter,index) {
+
+  const number=index+1;
+  const file=chapterFile(season.number,number);
+  const finale=number===12;
+
+  let label="CHAPTER "+String(number).padStart(2,"0");
+
+  if(number===1) {
+    label+=" · SEASON PREMIERE";
+  }
+
+  if(finale) {
+    label+=" · SEASON FINALE";
+  }
+
+  return `
+
+    <article class="chapter ${finale?"finale-chapter":""}">
+
+      <div class="chapter-cover">
+
+        <img src="${file}-cover.png"
+             alt="KOKI — ${chapter[0]}"
+             loading="lazy">
+
+      </div>
+
+      <div class="chapter-body">
+
+        <div class="chapter-number">
+          ${label}
+        </div>
+
+        <h3>${chapter[0]}</h3>
+
+        ${chapter[1]?`<p>${chapter[1]}</p>`:""}
+
+        <a href="${file}.html">
+          ${finale?"Read Season Finale":"Read Chapter"} →
+        </a>
+
+      </div>
+
+    </article>
+
+  `;
+
+}
+
+/* ======================================
+   SEASON ENDING
+====================================== */
+
+function renderSeasonEnding(season) {
+
+  if(season.number<4) {
+
+    const next=seasons[season.number];
+
+    return `
+
+      <div class="coming-soon">
+
+        <div class="season-label">
+          THE ${season.voyage.toUpperCase()} VOYAGE · COMPLETE
+        </div>
+
+        <h3>${season.title}</h3>
+
+        <p>
+          Twelve chapters. One unforgettable voyage.<br>
+          The adventure of Captain KOKI continues.
+        </p>
+
+        <div class="separator">✦ ✦ ✦</div>
+
+        <div class="season-label">
+          THE ${next.voyage.toUpperCase()} VOYAGE
+        </div>
+
+        <h3>${next.title}</h3>
+
+        <p>${next.description}</p>
+
+        <button class="next-season-button"
+                type="button"
+                onclick="showSeason(${next.number})">
+
+          Explore Season ${next.word} →
+
+        </button>
+
+      </div>
+
+    `;
+
+  }
+
+  return `
+
+    <div class="coming-soon">
+
+      <div class="season-label">
+        THE FOURTH VOYAGE · COMPLETE
+      </div>
+
+      <h3>The Gods of the Forgotten World</h3>
+
+      <p>
+        Twelve chapters.<br>
+        A universe saved.<br>
+        A captain reunited with his friends.
+      </p>
+
+      <div class="separator">✦ ✦ ✦</div>
+
+      <p style="color:var(--gold);font-family:Georgia,serif;font-size:23px;font-style:italic;">
+        The greatest treasure is not the power to change the world,
+        but the courage to keep sailing through it.
+      </p>
+
+      <p>
+        The fourth voyage has reached its end.<br>
+        But the adventure of Captain KOKI is far from over.
+      </p>
+
+      <div class="separator">✦ ✦ ✦</div>
+
+      <div class="season-label">
+        SEASON FIVE · COMING SOON
+      </div>
+
+      <h3>The Lighthouse of Infinite Worlds</h3>
+
+    </div>
+
+  `;
+
+}
+
+/* ======================================
+   RENDER ALL SEASONS
+====================================== */
+
+function renderSeasons() {
+
+  const content=document.getElementById("seasonContent");
+
+  content.innerHTML=seasons.map(season=>`
+
+    <section id="season${season.number}"
+             class="season-section"
+             hidden>
+
+      <div class="season-heading">
+
+        <div class="season-label">
+          THE KOKI CHRONICLES · SEASON ${season.word.toUpperCase()}
+        </div>
+
+        <h2>${season.title}</h2>
+
+        <p>
+          The ${season.voyage} Voyage · 12 Chapters · Complete
+        </p>
+
+        ${season.introduction?`<p>${season.introduction}</p>`:""}
+
+      </div>
+
+      <div class="chapter-grid">
+
+        ${season.chapters.map((chapter,index)=>
+          renderChapter(season,chapter,index)
+        ).join("")}
+
+      </div>
+
+      ${renderSeasonEnding(season)}
+
+    </section>
+
+  `).join("");
+
+}
+
+/* ======================================
+   SEASON SELECTOR SCRIPT
+====================================== */
 
 const totalSeasons=4;
 
@@ -1384,7 +1170,9 @@ function showSeason(season,scrollToSection=true) {
   if(!Number.isInteger(season) ||
      season<1 ||
      season>totalSeasons) {
+
     return;
+
   }
 
   for(let i=1;i<=totalSeasons;i++) {
@@ -1430,6 +1218,10 @@ function showSeason(season,scrollToSection=true) {
 
 }
 
+/* ======================================
+   LOAD SEASON FROM URL
+====================================== */
+
 function loadSeasonFromHash() {
 
   const match=window.location.hash.match(/^#season([1-4])$/);
@@ -1446,6 +1238,12 @@ function loadSeasonFromHash() {
 
 }
 
+/* ======================================
+   INITIALIZE
+====================================== */
+
+renderSeasonSelector();
+renderSeasons();
 loadSeasonFromHash();
 
 window.addEventListener(
