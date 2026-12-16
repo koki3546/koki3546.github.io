@@ -1,0 +1,773 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chapter 4 - The War of Immortal Kings | KOKI</title>
+
+<meta name="description" content="Captain KOKI confronts the armies of the Immortal Kings, challenges the King of Ashes, and discovers the path to the Temple of the First Heart.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLV8VJ8P9J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLV8VJ8P9J');
+</script>
+
+<style>
+:root {
+    --bg: #0c0d12;
+    --panel: #171920;
+    --gold: #e8b957;
+    --text: #e5e5e5;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12,13,18,.96);
+    border-bottom: 1px solid #292929;
+    padding: 14px 24px;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #d1d1d1;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.chapter-header {
+    text-align: center;
+    padding: 65px 24px 40px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117 0%,
+        #0c0d12 70%
+    );
+}
+
+.season-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.season-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #dddddd;
+    margin-top: 18px;
+}
+
+.chapter-number {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 20px auto;
+    max-width: 1050px;
+}
+
+.subtitle {
+    color: #c8c8c8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: auto;
+}
+
+.cover {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #574322;
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+
+.story-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 50px 55px;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.95;
+}
+
+.story-container p {
+    margin: 0 0 22px;
+}
+
+.story-container .opening {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.story-container h2 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    text-align: center;
+    line-height: 1.4;
+    margin: 55px 0 35px;
+}
+
+.separator {
+    color: var(--gold);
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 14px;
+    margin: 45px 0;
+}
+
+.highlight {
+    color: #f1d9a2;
+    font-weight: bold;
+}
+
+.end-card {
+    text-align: center;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117,
+        #111218 75%
+    );
+    padding: 40px 25px;
+    margin-top: 45px;
+}
+
+.end-card h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.end-card p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.end-card .motto {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+.chapter-navigation {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.chapter-navigation a,
+.chapter-navigation span {
+    display: inline-block;
+    padding: 14px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    color: var(--gold);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.chapter-navigation a:hover {
+    background: var(--gold);
+    color: #111111;
+}
+
+.chapter-navigation .coming-soon {
+    opacity: .5;
+}
+
+.community {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+}
+
+.community h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.community p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.community a {
+    display: inline-block;
+    background: var(--gold);
+    color: #111111;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+@media (max-width: 768px) {
+    .nav-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .chapter-header {
+        padding: 45px 18px 30px;
+    }
+
+    .story-container {
+        margin: 30px 15px;
+        padding: 30px 22px;
+        font-size: 17px;
+    }
+
+    .story-container h2 {
+        font-size: 24px;
+    }
+
+    .community {
+        margin: 35px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a class="logo" href="index.html">
+            <img src="koki-logo.png" alt="KOKI Logo">
+            KOKI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html" class="active">Story</a>
+            <a href="tokenomics.html">Tokenomics</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="community.html">Community</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+    </div>
+</nav>
+
+<header class="chapter-header">
+
+    <div class="season-label">
+        The KOKI Chronicles · Season Four
+    </div>
+
+    <div class="season-title">
+        The Gods of the Forgotten World
+    </div>
+
+    <div class="chapter-number">
+        CHAPTER 04
+    </div>
+
+    <h1>The War of Immortal Kings</h1>
+
+    <div class="subtitle">
+        The greatest enemy of an immortal king
+        is a mortal who has nothing left to fear.
+    </div>
+
+</header>
+
+<div class="cover">
+    <img
+        src="season4-chapter4-cover.png"
+        alt="Captain KOKI swings through the burning sky and strikes the flaming crown of Vaelgor, the King of Ashes"
+    >
+</div>
+
+<main class="story-container">
+
+<p class="opening">Twelve thrones stood beneath a sky without stars.</p>
+
+<p>For ten thousand years, the Immortal Kings had ruled the forgotten worlds.</p>
+
+<p>They had created kingdoms.</p>
+
+<p>Destroyed civilizations.</p>
+
+<p>And erased entire races from history.</p>
+
+<p>But now, for the first time in their eternal lives, they were afraid.</p>
+
+<p>The oldest king rose from his throne.</p>
+
+<p class="highlight">"The First Heart has awakened."</p>
+
+<p>Another king tightened his golden fist.</p>
+
+<p>"Then Elaria's betrayal was not in vain."</p>
+
+<p>"Find the elephant."</p>
+
+<p class="highlight">"Before he remembers what he truly is."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>I. The Ocean of Burning Ships</h2>
+
+<p>Morning arrived in Asterion.</p>
+
+<p>But the sun did not rise.</p>
+
+<p>Instead, thousands of golden warships appeared above the clouds.</p>
+
+<p>Their enormous sails covered the heavens.</p>
+
+<p>Nox lowered his telescope.</p>
+
+<p>"Captain, we have a problem."</p>
+
+<p>KOKI stepped onto the deck.</p>
+
+<p>"How many?"</p>
+
+<p>"I stopped counting at a thousand."</p>
+
+<p>Finn swallowed nervously.</p>
+
+<p>Brann lifted his axe.</p>
+
+<p>"Finally. A proper fight."</p>
+
+<p>The first golden cannon fired.</p>
+
+<p>An entire mountain vanished beneath a pillar of white fire.</p>
+
+<p>KOKI's expression changed.</p>
+
+<p>"Get everyone aboard!"</p>
+
+<p>The queen shook her head.</p>
+
+<p>"There are too many people."</p>
+
+<p>KOKI looked toward the approaching fleet.</p>
+
+<p class="highlight">"Then we'll have to buy them some time."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>II. The King of Ashes</h2>
+
+<p>A burning chariot descended from the heavens.</p>
+
+<p>Upon it stood an immortal king wearing black armor and a crown of fire.</p>
+
+<p>His name was Vaelgor.</p>
+
+<p class="highlight">The King of Ashes.</p>
+
+<p>With a single movement of his hand, the ocean began to boil.</p>
+
+<p>"Little creature," he said.</p>
+
+<p>"Do you understand what you are fighting against?"</p>
+
+<p>KOKI drew his sword.</p>
+
+<p>"Someone who talks too much."</p>
+
+<p>Vaelgor laughed.</p>
+
+<p>"I watched the first stars being born."</p>
+
+<p>"I have destroyed worlds older than your imagination."</p>
+
+<p>"And you believe you can defeat me?"</p>
+
+<p>KOKI raised his blade.</p>
+
+<p>"No."</p>
+
+<p>Vaelgor smiled.</p>
+
+<p>"Then surrender."</p>
+
+<p>KOKI pointed toward the fleeing families.</p>
+
+<p class="highlight">"I believe they deserve to live."</p>
+
+<p>The king's smile disappeared.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>III. The Captain's Gambit</h2>
+
+<p>KOKI ordered Nox to sail directly toward the burning chariot.</p>
+
+<p>Finn nearly dropped his telescope.</p>
+
+<p>"Toward it?!"</p>
+
+<p>"Trust me."</p>
+
+<p>"That's what you said before we almost got swallowed by a sea monster!"</p>
+
+<p>"And we're still here."</p>
+
+<p>The ship accelerated.</p>
+
+<p>Golden fire rained from the heavens.</p>
+
+<p>Veyra guided the vessel between enormous pillars of flame.</p>
+
+<p>Milo climbed the mast and released the emergency sails.</p>
+
+<p>Brann stood at the bow, deflecting falling debris with his shield.</p>
+
+<p>At the final moment, KOKI grabbed a rope and swung toward Vaelgor's chariot.</p>
+
+<p>His sword struck the burning crown.</p>
+
+<p>A terrible explosion illuminated the ocean.</p>
+
+<p class="highlight">The crown shattered.</p>
+
+<p>Vaelgor screamed.</p>
+
+<p>For the first time in ten thousand years, the immortal king felt pain.</p>
+
+<p>KOKI landed upon the chariot.</p>
+
+<p class="highlight">"Not so immortal after all."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>IV. The King Who Remembered</h2>
+
+<p>Vaelgor fell to his knees.</p>
+
+<p>Without his crown, the flames surrounding him disappeared.</p>
+
+<p>Beneath the black armor was not a monster.</p>
+
+<p>But a tired old man.</p>
+
+<p>He stared at his trembling hands.</p>
+
+<p>"I had forgotten."</p>
+
+<p>KOKI lowered his sword.</p>
+
+<p>"Forgotten what?"</p>
+
+<p class="highlight">"What it felt like to be afraid."</p>
+
+<p>The old king looked toward the golden fleet.</p>
+
+<p>"Those crowns are not symbols of our power."</p>
+
+<p class="highlight">"They are our prisons."</p>
+
+<p>KOKI frowned.</p>
+
+<p>"Who imprisoned you?"</p>
+
+<p>Vaelgor looked toward the heavens.</p>
+
+<p>"The first of the Immortal Kings."</p>
+
+<p>"The one who sits upon the empty throne."</p>
+
+<p>Suddenly, a golden spear pierced the chariot.</p>
+
+<p>Vaelgor collapsed.</p>
+
+<p>Far above them, the remaining warships turned their weapons toward the fallen king.</p>
+
+<p class="highlight">"TRAITOR."</p>
+
+<p>KOKI caught Vaelgor before he fell into the ocean.</p>
+
+<p>The old king looked at him in disbelief.</p>
+
+<p>"Why would you save me?"</p>
+
+<p>KOKI tightened his grip.</p>
+
+<p class="highlight">"Because I can."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>V. The Map Beneath the Crown</h2>
+
+<p>Lyra tended to Vaelgor's wounds aboard the ship.</p>
+
+<p>The fallen king reached beneath his armor and removed a small piece of black crystal.</p>
+
+<p>He placed it in KOKI's hand.</p>
+
+<p>"Your mother once gave me this."</p>
+
+<p>The crystal began to glow.</p>
+
+<p>An ancient map appeared above it.</p>
+
+<p>At its center stood a temple surrounded by twelve stars.</p>
+
+<p>KOKI recognized the symbols.</p>
+
+<p>He had seen them before.</p>
+
+<p>Across forgotten oceans.</p>
+
+<p>Beyond the boundaries of time.</p>
+
+<p>Throughout his entire voyage.</p>
+
+<p>"What is this place?"</p>
+
+<p>Vaelgor struggled to speak.</p>
+
+<p class="highlight">"The Temple of the First Heart."</p>
+
+<p>"Everything began there."</p>
+
+<p>KOKI stared at the map.</p>
+
+<p>"Will I find my mother?"</p>
+
+<p>The old king closed his eyes.</p>
+
+<p class="highlight">"You will find the truth."</p>
+
+<p>A terrible sound shook the ship.</p>
+
+<p>The clouds split apart.</p>
+
+<p>An enormous eye opened above the heavens.</p>
+
+<p>Every golden warship immediately fell silent.</p>
+
+<p>Vaelgor began trembling.</p>
+
+<p>"He has awakened."</p>
+
+<p>A voice echoed throughout the universe.</p>
+
+<p class="highlight">"ELARIA'S CHILD."</p>
+
+<p class="highlight">"YOUR JOURNEY ENDS WHERE CREATION BEGAN."</p>
+
+<p>KOKI placed the crystal inside his coat.</p>
+
+<p>Then he turned toward the wheel.</p>
+
+<p>"Nox."</p>
+
+<p class="highlight">"Set our course for the temple."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<div class="end-card">
+
+    <div class="season-label">
+        The Fourth Voyage
+    </div>
+
+    <h3>TO BE CONTINUED...</h3>
+
+    <div class="separator">✦ ✦ ✦</div>
+
+    <p>NEXT CHAPTER · 05</p>
+
+    <h3>The Temple of the First Heart</h3>
+
+    <p>
+        A temple older than the stars.<br>
+        A secret buried before creation.<br>
+        And the truth hidden within KOKI's heart.
+    </p>
+
+    <p class="motto">
+        NO ONE LEFT BEHIND.
+    </p>
+
+</div>
+
+</main>
+
+<div class="chapter-navigation">
+
+    <a href="season4-chapter3.html">
+        ← Chapter 03
+    </a>
+
+    <a href="story.html">
+        All Chapters
+    </a>
+
+    <span class="coming-soon">
+        Chapter 05 · Coming Soon
+    </span>
+
+</div>
+
+<section class="community">
+
+    <h3>The Fourth Voyage Has Begun</h3>
+
+    <p>
+        Beyond the stars.<br>
+        Beyond the known universe.<br>
+        Beyond everything KOKI once believed.<br><br>
+        Follow Captain KOKI on his greatest adventure yet.
+    </p>
+
+    <a
+        href="https://x.com/KokiAdventures"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Follow KOKI on X →
+    </a>
+
+</section>
+
+<footer>
+
+    <strong>NO ONE LEFT BEHIND.</strong>
+
+    <p>
+        The Adventures of KOKI<br>
+        The KOKI Chronicles · Season Four<br>
+        The Gods of the Forgotten World
+    </p>
+
+    <p>
+        Season One · Complete<br>
+        Season Two · Complete<br>
+        Season Three · Complete<br>
+        Season Four · Now Sailing
+    </p>
+
+    <p>
+        © 2026 KOKI — The Pirate Elephant.<br>
+        All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
