@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chapter 10 - The Ocean Beyond Creation | KOKI</title>
+
+<meta name="description" content="Captain KOKI discovers the Last Ocean, meets the ancient turtle Atlas, and uncovers the true secret of the Compass of Possibilities.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLV8VJ8P9J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLV8VJ8P9J');
+</script>
+
+<style>
+:root {
+    --bg: #0c0d12;
+    --panel: #171920;
+    --gold: #e8b957;
+    --text: #e5e5e5;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12,13,18,.96);
+    border-bottom: 1px solid #292929;
+    padding: 14px 24px;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #d1d1d1;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.chapter-header {
+    text-align: center;
+    padding: 65px 24px 40px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117 0%,
+        #0c0d12 70%
+    );
+}
+
+.season-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.season-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #dddddd;
+    margin-top: 18px;
+}
+
+.chapter-number {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 20px auto;
+    max-width: 1050px;
+}
+
+.subtitle {
+    color: #c8c8c8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: auto;
+}
+
+.cover {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #574322;
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+
+.story-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 50px 55px;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.95;
+}
+
+.story-container p {
+    margin: 0 0 22px;
+}
+
+.story-container .opening {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.story-container h2 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    text-align: center;
+    line-height: 1.4;
+    margin: 55px 0 35px;
+}
+
+.separator {
+    color: var(--gold);
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 14px;
+    margin: 45px 0;
+}
+
+.highlight {
+    color: #f1d9a2;
+    font-weight: bold;
+}
+
+.end-card {
+    text-align: center;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117,
+        #111218 75%
+    );
+    padding: 40px 25px;
+    margin-top: 45px;
+}
+
+.end-card h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.end-card p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.end-card .motto {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+.chapter-navigation {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.chapter-navigation a,
+.chapter-navigation span {
+    display: inline-block;
+    padding: 14px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    color: var(--gold);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.chapter-navigation a:hover {
+    background: var(--gold);
+    color: #111111;
+}
+
+.chapter-navigation .coming-soon {
+    opacity: .5;
+}
+
+.community {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+}
+
+.community h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.community p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.community a {
+    display: inline-block;
+    background: var(--gold);
+    color: #111111;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+@media (max-width: 768px) {
+    .nav-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .chapter-header {
+        padding: 45px 18px 30px;
+    }
+
+    .story-container {
+        margin: 30px 15px;
+        padding: 30px 22px;
+        font-size: 17px;
+    }
+
+    .story-container h2 {
+        font-size: 24px;
+    }
+
+    .community {
+        margin: 35px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a class="logo" href="index.html">
+            <img src="koki-logo.png" alt="KOKI Logo">
+            KOKI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html" class="active">Story</a>
+            <a href="tokenomics.html">Tokenomics</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="community.html">Community</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+    </div>
+</nav>
+
+<header class="chapter-header">
+
+    <div class="season-label">
+        The KOKI Chronicles · Season Four
+    </div>
+
+    <div class="season-title">
+        The Gods of the Forgotten World
+    </div>
+
+    <div class="chapter-number">
+        CHAPTER 10
+    </div>
+
+    <h1>The Ocean Beyond Creation</h1>
+
+    <div class="subtitle">
+        The most important direction in life is not the one
+        we are given, but the one we choose.
+    </div>
+
+</header>
+
+<div class="cover">
+    <img
+        src="season4-chapter10-cover.png"
+        alt="Captain KOKI discovers the glowing Compass of Possibilities beside Atlas, an ancient giant sea turtle carrying forests and waterfalls upon his shell"
+    >
+</div>
+
+<main class="story-container">
+
+<p class="opening">There was no wind.</p>
+
+<p>Yet the ship continued to sail.</p>
+
+<p>Above the Last Ocean, unfamiliar stars shimmered in shades of violet and silver.</p>
+
+<p>There was no sun.</p>
+
+<p>No moon.</p>
+
+<p>No passage of time.</p>
+
+<p>KOKI climbed into the small wooden boat.</p>
+
+<p>He recognized every scratch upon its surface.</p>
+
+<p>It was the boat that had carried him to his childhood island.</p>
+
+<p>At its center lay a golden compass.</p>
+
+<p class="highlight">Whole and unbroken.</p>
+
+<p>KOKI reached for it.</p>
+
+<p>His broken compass rose from his pocket.</p>
+
+<p>The two objects began to shine.</p>
+
+<p>Then a familiar voice whispered.</p>
+
+<p class="highlight">"Welcome home, little captain."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>I. The Keeper of the First Ocean</h2>
+
+<p>An enormous sea turtle emerged beside the boat.</p>
+
+<p>Ancient forests grew upon its shell.</p>
+
+<p>Tiny waterfalls flowed between its mountains.</p>
+
+<p>Its eyes carried the peaceful light of forgotten centuries.</p>
+
+<p>Finn leaned over the railing.</p>
+
+<p>"Is that an island?"</p>
+
+<p>The turtle laughed.</p>
+
+<p>"Sometimes."</p>
+
+<p>KOKI stared at the ancient creature.</p>
+
+<p>"Who are you?"</p>
+
+<p>"I have carried many names."</p>
+
+<p class="highlight">"But you may call me Atlas."</p>
+
+<p>Atlas lowered his enormous head.</p>
+
+<p>"I watched the first stars awaken."</p>
+
+<p>"I watched the Origin create his twelve guardians."</p>
+
+<p>"And I watched a mother send her child into the unknown."</p>
+
+<p>Elaria stepped forward.</p>
+
+<p>Tears filled her eyes.</p>
+
+<p>"You remember?"</p>
+
+<p>Atlas smiled.</p>
+
+<p class="highlight">"I remember everything the universe has forgotten."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>II. The Voyage That Began Before Birth</h2>
+
+<p>Atlas touched the water with his ancient flipper.</p>
+
+<p>The ocean became a mirror.</p>
+
+<p>KOKI saw Elaria standing beside a small wooden boat.</p>
+
+<p>Within it slept a baby elephant.</p>
+
+<p>Golden soldiers approached from beyond the stars.</p>
+
+<p>Elaria placed a compass beside her child.</p>
+
+<p>Then she kissed his forehead.</p>
+
+<p class="highlight">"May you become whoever you wish to be."</p>
+
+<p>She pushed the boat into the darkness.</p>
+
+<p>KOKI watched silently.</p>
+
+<p>The boat crossed countless worlds.</p>
+
+<p>It survived storms that could destroy planets.</p>
+
+<p>Until it finally reached a peaceful island.</p>
+
+<p>KOKI looked at his mother.</p>
+
+<p>"Did you know where I would end up?"</p>
+
+<p>Elaria shook her head.</p>
+
+<p>"No."</p>
+
+<p>"I was terrified."</p>
+
+<p>"Then why did you let me go?"</p>
+
+<p>She gently touched his cheek.</p>
+
+<p class="highlight">"Because loving you meant giving you a future I could not control."</p>
+
+<p>KOKI embraced her.</p>
+
+<p>For a moment, he was no longer a legendary captain.</p>
+
+<p class="highlight">He was simply someone's child.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>III. The Compass of Possibilities</h2>
+
+<p>The two compasses joined together.</p>
+
+<p>A brilliant golden light illuminated the ocean.</p>
+
+<p>Twelve stars appeared around the compass.</p>
+
+<p>But its needle did not point toward any of them.</p>
+
+<p>Instead, it divided into thousands of tiny lights.</p>
+
+<p>Atlas spoke.</p>
+
+<p>"The gods created instruments that reveal destiny."</p>
+
+<p>"But this compass was different."</p>
+
+<p class="highlight">"It reveals possibilities."</p>
+
+<p>KOKI watched countless paths appear upon the water.</p>
+
+<p>In one, he had never left his island.</p>
+
+<p>In another, he had become a king.</p>
+
+<p>In another, he had abandoned Finn during the storm.</p>
+
+<p>Thousands of different lives unfolded before him.</p>
+
+<p>"Which one was supposed to happen?" KOKI asked.</p>
+
+<p>Atlas smiled.</p>
+
+<p class="highlight">"None of them."</p>
+
+<p class="highlight">"And all of them were possible."</p>
+
+<p>KOKI looked at the path he had traveled.</p>
+
+<p>Every mistake.</p>
+
+<p>Every friendship.</p>
+
+<p>Every impossible escape.</p>
+
+<p>He finally understood.</p>
+
+<p>The compass had never promised him a destination.</p>
+
+<p class="highlight">It had only shown him that another direction was possible.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>IV. The Storm of Nothingness</h2>
+
+<p>Suddenly, the unfamiliar stars began to disappear.</p>
+
+<p>Atlas raised his head.</p>
+
+<p>A terrible crack spread across the sky.</p>
+
+<p>White light poured through it.</p>
+
+<p>The Origin had found them.</p>
+
+<p>The Last Ocean began to collapse.</p>
+
+<p>Enormous waves rose around the ship.</p>
+
+<p>Orion grabbed the mast.</p>
+
+<p>Nox fought to control the wheel.</p>
+
+<p>Brann secured the ropes.</p>
+
+<p>Finn shouted from the deck.</p>
+
+<p>"Captain! The ocean is disappearing!"</p>
+
+<p>Atlas positioned his enormous shell beneath the ship.</p>
+
+<p>"Go!"</p>
+
+<p>"I will hold the passage open."</p>
+
+<p>KOKI shook his head.</p>
+
+<p class="highlight">"You're coming with us."</p>
+
+<p>Atlas laughed gently.</p>
+
+<p>"Little captain, I am older than the stars."</p>
+
+<p>"I have lived enough adventures."</p>
+
+<p>KOKI tightened his grip on the compass.</p>
+
+<p>"Then you're old enough to know our rule."</p>
+
+<p>Finn smiled.</p>
+
+<p>Orion raised his sword.</p>
+
+<p>Together, the crew shouted.</p>
+
+<p class="highlight">"NO ONE LEFT BEHIND!"</p>
+
+<p>The compass erupted with golden light.</p>
+
+<p>A new passage opened beneath Atlas.</p>
+
+<p>For the first time in his ancient life, the great turtle looked surprised.</p>
+
+<p>Then he laughed.</p>
+
+<p>"What a remarkable little elephant."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>V. The Door to Tomorrow</h2>
+
+<p>Beyond the storm stood an enormous doorway.</p>
+
+<p>Thousands of possible universes shimmered within it.</p>
+
+<p>Atlas looked toward KOKI.</p>
+
+<p>"The Origin wishes to erase creation."</p>
+
+<p>"But there is another way."</p>
+
+<p>KOKI held up the compass.</p>
+
+<p>"Can we save everyone?"</p>
+
+<p>"Perhaps."</p>
+
+<p>"Will it work?"</p>
+
+<p>"I do not know."</p>
+
+<p>"Will we survive?"</p>
+
+<p>Atlas remained silent.</p>
+
+<p>KOKI looked at his crew.</p>
+
+<p>Finn adjusted his blue scarf.</p>
+
+<p>Orion smiled.</p>
+
+<p>Elaria raised her lantern.</p>
+
+<p>One by one, his friends stepped beside him.</p>
+
+<p>KOKI placed his pirate hat firmly upon his head.</p>
+
+<p class="highlight">"Well, nobody ever promised us a safe adventure."</p>
+
+<p>He turned the compass toward the doorway.</p>
+
+<p>The golden needle began to move.</p>
+
+<p>Somewhere beyond it, billions of voices were calling for help.</p>
+
+<p>KOKI drew his sword.</p>
+
+<p class="highlight">"Let's bring tomorrow back."</p>
+
+<p>The ship sailed through the doorway.</p>
+
+<p class="highlight">And for the first time since creation began, the future became something even the gods could not predict.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<div class="end-card">
+
+    <div class="season-label">
+        The Fourth Voyage
+    </div>
+
+    <h3>TO BE CONTINUED...</h3>
+
+    <div class="separator">✦ ✦ ✦</div>
+
+    <p>NEXT CHAPTER · 11</p>
+
+    <h3>The Battle for Tomorrow</h3>
+
+    <p>
+        A universe on the edge of oblivion.<br>
+        A compass filled with endless possibilities.<br>
+        And a little pirate fighting for everyone's tomorrow.
+    </p>
+
+    <p class="motto">
+        NO ONE LEFT BEHIND.
+    </p>
+
+</div>
+
+</main>
+
+<div class="chapter-navigation">
+
+    <a href="season4-chapter9.html">
+        ← Chapter 09
+    </a>
+
+    <a href="story.html">
+        All Chapters
+    </a>
+
+    <span class="coming-soon">
+        Chapter 11 · Coming Soon
+    </span>
+
+</div>
+
+<section class="community">
+
+    <h3>The Fourth Voyage Has Begun</h3>
+
+    <p>
+        Beyond the stars.<br>
+        Beyond the known universe.<br>
+        Beyond everything KOKI once believed.<br><br>
+        Follow Captain KOKI on his greatest adventure yet.
+    </p>
+
+    <a
+        href="https://x.com/KokiAdventures"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Follow KOKI on X →
+    </a>
+
+</section>
+
+<footer>
+
+    <strong>NO ONE LEFT BEHIND.</strong>
+
+    <p>
+        The Adventures of KOKI<br>
+        The KOKI Chronicles · Season Four<br>
+        The Gods of the Forgotten World
+    </p>
+
+    <p>
+        Season One · Complete<br>
+        Season Two · Complete<br>
+        Season Three · Complete<br>
+        Season Four · Now Sailing
+    </p>
+
+    <p>
+        © 2026 KOKI — The Pirate Elephant.<br>
+        All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
