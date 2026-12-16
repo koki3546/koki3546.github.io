@@ -1,5 +1,8 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- MAIN PAGES -->
 
   <url><loc>https://koki3546.github.io/</loc></url>
   <url><loc>https://koki3546.github.io/story.html</loc></url>
@@ -8,21 +11,23 @@
   <url><loc>https://koki3546.github.io/community.html</loc></url>
   <url><loc>https://koki3546.github.io/faq.html</loc></url>
 
-  <!-- Season 1 -->
-  <url><loc>https://koki3546.github.io/season1-chapter1.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter2.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter3.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter4.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter5.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter6.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter7.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter8.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter9.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter10.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter11.html</loc></url>
-  <url><loc>https://koki3546.github.io/season1-chapter12.html</loc></url>
+  <!-- SEASON ONE -->
 
-  <!-- Season 2 -->
+  <url><loc>https://koki3546.github.io/chapter1.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter2.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter3.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter4.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter5.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter6.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter7.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter8.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter9.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter10.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter11.html</loc></url>
+  <url><loc>https://koki3546.github.io/chapter12.html</loc></url>
+
+  <!-- SEASON TWO -->
+
   <url><loc>https://koki3546.github.io/season2-chapter1.html</loc></url>
   <url><loc>https://koki3546.github.io/season2-chapter2.html</loc></url>
   <url><loc>https://koki3546.github.io/season2-chapter3.html</loc></url>
@@ -36,7 +41,8 @@
   <url><loc>https://koki3546.github.io/season2-chapter11.html</loc></url>
   <url><loc>https://koki3546.github.io/season2-chapter12.html</loc></url>
 
-  <!-- Season 3 -->
+  <!-- SEASON THREE -->
+
   <url><loc>https://koki3546.github.io/season3-chapter1.html</loc></url>
   <url><loc>https://koki3546.github.io/season3-chapter2.html</loc></url>
   <url><loc>https://koki3546.github.io/season3-chapter3.html</loc></url>
@@ -50,7 +56,19 @@
   <url><loc>https://koki3546.github.io/season3-chapter11.html</loc></url>
   <url><loc>https://koki3546.github.io/season3-chapter12.html</loc></url>
 
-  <!-- Season 4 -->
+  <!-- SEASON FOUR -->
+
   <url><loc>https://koki3546.github.io/season4-chapter1.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter2.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter3.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter4.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter5.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter6.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter7.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter8.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter9.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter10.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter11.html</loc></url>
+  <url><loc>https://koki3546.github.io/season4-chapter12.html</loc></url>
 
 </urlset>
