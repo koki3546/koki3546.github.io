@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chapter 3 - The Kingdom of Broken Wings | KOKI</title>
+
+<meta name="description" content="Captain KOKI challenges an immortal god, breaks the chains of Asterion, and discovers a forbidden truth about his own creation.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLV8VJ8P9J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLV8VJ8P9J');
+</script>
+
+<style>
+:root {
+    --bg: #0c0d12;
+    --panel: #171920;
+    --gold: #e8b957;
+    --text: #e5e5e5;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12,13,18,.96);
+    border-bottom: 1px solid #292929;
+    padding: 14px 24px;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #d1d1d1;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.chapter-header {
+    text-align: center;
+    padding: 65px 24px 40px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117 0%,
+        #0c0d12 70%
+    );
+}
+
+.season-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.season-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #dddddd;
+    margin-top: 18px;
+}
+
+.chapter-number {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 20px auto;
+    max-width: 1050px;
+}
+
+.subtitle {
+    color: #c8c8c8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: auto;
+}
+
+.cover {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #574322;
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+
+.story-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 50px 55px;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.95;
+}
+
+.story-container p {
+    margin: 0 0 22px;
+}
+
+.story-container .opening {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.story-container h2 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    text-align: center;
+    line-height: 1.4;
+    margin: 55px 0 35px;
+}
+
+.separator {
+    color: var(--gold);
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 14px;
+    margin: 45px 0;
+}
+
+.highlight {
+    color: #f1d9a2;
+    font-weight: bold;
+}
+
+.end-card {
+    text-align: center;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117,
+        #111218 75%
+    );
+    padding: 40px 25px;
+    margin-top: 45px;
+}
+
+.end-card h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.end-card p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.end-card .motto {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+.chapter-navigation {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.chapter-navigation a,
+.chapter-navigation span {
+    display: inline-block;
+    padding: 14px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    color: var(--gold);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.chapter-navigation a:hover {
+    background: var(--gold);
+    color: #111111;
+}
+
+.chapter-navigation .coming-soon {
+    opacity: .5;
+}
+
+.community {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+}
+
+.community h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.community p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.community a {
+    display: inline-block;
+    background: var(--gold);
+    color: #111111;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+@media (max-width: 768px) {
+    .nav-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .chapter-header {
+        padding: 45px 18px 30px;
+    }
+
+    .story-container {
+        margin: 30px 15px;
+        padding: 30px 22px;
+        font-size: 17px;
+    }
+
+    .story-container h2 {
+        font-size: 24px;
+    }
+
+    .community {
+        margin: 35px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a class="logo" href="index.html">
+            <img src="koki-logo.png" alt="KOKI Logo">
+            KOKI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html" class="active">Story</a>
+            <a href="tokenomics.html">Tokenomics</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="community.html">Community</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+    </div>
+</nav>
+
+<header class="chapter-header">
+
+    <div class="season-label">
+        The KOKI Chronicles · Season Four
+    </div>
+
+    <div class="season-title">
+        The Gods of the Forgotten World
+    </div>
+
+    <div class="chapter-number">
+        CHAPTER 03
+    </div>
+
+    <h1>The Kingdom of Broken Wings</h1>
+
+    <div class="subtitle">
+        Freedom is not a gift from the gods.
+        It is the right of every living soul.
+    </div>
+
+</header>
+
+<div class="cover">
+    <img
+        src="season4-chapter3-cover.png"
+        alt="Captain KOKI shatters the golden chains of Asterion while confronting an immortal god"
+    >
+</div>
+
+<main class="story-container">
+
+<p class="opening">The voice echoed across Asterion.</p>
+
+<p>"My child."</p>
+
+<p>KOKI stood motionless.</p>
+
+<p>For reasons he could not understand, tears filled his remaining eye.</p>
+
+<p>Beyond the golden gate, a woman appeared.</p>
+
+<p>Her face was hidden beneath a white veil.</p>
+
+<p>She stretched out her hand.</p>
+
+<p>"Come home."</p>
+
+<p>KOKI took a step forward.</p>
+
+<p>Suddenly, the golden feather on his coat burst into flames.</p>
+
+<p>The queen grabbed his arm.</p>
+
+<p class="highlight">"Don't listen!"</p>
+
+<p>The woman's gentle voice became a terrible scream.</p>
+
+<p>Her face shattered like glass.</p>
+
+<p>Behind the illusion stood a giant wearing a golden mask.</p>
+
+<p class="highlight">"HEART OF THE FIRST WORLD."</p>
+
+<p class="highlight">"YOU BELONG TO US."</p>
+
+<p>KOKI drew his sword.</p>
+
+<p class="highlight">"I belong to nobody."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>I. The Chains of Heaven</h2>
+
+<p>The giant raised his hand.</p>
+
+<p>Thousands of golden chains descended from the sky.</p>
+
+<p>They wrapped around the towers of Asterion, tearing buildings from their foundations.</p>
+
+<p>The queen ordered her people into the underground shelters.</p>
+
+<p>Aster spread his wings.</p>
+
+<p>"I can fight!"</p>
+
+<p>KOKI caught him by the shoulder.</p>
+
+<p>"Protect your people. Leave the ugly one to me."</p>
+
+<p>The giant turned toward him.</p>
+
+<p>"YOU DARE MOCK A GOD?"</p>
+
+<p>KOKI smiled.</p>
+
+<p>"You're not the first."</p>
+
+<p>He charged.</p>
+
+<p>His sword struck the giant's golden armor.</p>
+
+<p>The impact threw him through a stone wall.</p>
+
+<p>KOKI struggled to his feet.</p>
+
+<p>Blood ran down his forehead.</p>
+
+<p class="highlight">The giant had not even moved.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>II. Beneath the Kingdom</h2>
+
+<p>The queen led Finn and Aster into a forgotten chamber beneath the royal palace.</p>
+
+<p>Thousands of broken wings hung from its walls.</p>
+
+<p>Each carried a name.</p>
+
+<p>Each belonged to someone who had refused to serve the gods.</p>
+
+<p>Finn stared at them in horror.</p>
+
+<p>"Why did you keep these?"</p>
+
+<p>"So that our children would remember the price of freedom."</p>
+
+<p>At the center of the chamber stood an ancient statue.</p>
+
+<p>It depicted a woman holding a golden lantern.</p>
+
+<p>In her arms rested a sleeping baby elephant.</p>
+
+<p>Finn stepped closer.</p>
+
+<p>"Is that... KOKI?"</p>
+
+<p>The queen lowered her head.</p>
+
+<p class="highlight">"That statue was carved ten thousand years ago."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>III. The Pirate Against Heaven</h2>
+
+<p>Above the palace, the battle continued.</p>
+
+<p>The giant swung his enormous blade.</p>
+
+<p>KOKI rolled beneath it as the courtyard split in two.</p>
+
+<p>His sword was broken.</p>
+
+<p>His coat was torn.</p>
+
+<p>His legs could barely support him.</p>
+
+<p>"YOU CANNOT DEFEAT AN IMMORTAL."</p>
+
+<p>KOKI wiped the blood from his cheek.</p>
+
+<p>"Maybe not."</p>
+
+<p>He looked at the golden chains surrounding the kingdom.</p>
+
+<p class="highlight">"But I don't need to defeat you."</p>
+
+<p>He ran toward the largest chain.</p>
+
+<p>The giant immediately understood.</p>
+
+<p>"STOP!"</p>
+
+<p>KOKI leaped onto the chain and wrapped his trunk around it.</p>
+
+<p>A golden light erupted from his chest.</p>
+
+<p>The chain shattered.</p>
+
+<p>Then another.</p>
+
+<p>And another.</p>
+
+<p>Across Asterion, the remaining chains exploded into thousands of burning fragments.</p>
+
+<p>The giant fell to one knee.</p>
+
+<p>For the first time, fear appeared behind his golden mask.</p>
+
+<p>"What are you?"</p>
+
+<p>KOKI breathed heavily.</p>
+
+<p class="highlight">"Still trying to figure that out."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>IV. The Wings of the Forgotten</h2>
+
+<p>The people emerged from their shelters.</p>
+
+<p>An elderly man stood beside a ruined fountain.</p>
+
+<p>He had lost his wings centuries ago.</p>
+
+<p>Slowly, he picked up a broken spear.</p>
+
+<p>Others followed.</p>
+
+<p>Mothers.</p>
+
+<p>Fathers.</p>
+
+<p>Farmers.</p>
+
+<p>Children carrying stones.</p>
+
+<p>They had spent thousands of years fearing the heavens.</p>
+
+<p>But now a little elephant from a distant island stood between them and a god.</p>
+
+<p class="highlight">And he was still fighting.</p>
+
+<p>The giant raised his blade.</p>
+
+<p>Aster flew between him and KOKI.</p>
+
+<p>Then hundreds of winged warriors joined him.</p>
+
+<p>The queen stepped forward.</p>
+
+<p>"We were born beneath your heaven."</p>
+
+<p class="highlight">"But we were never born to be your slaves."</p>
+
+<p>The golden mask cracked.</p>
+
+<p>The giant retreated through the gate.</p>
+
+<p>"THE IMMORTAL KINGS SHALL HEAR OF THIS."</p>
+
+<p>KOKI lowered his broken sword.</p>
+
+<p>"Tell them I said hello."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>V. The Child Who Was Never Born</h2>
+
+<p>That evening, the people of Asterion lit thousands of lanterns.</p>
+
+<p>For the first time in generations, their kingdom celebrated beneath an open sky.</p>
+
+<p>But KOKI stood alone inside the underground chamber.</p>
+
+<p>He stared at the ancient statue.</p>
+
+<p>The sleeping elephant.</p>
+
+<p>The woman with the golden lantern.</p>
+
+<p>The queen approached quietly.</p>
+
+<p>"Her name was Elaria."</p>
+
+<p>KOKI touched the statue.</p>
+
+<p>"Was she my mother?"</p>
+
+<p>The queen remained silent for a long moment.</p>
+
+<p>"She loved you more than the entire universe."</p>
+
+<p>"Then why did she abandon me?"</p>
+
+<p class="highlight">"She didn't."</p>
+
+<p>The queen placed her hand against the stone lantern.</p>
+
+<p>A hidden door opened.</p>
+
+<p>Beyond it lay an enormous painting of twelve crowned figures surrounding a golden heart.</p>
+
+<p>The queen whispered.</p>
+
+<p>"The gods did not fear your mother because she was powerful."</p>
+
+<p>"They feared her because of what she had created."</p>
+
+<p>KOKI looked at the golden heart.</p>
+
+<p>His own heartbeat suddenly grew louder.</p>
+
+<p>"What did she create?"</p>
+
+<p>The queen turned toward him.</p>
+
+<p class="highlight">"You."</p>
+
+<p>Far beyond Asterion, twelve ancient thrones began to awaken.</p>
+
+<p>One after another, their immortal occupants opened their eyes.</p>
+
+<p>The oldest among them rose.</p>
+
+<p>"Summon the armies."</p>
+
+<p class="highlight">"Let the heavens go to war."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<div class="end-card">
+
+    <div class="season-label">
+        The Fourth Voyage
+    </div>
+
+    <h3>TO BE CONTINUED...</h3>
+
+    <div class="separator">✦ ✦ ✦</div>
+
+    <p>NEXT CHAPTER · 04</p>
+
+    <h3>The War of Immortal Kings</h3>
+
+    <p>
+        Twelve ancient thrones.<br>
+        An army beyond imagination.<br>
+        And one pirate who refuses to surrender.
+    </p>
+
+    <p class="motto">
+        NO ONE LEFT BEHIND.
+    </p>
+
+</div>
+
+</main>
+
+<div class="chapter-navigation">
+
+    <a href="season4-chapter2.html">
+        ← Chapter 02
+    </a>
+
+    <a href="story.html">
+        All Chapters
+    </a>
+
+    <span class="coming-soon">
+        Chapter 04 · Coming Soon
+    </span>
+
+</div>
+
+<section class="community">
+
+    <h3>The Fourth Voyage Has Begun</h3>
+
+    <p>
+        Beyond the stars.<br>
+        Beyond the known universe.<br>
+        Beyond everything KOKI once believed.<br><br>
+        Follow Captain KOKI on his greatest adventure yet.
+    </p>
+
+    <a
+        href="https://x.com/KokiAdventures"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Follow KOKI on X →
+    </a>
+
+</section>
+
+<footer>
+
+    <strong>NO ONE LEFT BEHIND.</strong>
+
+    <p>
+        The Adventures of KOKI<br>
+        The KOKI Chronicles · Season Four<br>
+        The Gods of the Forgotten World
+    </p>
+
+    <p>
+        Season One · Complete<br>
+        Season Two · Complete<br>
+        Season Three · Complete<br>
+        Season Four · Now Sailing
+    </p>
+
+    <p>
+        © 2026 KOKI — The Pirate Elephant.<br>
+        All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
