@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Chapter 6 - The Mother of a Thousand Stars | KOKI</title>
+
+<meta name="description" content="Captain KOKI finally reunites with his mother Elaria inside the Prison of Eternity and challenges the power of the First King.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PLV8VJ8P9J"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-PLV8VJ8P9J');
+</script>
+
+<style>
+:root {
+    --bg: #0c0d12;
+    --panel: #171920;
+    --gold: #e8b957;
+    --text: #e5e5e5;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(12,13,18,.96);
+    border-bottom: 1px solid #292929;
+    padding: 14px 24px;
+}
+
+.nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #d1d1d1;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--gold);
+}
+
+.chapter-header {
+    text-align: center;
+    padding: 65px 24px 40px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117 0%,
+        #0c0d12 70%
+    );
+}
+
+.season-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.season-title {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    color: #dddddd;
+    margin-top: 18px;
+}
+
+.chapter-number {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-top: 35px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: clamp(36px, 6vw, 62px);
+    line-height: 1.2;
+    margin: 20px auto;
+    max-width: 1050px;
+}
+
+.subtitle {
+    color: #c8c8c8;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    line-height: 1.6;
+    max-width: 850px;
+    margin: auto;
+}
+
+.cover {
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #574322;
+    border-radius: 15px;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+
+.story-container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 50px 55px;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    line-height: 1.95;
+}
+
+.story-container p {
+    margin: 0 0 22px;
+}
+
+.story-container .opening {
+    color: var(--gold);
+    font-size: 27px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.story-container h2 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    text-align: center;
+    line-height: 1.4;
+    margin: 55px 0 35px;
+}
+
+.separator {
+    color: var(--gold);
+    text-align: center;
+    font-size: 21px;
+    letter-spacing: 14px;
+    margin: 45px 0;
+}
+
+.highlight {
+    color: #f1d9a2;
+    font-weight: bold;
+}
+
+.end-card {
+    text-align: center;
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    background: radial-gradient(
+        ellipse at top,
+        #282117,
+        #111218 75%
+    );
+    padding: 40px 25px;
+    margin-top: 45px;
+}
+
+.end-card h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 20px 0;
+}
+
+.end-card p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.end-card .motto {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 35px;
+}
+
+.chapter-navigation {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.chapter-navigation a,
+.chapter-navigation span {
+    display: inline-block;
+    padding: 14px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    color: var(--gold);
+    font-size: 14px;
+    transition: .2s;
+}
+
+.chapter-navigation a:hover {
+    background: var(--gold);
+    color: #111111;
+}
+
+.chapter-navigation .coming-soon {
+    opacity: .5;
+}
+
+.community {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 40px 24px;
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid #343039;
+    border-radius: 15px;
+}
+
+.community h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 28px;
+}
+
+.community p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.community a {
+    display: inline-block;
+    background: var(--gold);
+    color: #111111;
+    padding: 14px 26px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+footer {
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+@media (max-width: 768px) {
+    .nav-inner {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .chapter-header {
+        padding: 45px 18px 30px;
+    }
+
+    .story-container {
+        margin: 30px 15px;
+        padding: 30px 22px;
+        font-size: 17px;
+    }
+
+    .story-container h2 {
+        font-size: 24px;
+    }
+
+    .community {
+        margin: 35px 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a class="logo" href="index.html">
+            <img src="koki-logo.png" alt="KOKI Logo">
+            KOKI
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="story.html" class="active">Story</a>
+            <a href="tokenomics.html">Tokenomics</a>
+            <a href="roadmap.html">Roadmap</a>
+            <a href="community.html">Community</a>
+            <a href="faq.html">FAQ</a>
+        </div>
+    </div>
+</nav>
+
+<header class="chapter-header">
+
+    <div class="season-label">
+        The KOKI Chronicles · Season Four
+    </div>
+
+    <div class="season-title">
+        The Gods of the Forgotten World
+    </div>
+
+    <div class="chapter-number">
+        CHAPTER 06
+    </div>
+
+    <h1>The Mother of a Thousand Stars</h1>
+
+    <div class="subtitle">
+        Some lights never disappear,
+        even when the entire universe falls into darkness.
+    </div>
+
+</header>
+
+<div class="cover">
+    <img
+        src="season4-chapter6-cover.png"
+        alt="Captain KOKI tearfully embraces his mother Elaria inside the Prison of Eternity beneath a thousand shining stars"
+    >
+</div>
+
+<main class="story-container">
+
+<p class="opening">The stars were dying.</p>
+
+<p>One by one, their lights disappeared into the endless darkness.</p>
+
+<p>KOKI stood at the bow of his ship, holding the golden feather.</p>
+
+<p>It trembled gently in his hand.</p>
+
+<p>Somewhere beyond those dying stars, his mother was waiting.</p>
+
+<p>"How much farther?" KOKI asked.</p>
+
+<p>Vaelgor pointed toward an enormous black sphere surrounded by golden rings.</p>
+
+<p>"There."</p>
+
+<p class="highlight">"The Prison of Eternity."</p>
+
+<p>"No one has ever escaped from it."</p>
+
+<p>KOKI placed the feather inside his coat.</p>
+
+<p class="highlight">"There's always a first time."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>I. The Ocean of Dying Stars</h2>
+
+<p>As the ship approached the prison, gravity began pulling everything toward the black sphere.</p>
+
+<p>The wooden deck cracked.</p>
+
+<p>The sails tore apart.</p>
+
+<p>Even the light from Lyra's lantern began to bend.</p>
+
+<p>Nox struggled against the wheel.</p>
+
+<p>"We're being pulled inside!"</p>
+
+<p>Suddenly, Aster spread his white wings.</p>
+
+<p>He flew above the ship, releasing a brilliant trail of silver light.</p>
+
+<p>The golden feather answered.</p>
+
+<p>A narrow passage opened between the dying stars.</p>
+
+<p>KOKI grabbed the railing.</p>
+
+<p>"Follow Aster!"</p>
+
+<p>The ship plunged into the darkness.</p>
+
+<p>For several terrible seconds, nothing existed.</p>
+
+<p>Then thousands of golden lanterns appeared.</p>
+
+<p>Each lantern contained the memory of a world that had disappeared.</p>
+
+<p>At the end of the passage stood a lonely tower.</p>
+
+<p class="highlight">And inside its highest window, a single light was still burning.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>II. Ten Thousand Years of Waiting</h2>
+
+<p>KOKI climbed the spiral staircase alone.</p>
+
+<p>With every step, he heard a familiar melody.</p>
+
+<p>A gentle song.</p>
+
+<p>A song he somehow remembered from his earliest dreams.</p>
+
+<p>At the top of the tower, he found a woman sitting beside a golden lantern.</p>
+
+<p>Her long silver hair touched the stone floor.</p>
+
+<p>Golden chains surrounded her wrists.</p>
+
+<p>She slowly raised her head.</p>
+
+<p>For a moment, neither of them spoke.</p>
+
+<p>Then she smiled.</p>
+
+<p class="highlight">"You've grown."</p>
+
+<p>KOKI's sword slipped from his hand.</p>
+
+<p>He had imagined this moment a thousand times.</p>
+
+<p>He had prepared questions.</p>
+
+<p>Angry words.</p>
+
+<p>Even accusations.</p>
+
+<p>But now, standing before her, he could remember none of them.</p>
+
+<p>"Mother?"</p>
+
+<p>Elaria opened her arms.</p>
+
+<p>KOKI ran toward her.</p>
+
+<p>For the first time since leaving his island, the little pirate allowed himself to cry like a child.</p>
+
+<p>Elaria held him tightly.</p>
+
+<p>"I'm sorry it took so long."</p>
+
+<p>KOKI buried his face against her shoulder.</p>
+
+<p>"I thought nobody wanted me."</p>
+
+<p>Her eyes filled with tears.</p>
+
+<p>"Oh, my little one."</p>
+
+<p class="highlight">"You were never unwanted."</p>
+
+<p class="highlight">"You were the reason I kept believing in tomorrow."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>III. The Boat That Carried Tomorrow</h2>
+
+<p>Elaria told him about the beginning.</p>
+
+<p>Ten thousand years ago, the Immortal Kings had demanded a power capable of controlling every living soul.</p>
+
+<p>She had refused.</p>
+
+<p>Instead, she created the First Heart and gave it a life of its own.</p>
+
+<p>A small elephant.</p>
+
+<p>A child who could laugh, cry, dream, and choose his own destiny.</p>
+
+<p>When the kings discovered her betrayal, she carried her child to the edge of time.</p>
+
+<p>There, she placed him inside a little wooden boat.</p>
+
+<p>The boat traveled through centuries before reaching the island where KOKI would grow up.</p>
+
+<p>"Why an elephant?" KOKI asked.</p>
+
+<p>Elaria laughed softly.</p>
+
+<p>"Because elephants remember."</p>
+
+<p class="highlight">"And I wanted you to remember kindness, even when the universe forgot it."</p>
+
+<p>KOKI looked down at his hands.</p>
+
+<p>"Was everything decided before I was born?"</p>
+
+<p>"No."</p>
+
+<p>Elaria touched his cheek.</p>
+
+<p class="highlight">"I gave you a beginning."</p>
+
+<p class="highlight">"Everything you became afterward was your own choice."</p>
+
+<p>KOKI smiled through his tears.</p>
+
+<p>"Even becoming a pirate?"</p>
+
+<p>"Especially that."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>IV. The Price of a Mother's Love</h2>
+
+<p>KOKI drew his sword and struck the golden chains.</p>
+
+<p>The blade shattered.</p>
+
+<p>He reached for the First Heart within his chest.</p>
+
+<p>But Elaria stopped him.</p>
+
+<p>"Don't."</p>
+
+<p>"These chains are connected to a thousand dying stars."</p>
+
+<p>"If you break them, those stars will collapse."</p>
+
+<p>"And every world surrounding them will disappear."</p>
+
+<p>KOKI stared at her.</p>
+
+<p>"There must be another way."</p>
+
+<p>Suddenly, the tower trembled.</p>
+
+<p>The golden lantern flickered.</p>
+
+<p>An enormous shadow appeared beyond the window.</p>
+
+<p>The voice of the First King shook the prison.</p>
+
+<p class="highlight">"ELARIA."</p>
+
+<p class="highlight">"YOUR CHILD HAS FINALLY RETURNED."</p>
+
+<p>Thousands of golden soldiers emerged from the darkness.</p>
+
+<p>Elaria stood before KOKI.</p>
+
+<p>"Listen carefully."</p>
+
+<p>"The First King cannot command your heart."</p>
+
+<p class="highlight">"But he can command the hearts of everyone you love."</p>
+
+<p>KOKI looked toward his ship.</p>
+
+<p>His friends were surrounded.</p>
+
+<p>The First King spoke again.</p>
+
+<p class="highlight">"SURRENDER THE FIRST HEART."</p>
+
+<p class="highlight">"AND YOUR MOTHER SHALL BE FREE."</p>
+
+<p>KOKI clenched his fists.</p>
+
+<p>Elaria shook her head.</p>
+
+<p>"No, KOKI."</p>
+
+<p class="highlight">"A mother's love should never become her child's prison."</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<h2>V. A Promise Beneath the Stars</h2>
+
+<p>KOKI looked at his mother.</p>
+
+<p>Then at the golden chains.</p>
+
+<p>Then at the thousand dying stars.</p>
+
+<p>He slowly picked up the broken remains of his sword.</p>
+
+<p>"I'm not giving him my heart."</p>
+
+<p>Elaria smiled.</p>
+
+<p>"Good."</p>
+
+<p class="highlight">"And I'm not leaving you here."</p>
+
+<p>Her smile disappeared.</p>
+
+<p>"KOKI..."</p>
+
+<p>He gently took her hand.</p>
+
+<p>"You waited ten thousand years for me."</p>
+
+<p class="highlight">"Now it's my turn."</p>
+
+<p>The First Heart began to glow.</p>
+
+<p>But instead of striking the chains, KOKI directed its light toward the dying stars.</p>
+
+<p>One star awakened.</p>
+
+<p>Then another.</p>
+
+<p>And another.</p>
+
+<p>Across the darkness, hundreds of forgotten suns began burning again.</p>
+
+<p>The prison shook violently.</p>
+
+<p>One of Elaria's golden chains fell to the floor.</p>
+
+<p>Far away, upon the empty throne, the First King rose in fury.</p>
+
+<p class="highlight">"IMPOSSIBLE."</p>
+
+<p>KOKI tightened his grip on his mother's hand.</p>
+
+<p>"Mother."</p>
+
+<p class="highlight">"Let's go home."</p>
+
+<p>But beneath the prison, something ancient began to awaken.</p>
+
+<p>Something that even the Immortal Kings had feared.</p>
+
+<p class="highlight">And for the first time since creation, the empty throne began to crack.</p>
+
+<div class="separator">✦ ✦ ✦</div>
+
+<div class="end-card">
+
+    <div class="season-label">
+        The Fourth Voyage
+    </div>
+
+    <h3>TO BE CONTINUED...</h3>
+
+    <div class="separator">✦ ✦ ✦</div>
+
+    <p>NEXT CHAPTER · 07</p>
+
+    <h3>The Captain Who Defied Heaven</h3>
+
+    <p>
+        A prison on the verge of collapse.<br>
+        An ancient power awakening beneath the stars.<br>
+        And a captain who refuses to leave anyone behind.
+    </p>
+
+    <p class="motto">
+        NO ONE LEFT BEHIND.
+    </p>
+
+</div>
+
+</main>
+
+<div class="chapter-navigation">
+
+    <a href="season4-chapter5.html">
+        ← Chapter 05
+    </a>
+
+    <a href="story.html">
+        All Chapters
+    </a>
+
+    <span class="coming-soon">
+        Chapter 07 · Coming Soon
+    </span>
+
+</div>
+
+<section class="community">
+
+    <h3>The Fourth Voyage Has Begun</h3>
+
+    <p>
+        Beyond the stars.<br>
+        Beyond the known universe.<br>
+        Beyond everything KOKI once believed.<br><br>
+        Follow Captain KOKI on his greatest adventure yet.
+    </p>
+
+    <a
+        href="https://x.com/KokiAdventures"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        Follow KOKI on X →
+    </a>
+
+</section>
+
+<footer>
+
+    <strong>NO ONE LEFT BEHIND.</strong>
+
+    <p>
+        The Adventures of KOKI<br>
+        The KOKI Chronicles · Season Four<br>
+        The Gods of the Forgotten World
+    </p>
+
+    <p>
+        Season One · Complete<br>
+        Season Two · Complete<br>
+        Season Three · Complete<br>
+        Season Four · Now Sailing
+    </p>
+
+    <p>
+        © 2026 KOKI — The Pirate Elephant.<br>
+        All rights reserved.
+    </p>
+
+</footer>
+
+</body>
+</html>
