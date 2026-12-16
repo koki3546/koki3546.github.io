@@ -454,18 +454,20 @@ nav.koki-site-nav > a.hunt-link {color:#ffdc91;}
   nav.koki-site-nav > a {font-size:12px;}
 }
 </style>
+<style id="koki-unified-chapter-style">
+nav.koki-site-nav {position:sticky;top:0;z-index:1000;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:25px;padding:19px;margin:0;width:100%;max-width:none;box-sizing:border-box;background:#111218;border:0;border-bottom:1px solid #574322;border-radius:0;font-family:Arial,sans-serif;line-height:1.8;}
+nav.koki-site-nav > a {display:inline-block;color:#e8b957;font-family:Arial,sans-serif;font-size:14px;font-weight:700;line-height:1.8;text-decoration:none;margin:0;padding:0;border:0;background:transparent;white-space:nowrap;}
+nav.koki-site-nav > a:hover,nav.koki-site-nav > a:focus-visible {color:white;}
+.koki-chapter-links {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;margin:36px auto;padding:0 16px;font-family:Arial,sans-serif;}
+.koki-chapter-links > a,.koki-chapter-links > span {display:inline-block;padding:12px 18px;border:1px solid #e8b957;border-radius:7px;color:#e8b957;background:transparent;text-decoration:none;font-size:14px;line-height:1.5;margin:0;}
+.koki-chapter-links > a:hover {background:#e8b957;color:#111;}.koki-chapter-links > span {color:#999;border-color:#555;}
+@media(max-width:800px){nav.koki-site-nav {gap:13px;padding:15px 10px;}nav.koki-site-nav > a {font-size:12px;}}
+</style>
 </head>
 
 <body>
 
-<nav class="koki-site-nav" aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="tokenomics.html">Tokenomics</a>
-  <a href="story.html" aria-current="page">Story</a>
-  <a href="roadmap.html">Roadmap</a>
-  <a href="community.html">Community</a>
-  <a href="faq.html">FAQ</a>
-</nav>
+<nav class="koki-site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="tokenomics.html">Tokenomics</a><a href="story.html" aria-current="page">Story</a><a href="roadmap.html">Roadmap</a><a href="community.html">Community</a><a href="faq.html">Faq</a></nav>
 
 <header class="chapter-header">
 
@@ -943,21 +945,7 @@ Fifteen hours remained.
 
 </main>
 
-<div class="chapter-navigation">
-
-  <a href="season3-chapter8.html">
-    ← Previous Chapter
-  </a>
-
-  <a href="story.html">
-    All Chapters
-  </a>
-
-  <a href="season3-chapter10.html">
-    Next Chapter →
-  </a>
-
-</div>
+<div class="koki-chapter-links" role="navigation" aria-label="Chapter navigation"><a href="season3-chapter8.html">← Previous Chapter</a><a href="story.html#season3">All Chapters</a><a href="season3-chapter10.html">Next Chapter →</a></div>
 
 <section class="community">
 
